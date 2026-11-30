@@ -1,144 +1,144 @@
 @7 Lec 7｜Testing, Debugging, Exceptions, Assertions
 
-Q Testing 與 debugging 的差別是？
-+ testing 比對輸入輸出是否符合 spec，找出有沒有錯；debugging 研究導致錯誤的原因並修正
-- 兩者完全相同
-- debugging 在寫程式之前做
-- testing 只用在 GUI 程式
+Q What is the difference between testing and debugging?
++ Testing compares input/output against the spec to find out whether there is a bug; debugging studies what causes the bug and fixes it
+- They are exactly the same
+- Debugging is done before writing the code
+- Testing is only used for GUI programs
 E 同學常把兩者混為一談。
 
-Q 下列何者屬於 defensive programming 的做法？
-+ 寫清楚 spec、模組化程式、檢查輸入與輸出條件
-- 盡量把程式寫在同一個大函式裡
-- 不寫註解以免過時
-- 只在最後測試整個程式
+Q Which of the following is a defensive programming practice?
++ Write clear specs, modularize the code, and check input and output conditions
+- Put as much code as possible into one big function
+- Write no comments so they never go out of date
+- Only test the whole program at the end
 E 投影片：從一開始就設計成容易測試和除錯。
 
-Q Black box testing 的測資依據是？
-+ specification（不看程式碼）
-- 程式碼的每一條路徑
-- 編譯器的輸出
-- 隨機挑選程式碼行
+Q Black box test cases are designed based on:
++ The specification (without looking at the code)
+- Every path through the code
+- The compiler output
+- Randomly chosen lines of code
 E 黑箱測試可由其他人撰寫，實作改變時測資仍可沿用。
 
-Q Black box testing 的優點之一是？
-+ 測資不受實作細節影響，換實作也能沿用
-- 一定能測到每一條程式路徑
-- 不需要 spec
-- 只能由寫程式的人來做
+Q One advantage of black box testing is:
++ The tests do not depend on implementation details, so they can be reused if the implementation changes
+- It is guaranteed to test every path through the code
+- It does not need a spec
+- It can only be done by the person who wrote the code
 E 因為只依 spec 設計。
 
-Q Glass box testing 中 path-complete 的意思是？
-+ 測試涵蓋程式中每一條可能的執行路徑
-- 測試所有可能的輸入
-- 只測 base case
-- 只測迴圈執行 0 次
+Q In glass box testing, what does path-complete mean?
++ The tests cover every possible execution path through the code
+- The tests cover every possible input
+- Only the base case is tested
+- Only the case where the loop runs 0 times is tested
 E 迴圈：不進入、進入一次、多次；遞迴：不遞迴、一次、多次。
 
-Q 投影片 abs 例子用 x = 2 與 x = -2 測試，結論為何？
+Q In the slides, abs is tested with x = 2 and x = -2. What is the conclusion?
 C def abs(x):
 C     if x < -1:
 C         return -x
 C     else:
 C         return x
-+ 這是 path-complete 的測試，卻沒發現 abs(-1) 回傳 -1 的 bug
-- 不是 path-complete
-- 能找出所有 bug
-- 程式沒有 bug
++ The test is path-complete, yet it misses the bug that abs(-1) returns -1
+- It is not path-complete
+- It can find every bug
+- The code has no bug
 E path-complete 不保證無 bug，還需要測邊界值。
 
-Q 選擇黑箱測資時，除了一般值，投影片特別強調要測？
-+ 邊界（boundary）與極端情況，例如空 list、0、很大或很小的數
-- 只測隨機值
-- 只測最常見的輸入
-- 只測一個值
+Q When choosing black box test cases, besides typical values, what do the slides stress testing?
++ Boundary and extreme cases, such as an empty list, 0, and very large or very small numbers
+- Only random values
+- Only the most common inputs
+- Only one value
 E 例如 sqrt 要測完全平方數、小於 1、非常大或非常小的數。
 
-Q 修改程式後重新跑所有舊測試，確認沒有引入新 bug，稱為？
+Q Rerunning all old tests after changing the code, to make sure no new bug was introduced, is called:
 + Regression testing
 - Unit testing
 - Integration testing
 - Black box testing
 E unit 測單一模組；integration 測整體；regression 是改動後回歸測試。
 
-Q 測試單一函式是否正確，稱為？
+Q Testing whether a single function is correct is called:
 + Unit testing
 - Integration testing
 - Regression testing
 - System crash testing
 E 先 unit，再 integration，改動後 regression。
 
-Q 把各模組合在一起測試整體程式，稱為？
+Q Putting the modules together and testing the whole program is called:
 + Integration testing
 - Unit testing
 - Regression testing
 - Glass box testing
 E
 
-Q 程式回傳一個「看起來合理但其實錯誤」的值，這種 bug 稱為？
+Q A bug where the program returns a value that looks reasonable but is actually wrong is called:
 + Covert bug
 - Overt bug
 - Syntax error
 - Persistent bug
 E overt 是明顯的（當掉、無窮迴圈）；covert 不容易察覺。
 
-Q 最難處理的 bug 組合是？
-+ Covert 且 intermittent
-- Overt 且 persistent
-- Overt 且 intermittent
-- 語法錯誤
+Q Which combination of bugs is the hardest to deal with?
++ Covert and intermittent
+- Overt and persistent
+- Overt and intermittent
+- Syntax errors
 E 看不出來又不是每次都發生。
 
-Q 投影片建議用 print 除錯的有效策略是？
-+ 用 bisection：在中間放 print，判斷錯誤在前半或後半，逐步縮小範圍
-- 在每一行都加 print
-- 只看最後的輸出
-- 直接重寫整個程式
+Q What effective print-debugging strategy do the slides suggest?
++ Bisection: put a print in the middle, decide whether the bug is in the first or second half, and keep narrowing down
+- Add a print to every line
+- Only look at the final output
+- Rewrite the whole program
 E 與二分搜尋同樣的想法。
 
-Q 遇到 bug 時，投影片建議的心態是？
-+ 先研究錯誤訊息與程式行為，找出原因並形成假設，再修改
-- 立刻隨便修改程式碼看看會不會好
-- 直接刪掉出錯的函式
-- 忽略 intermittent 的錯誤
+Q What attitude toward a bug do the slides recommend?
++ Study the error message and program behavior, form a hypothesis about the cause, then change the code
+- Immediately make random changes and see if it works
+- Delete the function with the error
+- Ignore intermittent errors
 E 例如寫下嘗試過的方法、休息一下、解釋給別人聽。
 
-Q [1, 2, 3][4] 會引發？
+Q What does [1, 2, 3][4] raise?
 + IndexError
 - KeyError
 - ValueError
 - TypeError
 E 索引超出範圍。
 
-Q int('a') 會引發？
+Q What does int('a') raise?
 + ValueError
 - TypeError
 - NameError
 - SyntaxError
 E 型別正確（str）但值不能轉換。
 
-Q '3' + 4 會引發？
+Q What does '3' + 4 raise?
 + TypeError
 - ValueError
 - SyntaxError
-- 回傳 '34'
+- It returns '34'
 E str 與 int 型別不相容。
 
-Q 使用從未定義的變數名稱會引發？
+Q Using a variable name that was never defined raises:
 + NameError
 - AttributeError
 - KeyError
 - IndexError
 E
 
-Q 存取物件不存在的屬性 obj.nothing 會引發？
+Q Accessing an attribute that does not exist, obj.nothing, raises:
 + AttributeError
 - NameError
 - KeyError
 - TypeError
 E
 
-Q 下列程式執行後印出什麼？（使用者輸入 a）
+Q What does the code below print? (The user types a)
 C try:
 C     a = int(input("num: "))
 C     print("ok")
@@ -146,25 +146,25 @@ C except ValueError:
 C     print("bad")
 + bad
 - ok
-- ok 然後 bad
-- 程式當掉並顯示 ValueError
+- ok, then bad
+- The program crashes with ValueError
 E int('a') 引發 ValueError，被 except 接住；try 內後面的 print 不會執行。
 
-Q try / except / else / finally 中，else 何時執行？
-+ try 區塊沒有引發例外時
-- 一定執行
-- 發生例外時
-- 永遠不會執行
+Q In try / except / else / finally, when does else run?
++ When the try block raises no exception
+- Always
+- When an exception occurs
+- Never
 E else 放「只有成功時才做」的程式。
 
-Q finally 區塊何時執行？
-+ 無論是否發生例外都會執行，即使 try 中有 return
-- 只有沒發生例外時
-- 只有發生例外時
-- 只有 except 執行之後
+Q When does the finally block run?
++ Whether or not an exception occurs, even if try contains a return
+- Only when no exception occurs
+- Only when an exception occurs
+- Only after except runs
 E 常用於關檔、釋放資源。
 
-Q 下列函式回傳什麼？
+Q What does the function below return?
 C def tf():
 C     try:
 C         return 1
@@ -176,82 +176,82 @@ C         return 2
 - SyntaxError
 E finally 一定執行，其中的 return 會蓋掉 try 的 return。
 
-Q 下列函式執行 tf() 時印出與回傳什麼？
+Q What does tf() below print and return?
 C def tf():
 C     try:
 C         return 1
 C     finally:
 C         print("fin")
-+ 先印 fin，再回傳 1
-- 回傳 1，不印任何東西
-- 先回傳 1，之後永遠不會印 fin
-- 印 fin，回傳 None
++ It prints fin first, then returns 1
+- It returns 1 and prints nothing
+- It returns 1 first and never prints fin
+- It prints fin and returns None
 E 在真正離開函式前會先執行 finally。
 
-Q 有多個 except 時，下列敘述何者正確？
-+ 由上而下比對，第一個符合的 except 會被執行
-- 所有符合的 except 都會執行
-- 由下而上比對
-- 只能有一個 except
+Q When there are several except clauses, which statement is correct?
++ They are checked from top to bottom, and the first matching except runs
+- Every matching except runs
+- They are checked from bottom to top
+- Only one except is allowed
 E 所以 except Exception 或空 except 應放最後。
 
-Q 不帶任何例外名稱的 except: 會？
-+ 捕捉所有例外
-- 只捕捉 ValueError
-- 是語法錯誤
-- 不捕捉任何例外
+Q What does a bare except: (with no exception name) do?
++ Catches every exception
+- Catches only ValueError
+- It is a syntax error
+- Catches no exception
 E 通常放在最後當作「其他所有錯誤」。
 
-Q 主動引發例外的語法是？
+Q What is the syntax for raising an exception yourself?
 + raise ValueError("something is wrong")
 - throw ValueError("something is wrong")
 - except ValueError("something is wrong")
 - error ValueError("something is wrong")
 E Python 用 raise。
 
-Q 投影片 get_ratios(L1, L2) 遇到 ZeroDivisionError 時怎麼處理？
-+ 在結果中放 float('nan')，繼續處理其他元素
-- 程式直接結束
-- 回傳空 list
-- 重新嘗試除法
+Q How does get_ratios(L1, L2) in the slides handle ZeroDivisionError?
++ It puts float('nan') in the result and continues with the other elements
+- The program ends immediately
+- It returns an empty list
+- It retries the division
 E 其他錯誤則 raise ValueError('get_ratios called with bad arg')。
 
-Q assert 敘述的條件為 False 時會？
-+ 引發 AssertionError
-- 回傳 False
-- 印出警告然後繼續
-- 什麼也不做
+Q What happens when the condition of an assert statement is False?
++ AssertionError is raised
+- It returns False
+- It prints a warning and continues
+- Nothing happens
 E 例如 assert len(grades) != 0, 'no grades data'。
 
-Q 依投影片，assertion 最適合用來？
-+ 檢查前置條件、後置條件或不變量，讓錯誤一發生就停下來
-- 處理使用者輸入錯誤並讓使用者重新輸入
-- 取代所有 if 判斷
-- 提升程式速度
+Q According to the slides, assertions are best used to:
++ Check preconditions, postconditions, or invariants so that the program stops as soon as an error happens
+- Handle bad user input and let the user try again
+- Replace every if statement
+- Make the program faster
 E assert 不提供恢復機制，目的是讓錯誤盡早曝光、方便定位。
 
-Q 投影片 avg(grades) 中的 assert len(grades) != 0, 'no grades data' 若 grades 為空，結果是？
+Q In the slides, avg(grades) contains assert len(grades) != 0, 'no grades data'. What happens if grades is empty?
 + AssertionError: no grades data
 - ZeroDivisionError
-- 回傳 0
-- 回傳 None
+- It returns 0
+- It returns None
 E assert 在除法之前先擋下。
 
-Q 函式內遇到違反 spec 的參數（呼叫者無法合理繼續）時，比較好的作法是？
-+ raise 一個例外，讓呼叫者知道並決定如何處理
-- 默默回傳 None
-- 直接 print 錯誤然後繼續
-- 修改呼叫者的變數
+Q A function receives an argument that violates its spec and the caller cannot reasonably continue. What is the better approach?
++ Raise an exception so the caller knows and can decide how to handle it
+- Silently return None
+- Print an error and keep going
+- Modify the caller's variables
 E 回傳 None 容易被忽略，讓錯誤延後才出現（變成 covert bug）。
 
-Q SyntaxError 和其他例外的主要差別是？
-+ SyntaxError 在程式執行之前（解析階段）就會被發現
-- SyntaxError 可以被同一段程式的 try 捕捉
-- SyntaxError 只在執行到那一行才出現
-- SyntaxError 不會讓程式停止
+Q What is the main difference between SyntaxError and other exceptions?
++ SyntaxError is detected before the program runs (at parse time)
+- SyntaxError can be caught by a try in the same code
+- SyntaxError only appears when that line is executed
+- SyntaxError does not stop the program
 E 程式碼無法被解析，根本無法執行。
 
-Q 下列程式印出什麼？
+Q What does the code below print?
 C try:
 C     x = 1 / 0
 C except ZeroDivisionError:
@@ -266,7 +266,7 @@ C     print("C")
 - C
 E 發生例外 → except；else 不執行；finally 一定執行。
 
-Q 下列程式印出什麼？
+Q What does the code below print?
 C try:
 C     x = 1 / 1
 C except ZeroDivisionError:
@@ -281,42 +281,42 @@ C     print("C")
 - B
 E 沒有例外 → else；finally 一定執行。
 
-Q 沒有被任何 except 捕捉的例外會？
-+ 往呼叫者一層層傳遞，若都沒處理，程式終止並顯示 traceback
-- 自動被忽略
-- 讓函式回傳 None
-- 轉成警告訊息
+Q What happens to an exception that no except catches?
++ It is passed up to each caller in turn; if none handles it, the program stops and shows a traceback
+- It is ignored automatically
+- The function returns None
+- It turns into a warning
 E
 
-Q 下列哪一個「不是」投影片建議的除錯工具或方法？
-+ 隨機修改程式碼直到能跑
-- print 敘述
-- 讀錯誤訊息（traceback）
-- 用 bisection 縮小範圍
+Q Which of the following is NOT a debugging tool or method suggested in the slides?
++ Randomly changing the code until it runs
+- print statements
+- Reading the error message (traceback)
+- Using bisection to narrow down the location
 E 亂改容易引入新的 bug。
 
-Q 先寫測試再寫程式碼（或寫程式時就設計好測資），主要好處是？
-+ 及早發現錯誤，也讓 spec 更清楚
-- 讓程式跑得更快
-- 不需要再除錯
-- 可以省略 spec
+Q What is the main benefit of writing tests before the code (or designing test cases while writing it)?
++ Bugs are found early, and the spec becomes clearer
+- The program runs faster
+- No more debugging is needed
+- The spec can be skipped
 E
 
-Q 要測試 sqrt(x) 的黑箱測資，下列哪組最好？
-+ 0、1、完全平方數、小於 1 的數、非常大的數
-- 只測 4
-- 只測 4、9、16
-- 只測負數
+Q Which set of black box test cases for sqrt(x) is best?
++ 0, 1, perfect squares, numbers less than 1, and very large numbers
+- Only 4
+- Only 4, 9, 16
+- Only negative numbers
 E 涵蓋一般值與邊界值。
 
-Q 下列何者會在程式碼還沒執行任何一行前就被報告？
-+ 少了右括號
-- 除以 0
-- list 索引超出範圍
-- 字典查不到 key
+Q Which of the following is reported before any line of the code runs?
++ A missing closing parenthesis
+- Division by 0
+- A list index out of range
+- A key not found in a dictionary
 E 其他都是執行期例外。
 
-Q 下列程式印出什麼？
+Q What does the code below print?
 C def f(L):
 C     try:
 C         return L[3]
@@ -331,196 +331,196 @@ E 索引超出範圍被 except 接住。
 
 @8 Lec 8｜Object Oriented Programming
 
-Q 依投影片，Python 中每個物件都具有？
-+ 型別、內部資料表示，以及一組與物件互動的介面（methods）
-- 只有值
-- 只有名字
-- 只有方法
+Q According to the slides, every object in Python has:
++ A type, an internal data representation, and a set of procedures (methods) for interacting with it
+- Only a value
+- Only a name
+- Only methods
 E Python 中一切都是物件。
 
-Q class 與 instance 的關係是？
-+ class 定義型別（藍圖）；instance 是用 class 建立的具體物件
-- 兩者是同一個概念
-- instance 定義 class
-- 一個 class 只能建立一個 instance
+Q What is the relationship between a class and an instance?
++ A class defines a type (the blueprint); an instance is a concrete object created from the class
+- They are the same concept
+- An instance defines a class
+- A class can only create one instance
 E
 
-Q __init__ 的作用是？
-+ 建立 instance 時自動呼叫，用來初始化 data attributes
-- 刪除物件
-- 印出物件
-- 比較兩個物件
+Q What does __init__ do?
++ It is called automatically when an instance is created, to initialize its data attributes
+- Deletes the object
+- Prints the object
+- Compares two objects
 E
 
-Q 方法定義中的 self 代表？
-+ 呼叫這個方法的那個 instance
-- class 本身
-- 全域變數
-- 一定要叫 self 的關鍵字
+Q In a method definition, what does self refer to?
++ The instance the method is called on
+- The class itself
+- A global variable
+- A keyword that must be named self
 E self 只是慣例名稱，但第一個參數一定是 instance。
 
-Q c = Coordinate(3, 4); origin = Coordinate(0, 0)，下列哪一個與 c.distance(origin) 等價？
+Q c = Coordinate(3, 4); origin = Coordinate(0, 0). Which is equivalent to c.distance(origin)?
 + Coordinate.distance(c, origin)
 - Coordinate.distance(origin)
 - distance(c, origin)
 - c.distance(c, origin)
 E 透過 instance 呼叫時，Python 自動把 c 傳給 self。
 
-Q c = Coordinate(3, 4); origin = Coordinate(0, 0)，c.distance(origin) 的值？
+Q c = Coordinate(3, 4); origin = Coordinate(0, 0). What is c.distance(origin)?
 + 5.0
 - 7
 - 25
 - 5
 E √(3² + 4²) = 5.0，** 0.5 得到 float。
 
-Q 沒有定義 __str__ 時 print(c) 會印出？
-+ 類似 <__main__.Coordinate object at 0x...> 的字串
+Q If __str__ is not defined, what does print(c) print?
++ A string like <__main__.Coordinate object at 0x...>
 - <3,4>
 - TypeError
 - None
 E 預設顯示型別與記憶體位址。
 
-Q 關於 __str__ 何者正確？
-+ 必須回傳 str，否則 print 時會 TypeError
-- 可以回傳任何型別
-- 應該在裡面 print 而不 return
-- 不能自訂
+Q Which statement about __str__ is correct?
++ It must return a str; otherwise print raises TypeError
+- It can return any type
+- It should print inside instead of returning
+- It cannot be customized
 E __str__ returned non-string (type int)。
 
-Q 要讓自訂類別支援 p1 + p2，需要定義？
+Q To support p1 + p2 for a user-defined class, you must define:
 + __add__
 - __plus__
 - __sum__
 - __init__
 E
 
-Q 要讓自訂類別支援 len(obj)，需要定義？
+Q To support len(obj) for a user-defined class, you must define:
 + __len__
 - __size__
 - __count__
 - __length__
 E
 
-Q 要讓自訂類別支援 a < b，需要定義？
+Q To support a < b for a user-defined class, you must define:
 + __lt__
 - __less__
 - __cmp__
 - __gt__
 E __eq__ 對 ==，__lt__ 對 <。
 
-Q 沒有定義 __eq__ 時，兩個屬性完全相同的不同物件 a == b 的結果是？
-+ False，預設比較的是是否為同一個物件
+Q Without __eq__, what is a == b for two different objects whose attributes are all the same?
++ False; by default it checks whether they are the same object
 - True
 - TypeError
 - None
 E 要比內容須自行定義 __eq__。
 
-Q isinstance(c, Coordinate) 的用途是？
-+ 檢查 c 是否為 Coordinate（或其子類別）的 instance
-- 建立新的 Coordinate
-- 複製 c
-- 刪除 c 的屬性
+Q What is isinstance(c, Coordinate) used for?
++ Checking whether c is an instance of Coordinate (or a subclass of it)
+- Creating a new Coordinate
+- Copying c
+- Deleting c's attributes
 E
 
-Q type(c) 的結果（c 是 Coordinate 物件）？
+Q What is type(c), where c is a Coordinate object?
 + <class '__main__.Coordinate'>
 - <class 'object'>
 - Coordinate(3, 4)
 - <class 'type'>
 E type(Coordinate) 才是 <class 'type'>。
 
-Q data attribute 與 method 的差別是？
-+ data attribute 存資料（如 self.x）；method 是屬於 class 的函式（如 distance）
-- 兩者相同
-- method 不能有參數
-- data attribute 不能被修改
+Q What is the difference between a data attribute and a method?
++ A data attribute stores data (e.g. self.x); a method is a function that belongs to the class (e.g. distance)
+- They are the same
+- A method cannot take parameters
+- A data attribute cannot be modified
 E method 又稱 procedural attribute。
 
-Q 方法定義漏寫 self：def distance(other):，呼叫 c.distance(origin) 會？
-+ TypeError：takes 1 positional argument but 2 were given
-- 正常執行
+Q A method is defined without self: def distance(other):. What happens on c.distance(origin)?
++ TypeError: takes 1 positional argument but 2 were given
+- It runs normally
 - NameError
-- 回傳 None
+- It returns None
 E Python 自動把 c 當第一個參數，加上 origin 共 2 個。
 
-Q 投影片 Fraction 的 __add__ 應回傳？
-+ 一個新的 Fraction 物件
-- 修改 self 後回傳 None
-- 一個 float
-- 一個 tuple
+Q In the slides, what should Fraction's __add__ return?
++ A new Fraction object
+- None, after modifying self
+- A float
+- A tuple
 E 例如 Fraction(top, bott)。
 
-Q 投影片 Fraction 定義 __float__ 後，float(f) 的意義是？
-+ 回傳 num / denom 的浮點數值
-- 把 f 改成 float 型別的物件
-- 回傳分子
+Q In the slides, after Fraction defines __float__, what does float(f) mean?
++ It returns num / denom as a float
+- It turns f into an object of type float
+- It returns the numerator
 - TypeError
 E
 
-Q 投影片 intSet 的 insert(e) 會？
-+ 只有當 e 不在 self.vals 中時才加入
-- 不論是否存在都加入
-- 回傳新的 intSet
-- 先排序再加入
+Q What does insert(e) of intSet in the slides do?
++ Adds e only if e is not already in self.vals
+- Adds e whether or not it is already there
+- Returns a new intSet
+- Sorts first, then adds
 E 集合不重複。
 
-Q 投影片 intSet 的 remove(e) 在 e 不存在時會？
-+ 引發 ValueError（str(e) + ' not found'）
-- 靜默略過
-- 回傳 False
-- 刪除全部元素
+Q What does remove(e) of intSet in the slides do when e is not present?
++ Raises ValueError(str(e) + ' not found')
+- Silently does nothing
+- Returns False
+- Removes every element
 E 內部用 try/except 包住 list.remove，再 raise ValueError。
 
-Q 資料抽象化（data abstraction / encapsulation）的主要好處是？
-+ 介面與實作分離，使用者不需知道內部表示，可改實作而不影響使用者
-- 程式一定比較快
-- 不需要寫 method
-- 不需要測試
+Q What is the main benefit of data abstraction (encapsulation)?
++ The interface is separated from the implementation, so users need not know the internal representation, and the implementation can change without affecting them
+- The program is always faster
+- No methods are needed
+- No testing is needed
 E
 
-Q 下列關於 OOP 的優點，何者正確？
-+ 把資料和操作資料的程序綁在一起，方便模組化、重用與維護
-- 只能用在 GUI 程式
-- 讓程式不需要函式
-- 讓所有屬性都無法被修改
+Q Which statement about the advantages of OOP is correct?
++ It bundles data with the procedures that operate on it, which helps modularity, reuse, and maintenance
+- It can only be used for GUI programs
+- It removes the need for functions
+- It makes every attribute unmodifiable
 E
 
-Q p = Coordinate(1, 2); q = p; q.x = 10，之後 p.x 為何？
+Q p = Coordinate(1, 2); q = p; q.x = 10. What is p.x afterwards?
 + 10
 - 1
 - AttributeError
 - None
 E 自訂物件是 mutable，q = p 只是 alias。
 
-Q 在 class 中定義方法時，第一個參數通常命名為？
+Q When defining a method in a class, the first parameter is usually named:
 + self
 - this
 - cls
 - obj
 E cls 用在 classmethod。
 
-Q 下列敘述何者正確？
-+ 同一個 class 可以建立多個 instance，各自有自己的 data attribute 值
-- 所有 instance 共用 self.x
-- instance 不能有 data attribute
-- 建立 instance 時不會呼叫 __init__
+Q Which statement is correct?
++ One class can create many instances, each with its own data attribute values
+- All instances share self.x
+- Instances cannot have data attributes
+- __init__ is not called when an instance is created
 E self.x 屬於各個 instance；class 層級的變數才共用。
 
-Q Python 中，外部程式碼直接修改 c.x = 100 會？
-+ 可以成功；Python 沒有真正的 private，但良好風格是透過 method 存取
+Q In Python, what happens when outside code directly sets c.x = 100?
++ It succeeds; Python has no true private attributes, but good style is to go through methods
 - AttributeError
 - TypeError
-- 只有在 class 內才能執行
+- It only works inside the class
 E 慣例上用 _x 表示內部使用。
 
-Q 屬性名稱以單一底線開頭（如 self._x），代表？
-+ 慣例上表示內部使用，外部不應直接存取（但 Python 不強制）
-- 該屬性無法被存取
-- 該屬性是 class variable
+Q What does an attribute name starting with a single underscore (e.g. self._x) mean?
++ By convention it is for internal use and should not be accessed from outside (but Python does not enforce this)
+- The attribute cannot be accessed
+- The attribute is a class variable
 - SyntaxError
 E 兩個底線 __x 會做 name mangling。
 
-Q 下列程式印出什麼？
+Q What does the code below print?
 C class P:
 C     def __init__(self, v):
 C         self.v = v
@@ -533,20 +533,20 @@ C print(P(3))
 - TypeError
 E print 會呼叫 __str__。
 
-Q 下列程式會？
+Q What does the code below do?
 C class P:
 C     def __init__(self, v):
 C         self.v = v
 C     def __str__(self):
 C         return self.v
 C print(P(3))
-+ TypeError：__str__ returned non-string
-- 印出 3
-- 印出 P(3)
-- 印出 None
++ TypeError: __str__ returned non-string
+- Prints 3
+- Prints P(3)
+- Prints None
 E __str__ 必須回傳字串。
 
-Q 下列程式 print(a == b) 印出什麼？
+Q What does print(a == b) print for the code below?
 C class P:
 C     def __init__(self, v):
 C         self.v = v
@@ -559,7 +559,7 @@ C a = P(1); b = P(1)
 - None
 E 有定義 __eq__ 就依內容比較；但 a is b 仍為 False。
 
-Q 下列程式 len(s) 為何？
+Q For the code below, what is len(s)?
 C class S:
 C     def __init__(self):
 C         self.vals = [1, 2, 3]
@@ -572,49 +572,49 @@ C s = S()
 - 0
 E len(s) 會呼叫 s.__len__()。
 
-Q 定義 class 時寫 class Coordinate(object):，括號中的 object 代表？
-+ Coordinate 繼承自 Python 最基本的 object 類別
-- Coordinate 是一個物件而不是類別
-- 建構子的參數
-- 一定要寫，否則 SyntaxError
+Q What does object mean in class Coordinate(object):?
++ Coordinate inherits from object, the most basic class in Python
+- Coordinate is an object, not a class
+- It is a parameter of the constructor
+- It is required; otherwise SyntaxError
 E Python 3 中省略也會自動繼承 object。
 
-Q 建立物件 c = Coordinate(3, 4) 時，3 與 4 會傳給？
-+ __init__ 的 x 與 y 參數（self 自動提供）
-- __str__
-- distance
-- class 本身的變數
+Q When c = Coordinate(3, 4) is created, where are 3 and 4 passed?
++ To the x and y parameters of __init__ (self is supplied automatically)
+- To __str__
+- To distance
+- To variables of the class itself
 E
 
-Q 投影片 intSet 的 __str__ 輸出格式例如 {1,2,3}，裡面先做了什麼？
-+ 先把 self.vals 排序再組字串
-- 先刪除重複元素
-- 先把元素轉成 float
-- 不做任何處理
+Q intSet's __str__ in the slides prints a format like {1,2,3}. What does it do first?
++ Sorts self.vals, then builds the string
+- Removes duplicate elements
+- Converts the elements to float
+- Nothing
 E self.vals.sort()，再用 ',' 串接。
 
-Q 下列何者是 special method（dunder method）？
+Q Which of the following is a special (dunder) method?
 + __init__
 - distance
 - get_age
 - insert
 E 前後各兩條底線，由 Python 在特定情況自動呼叫。
 
-Q 物件導向中「介面（interface）」指的是？
-+ 外部可以使用的方法與其行為說明
-- 物件在記憶體中的位址
-- class 的內部資料結構
-- 檔案名稱
+Q In object-oriented programming, what is the "interface"?
++ The methods that outside code can use, and descriptions of how they behave
+- The object's address in memory
+- The class's internal data structure
+- The file name
 E
 
-Q intSet 內部用 list 實作，之後改成用 dict 實作，使用者程式需要修改嗎？
-+ 不需要，只要介面（方法名稱與行為）不變
-- 需要全部改寫
-- 只需要改 import
-- 一定會出錯
+Q intSet is implemented with a list internally and later changed to use a dict. Does user code need to change?
++ No, as long as the interface (method names and behavior) stays the same
+- Yes, it must all be rewritten
+- Only the import needs to change
+- It will always break
 E 這就是封裝的好處。
 
-Q 下列程式印出什麼？
+Q What does the code below print?
 C class C:
 C     def __init__(self):
 C         self.n = 0
