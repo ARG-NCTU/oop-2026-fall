@@ -1,0 +1,380 @@
+Q Which of the following operations is O(1)?
++ Accessing a list element by index, L[i]
+- Linear search in a list, e in L
+- Sorting a list
+- Generating all subsets of a list
+Q What are the complexities of fact_iter(n) and the recursive fact_recur(n)?
++ Both are O(n)
+- Iterative O(n), recursive O(2ⁿ)
+- Iterative O(1), recursive O(n)
+- Both are O(log n)
+Q What is the complexity of bisection search (passing indices, no slicing)?
++ O(log n)
+- O(n)
+- O(n log n)
+- O(1)
+Q bisect_search1 passes the slice L[:half] down in each recursive call. According to the slides, what is its complexity?
++ O(n): it makes log n calls, but the copied slice halves each time, adding up to about 2n
+- O(log n), because it recurses only log n times
+- O(1)
+- O(2ⁿ)
+Q What does bisect_search2 improve by using low and high indices instead of slicing?
++ It no longer copies the list; each level does constant work, for O(log n) in total
+- The recursion depth becomes 1
+- The list no longer needs to be sorted
+- It becomes O(1)
+Q What is the correct way to analyze the complexity of a recursive function?
++ Consider both the number of recursive calls and the work done inside each call
+- Look only at the recursion depth
+- Look only at the base case
+- Recursion is always O(n)
+Q Which statement is FALSE?
++ If the input is halved each time, the whole thing is always O(log n)
+- Bisection search (passing indices) is O(log n)
+- Merge sort halves each time but is O(n log n) overall
+- The cost of copying slices must be included in the complexity
+Q What is the precondition for bisection search?
++ The list is sorted
+- The list has even length
+- The list has no duplicates
+- The list length is a power of 2
+Q What is the complexity of intToStr(i) in the slides (i = i // 10 each time), relative to the value of i?
++ O(log i)
+- O(i)
+- O(1)
+- O(i²)
+Q What is the complexity of the code below (taking the value of n as the input size)?
++ O(log n)
+- O(n)
+- O(1)
+- O(n²)
+Q Roughly what is the complexity of recursive fib(n) without memo?
++ O(2ⁿ) (exponential)
+- O(n)
+- O(log n)
+- O(n²)
+Q genSubsets(L) in the slides generates the power set. What is its complexity?
++ O(2ⁿ), because it must generate 2ⁿ subsets
+- O(n)
+- O(n²)
+- O(log n)
+Q How many subsets does genSubsets([1, 2, 3]) return?
++ 8
+- 6
+- 3
+- 7
+Q What is the recursive idea behind genSubsets?
++ Find all subsets without the last element, then add the last element to each of them, and combine both groups
+- Remove the first element each time
+- Sort first, then split in half
+- List all pairs with two nested loops
+Q What is the complexity of Towers of Hanoi?
++ O(2ⁿ)
+- O(n)
+- O(n²)
+- O(log n)
+Q Which of the following have exponential complexity?
++ Towers of Hanoi, power set, fib without memo
+- linear search, fact_iter
+- bisection search, intToStr
+- merge sort
+Q Which of the following is O(log n)?
++ bisection search (passing indices)
+- linear search
+- merge sort
+- selection sort
+Q Which of the following is O(n log n)?
++ merge sort
+- bisection search
+- bubble sort
+- linear search
+Q What is the complexity of the code below?
++ O(n)
+- O(2ⁿ)
+- O(log n)
+- O(n²)
+Q What is the complexity of the code below?
++ O(2ⁿ)
+- O(n)
+- O(n²)
+- O(log n)
+Q What is the complexity of the code below?
++ O(log n)
+- O(n)
+- O(2ⁿ)
+- O(1)
+Q What is the complexity of the code below?
++ O(n²)
+- O(n)
+- O(log n)
+- O(1)
+Q Roughly what is the complexity of fib with memoization?
++ O(n)
+- O(2ⁿ)
+- O(n²)
+- O(1)
+Q Which statement is correct?
++ Recursive and iterative implementations of the same algorithm can have the same complexity
+- Recursion is always one order slower than iteration
+- Iteration is always O(n)
+- Recursion is always exponential
+Q What is the total cost of doing k linear searches on a list of length n?
++ O(k·n)
+- O(k + n)
+- O(log n)
+- O(n log n)
+Q What is the complexity of the code below?
++ O(n²)
+- O(n)
+- O(n log n)
+- O(log n)
+Q What is the complexity of the code below?
++ O(n)
+- O(n²)
+- O(log n)
+- O(1)
+Q Why is the recursion depth of bisection log n?
++ The range halves on each call, and after halving log₂ n times only 1 element is left
+- Because there are log n base cases
+- Because the list has log n elements
+- Because each call makes log n calls
+Q An algorithm takes 1 second for n = 1000 and about 2 seconds for n = 2000. It is most likely:
++ O(n)
+- O(n²)
+- O(2ⁿ)
+- O(1)
+Q An algorithm takes 1 second for n = 1000 and about 4 seconds for n = 2000. It is most likely:
++ O(n²)
+- O(n)
+- O(log n)
+- O(n log n)
+Q What makes bisect_search1 cost more than O(log n)?
++ The slice L[:half] in each recursive call copies elements
+- Comparing L[half] with e
+- Computing half = len(L) // 2
+- Returning True
+Q How many times does the loop in intToStr run for i = 12345?
++ 5
+- 12345
+- 1
+- 14
+Q What is the complexity of the code below?
++ O(log n)
+- O(n)
+- O(n²)
+- O(1)
+Q What does exponential complexity usually mean for a problem?
++ Running time explodes as the input grows a little, so only small n can be handled, or an approximate solution is needed
+- It can always be solved quickly
+- It is about the same as O(n)
+- It only appears in sorting
+Q What is the complexity of the code below?
++ O(n log n)
+- O(n²)
+- O(n)
+- O(log n)
+Q In genSubsets, how long is "smaller + new" compared with smaller?
++ Twice as long
+- The same
+- One element longer
+- n times as long
+Q When might an O(n²) algorithm run faster than an O(n log n) algorithm?
++ When n is small and the O(n log n) algorithm has a large constant factor
+- When n is very large
+- Never
+- Only when the list is already sorted
+Q What is the complexity of the code below (L has length n)?
++ It depends on the complexity of sort; Python's sort is O(n log n)
+- O(1), because it only returns L2[0]
+- O(log n)
+- O(2ⁿ)
+Q What is the precondition for bisection search?
++ The list must be sorted
+- The elements must be integers
+- The list length must be a power of 2
+- There is no precondition
+Q What happens if bisection search is run on an unsorted list?
++ It may return a wrong answer
+- It is just slower, but the answer is still correct
+- It sorts the list automatically first
+- It always raises IndexError
+Q When searching only once, why is "sort first, then bisection" not faster than plain linear search?
++ Sorting takes at least O(n) (every element must be looked at once), which is already no better than O(n) linear search
+- Bisection search is O(n²)
+- Sorting is O(1)
+- It is faster
+Q When is "sort first, then search" worth it?
++ When the same list is searched many times, so the sorting cost is amortized
+- When searching only once
+- When the list is small
+- Always
+Q How does monkey sort / bogo sort work, and what is its worst case?
++ Shuffle randomly until sorted; the worst case is unbounded
+- Compare and swap neighbors; O(n²)
+- Split in half recursively; O(n log n)
+- Pick the smallest each time; O(n²)
+Q How does bubble sort work?
++ Repeatedly compare adjacent elements and swap them if out of order, until a pass makes no swaps
+- Each time, pick the minimum and put it at the front
+- Split the list in half recursively, then merge
+- Shuffle randomly
+Q What is the worst-case complexity of bubble sort?
++ O(n²)
+- O(n log n)
+- O(n)
+- O(log n)
+Q What is the best case of bubble sort on an already sorted list?
++ O(n): the first pass makes no swaps, so it stops
+- O(n²)
+- O(1)
+- O(log n)
+Q After the FIRST pass of bubble sort on [5, 3, 1, 4], the list is:
++ [3, 1, 4, 5]
+- [1, 3, 4, 5]
+- [3, 5, 1, 4]
+- [1, 5, 3, 4]
+Q After each pass of bubble sort, what is always true?
++ The largest value in the unsorted part has moved to the end of that part
+- The smallest value has moved to the front
+- Everything is sorted
+- The median is in place
+Q How does selection sort work?
++ In each pass, find the smallest remaining element and put it at the front of the unsorted part
+- Compare and swap adjacent elements
+- Split in half recursively, then merge
+- Shuffle randomly
+Q What is the complexity of selection sort?
++ O(n²) regardless of the input
+- O(n) when already sorted
+- O(n log n)
+- O(log n)
+Q What is the loop invariant of selection sort?
++ The prefix is sorted, and no element in it is larger than any element in the suffix
+- The suffix is sorted
+- The middle is sorted
+- There is no invariant
+Q After the first pass (suffixSt = 0) of selection_sort from the slides on [5, 3, 1, 4], what is L[0]?
++ 1
+- 5
+- 3
+- 4
+Q What is the basic strategy of merge sort?
++ Divide and conquer: split into two halves, sort each recursively, then merge the two sorted lists
+- Compare and swap neighbors
+- Pick the smallest each time
+- Shuffle randomly
+Q What is the complexity of merge sort?
++ O(n log n)
+- O(n²)
+- O(log n)
+- O(n)
+Q Why is merge sort O(n log n)?
++ There are log n levels of splitting, and the total merge work at each level is O(n)
+- There are n levels, each O(log n)
+- It handles only one element at a time
+- Because it uses bisection search
+Q What is the complexity of merging two sorted lists of length n/2 each?
++ O(n)
+- O(log n)
+- O(n²)
+- O(1)
+Q What is the base case of merge_sort in the slides?
++ When len(L) < 2, return a copy of L
+- len(L) == 3
+- When L is already sorted
+- There is no base case
+Q What is merge([1, 4, 6], [2, 3, 8])?
++ [1, 2, 3, 4, 6, 8]
+- [1, 4, 6, 2, 3, 8]
+- [2, 3, 8, 1, 4, 6]
+- [1, 2, 4, 3, 6, 8]
+Q During merge, one side runs out first. What happens to the remaining elements?
++ They are appended to the result in order, with no more comparisons
+- They are sorted again and then appended
+- They are thrown away
+- merge_sort is called on them again
+Q Which sort is O(n log n) for every input?
++ Merge sort
+- Bubble sort
+- Selection sort
+- Monkey sort
+Q What do bubble_sort and selection_sort in the slides do?
++ Modify the list passed in, in place (mutate)
+- Return a new list and leave the original unchanged
+- Return None and modify nothing
+- Turn the list into a tuple
+Q What does merge_sort in the slides do?
++ Returns a new sorted list, using extra space
+- Modifies the list passed in, in place
+- Returns None
+- Only sorts numbers
+Q For merge sort on a list of length n, roughly how deep does the recursive splitting go?
++ log₂ n
+- n
+- n²
+- 1
+Q Which comparison is correct (for large n)?
++ Merge sort is faster than bubble sort and selection sort
+- Bubble sort is always the fastest
+- All three are the same
+- Selection sort is the fastest
+Q Comparing search algorithms: what are the complexities of linear search and bisection search respectively?
++ O(n), O(log n)
+- O(log n), O(n)
+- O(n²), O(n)
+- O(1), O(log n)
+Q In the code below (bubble_sort from the slides), what does the variable swap do?
++ It records whether this pass made NO swaps; if no swap happened, swap stays True and the loop ends
+- It counts the number of swaps
+- It records the position of the maximum
+- It does nothing
+Q Bubble sort on [4, 3, 2, 1] (each pass compares from start to end): at least how many passes that make swaps are needed?
++ 3
+- 1
+- 4
+- 2
+Q How many comparisons does selection sort make on an already sorted list?
++ Still about n²/2, the same as on an unsorted list
+- 0
+- n
+- log n
+Q What is the complexity of merge sort on an already sorted list?
++ Still O(n log n)
+- O(n)
+- O(1)
+- O(n²)
+Q Which statement is FALSE?
++ Selection sort stops early on an already sorted list
+- Bubble sort can stop after a pass with no swaps
+- Merge sort needs extra space
+- Bisection search needs a sorted list
+Q To search a very large list 1000 times, which strategy is better?
++ Sort once with merge sort, then use bisection search each time
+- Use linear search every time
+- Re-sort before every search
+- Sort with monkey sort, then search
+Q In the merge step of merge sort, after comparing left[i] and right[j], what happens?
++ The smaller one is added to the result, and that side's index moves forward by one
+- Both are added to the result
+- The two are swapped
+- The larger one is deleted
+Q Which of the sorting algorithms in the slides is recursive?
++ merge sort
+- bubble sort
+- selection sort
+- None of the above
+Q If n = 1,000,000, roughly what fraction of n² is n log₂ n?
++ About 2/100,000 (n log n is about 2×10⁷, n² is 10¹²)
+- The same
+- Half
+- Ten times
+Q Which describes the improvement of linear search on a sorted list?
++ It stops early when it sees an element larger than the target; faster on average, but the worst case is still O(n)
+- It becomes O(log n)
+- It becomes O(1)
+- It cannot be used on a sorted list
+Q Which sorting algorithm uses divide and conquer?
++ Merge sort
+- Bubble sort
+- Selection sort
+- Monkey sort
