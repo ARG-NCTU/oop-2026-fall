@@ -1,104 +1,104 @@
 @9 Lec 9｜Python Classes and Inheritance
 
-Q 使用 getter / setter 而不直接存取 a.age 的主要理由是？
-+ 保持資訊隱藏，內部表示改變時外部程式碼不必修改
-- Python 禁止直接存取屬性
-- 執行速度較快
-- 才能被繼承
+Q What is the main reason to use getters/setters instead of accessing a.age directly?
++ Information hiding: outside code does not need to change when the internal representation changes
+- Python forbids direct attribute access
+- It runs faster
+- It is required for inheritance
 E
 
-Q def set_name(self, newname="") 中的 newname="" 稱為？
-+ 預設參數（default argument），呼叫時可省略
-- 必填參數
-- class variable
-- 關鍵字參數錯誤
+Q In def set_name(self, newname=""), what is newname="" called?
++ A default argument; it can be omitted in the call
+- A required argument
+- A class variable
+- A keyword argument error
 E a.set_name() 會把 name 設為 ""。
 
-Q 在 class 外執行 a.size = "tiny"（class 中沒有 size）會？
-+ 動態新增一個 instance attribute（合法但風格不好）
+Q Outside the class, a.size = "tiny" is executed (the class has no size). What happens?
++ A new instance attribute is added dynamically (legal, but bad style)
 - AttributeError
-- 修改 class 定義
+- The class definition is modified
 - SyntaxError
 E
 
-Q class Cat(Animal): 中，Animal 是 Cat 的？
-+ 父類別（parent / superclass）
-- 子類別
-- instance
-- 方法
+Q In class Cat(Animal):, what is Animal to Cat?
++ The parent class (superclass)
+- A subclass
+- An instance
+- A method
 E
 
-Q 子類別可以對父類別做哪些事？
-+ 新增屬性、新增方法、override 父類別的方法
-- 只能使用父類別的方法，不能新增
-- 只能新增屬性
-- 只能刪除父類別的方法
+Q What can a subclass do relative to its parent class?
++ Add new attributes, add new methods, and override the parent's methods
+- Only use the parent's methods, without adding any
+- Only add attributes
+- Only delete the parent's methods
 E
 
-Q Cat 繼承 Animal，但 Cat 沒定義 __init__，那麼 Cat(5) 會？
-+ 使用繼承來的 Animal.__init__
-- 報錯，Cat 必須自己定義 __init__
-- 建立一個沒有任何屬性的物件
-- 呼叫 object.__init__ 並忽略 5
+Q Cat inherits from Animal but does not define __init__. What does Cat(5) do?
++ Uses the inherited Animal.__init__
+- Raises an error; Cat must define its own __init__
+- Creates an object with no attributes
+- Calls object.__init__ and ignores 5
 E
 
-Q 子類別自己定義了 __init__，父類別的 __init__ 會？
-+ 不會自動執行，需要自己呼叫 Animal.__init__(self, ...) 或 super().__init__(...)
-- 一定會先自動執行
-- 會在子類別 __init__ 結束後自動執行
-- 被刪除
+Q If a subclass defines its own __init__, what happens to the parent's __init__?
++ It does not run automatically; you must call Animal.__init__(self, ...) or super().__init__(...) yourself
+- It always runs automatically first
+- It runs automatically after the subclass __init__ finishes
+- It is deleted
 E 常見誤解。
 
-Q Person.__init__ 中寫 Animal.__init__(self, age) 的目的是？
-+ 用父類別的初始化設定 age 與 name 等共通屬性
-- 建立一個新的 Animal 物件
-- 讓 Person 不再繼承 Animal
-- 呼叫 Animal 的 __str__
+Q What is the purpose of writing Animal.__init__(self, age) inside Person.__init__?
++ To use the parent's initialization to set common attributes such as age and name
+- To create a new Animal object
+- To make Person stop inheriting from Animal
+- To call Animal's __str__
 E 傳入的是同一個 self，不會產生新物件。
 
-Q Animal.__init__(self, age) 與 super().__init__(age) 的差別？
-+ super() 不用傳 self 也不用寫死父類名稱；單一繼承時效果相同
-- super() 會建立新的父類別物件
-- Animal.__init__ 不需要傳 self
-- 兩者完全不能互換
+Q What is the difference between Animal.__init__(self, age) and super().__init__(age)?
++ super() does not need self or a hard-coded parent class name; with single inheritance they have the same effect
+- super() creates a new parent object
+- Animal.__init__ does not need self
+- They can never be swapped
 E 投影片用前者；一般程式常用後者。
 
-Q 呼叫 obj.method() 時，Python 找方法的順序？
-+ 先找 instance 與自己的 class，找不到再往父類別一層層找
-- 先找父類別，再找子類別
-- 只找父類別
-- 隨機
+Q When obj.method() is called, in what order does Python look for the method?
++ First the instance and its own class, then up through the parent classes one level at a time
+- First the parent class, then the subclass
+- Only the parent class
+- Random
 E
 
-Q Student 繼承 Person 並定義自己的 speak()，s.speak() 會執行？
-+ Student.speak（override）
+Q Student inherits from Person and defines its own speak(). What does s.speak() run?
++ Student.speak (it overrides)
 - Person.speak
-- 兩者都執行
-- 報錯
+- Both
+- An error
 E
 
-Q Cat 定義了 speak()，但 Animal 沒有。a = Animal(3); a.speak() 會？
+Q Cat defines speak(), but Animal does not. a = Animal(3); a.speak() does what?
 + AttributeError
-- 印出 meow
-- 回傳 None
-- 呼叫 object.speak
+- Prints meow
+- Returns None
+- Calls object.speak
 E 父類別不會擁有子類別新增的方法。
 
-Q s 是 Student（Student → Person → Animal），isinstance(s, Animal) 為何？
+Q s is a Student (Student → Person → Animal). What is isinstance(s, Animal)?
 + True
 - False
 - TypeError
-- 取決於 s 的屬性
+- It depends on s's attributes
 E 子類別的 instance 也是祖先類別的 instance。
 
-Q Rabbit 中定義在 class 層級的 tag = 1 是？
-+ class variable，所有 instance 共用
-- instance variable
-- 區域變數
-- 常數，不能修改
+Q In Rabbit, tag = 1 is defined at class level. What is it?
++ A class variable, shared by all instances
+- An instance variable
+- A local variable
+- A constant that cannot be changed
 E
 
-Q 下列程式中，建立 r2 之後 r1.rid 為何？
+Q For the code below, what is r1.rid after r2 is created?
 C class Rabbit:
 C     tag = 1
 C     def __init__(self):
@@ -112,95 +112,95 @@ C r2 = Rabbit()
 - AttributeError
 E self.rid 存的是當時的整數值，之後 class 計數器增加不影響。
 
-Q 承上題，建立 r1、r2 之後 Rabbit.tag 為何？
+Q Continuing the previous question, what is Rabbit.tag after r1 and r2 are created?
 + 3
 - 1
 - 2
 - 0
 E 每建立一隻 +1。
 
-Q 執行後 A.tag、a1.tag、A().tag 分別為何？
+Q After running the code below, what are A.tag, a1.tag, and A().tag respectively?
 C class A:
 C     tag = 1
 C a1 = A()
 C a1.tag = 99
-+ 1、99、1
-- 99、99、99
-- 99、99、1
-- 1、1、1
++ 1, 99, 1
+- 99, 99, 99
+- 99, 99, 1
+- 1, 1, 1
 E 透過 instance 賦值會在 instance 上建立新屬性，遮住 class variable。
 
-Q 要真正改變所有 instance 共用的 class variable，應該寫？
-+ Rabbit.tag = 新值
-- self.tag = 新值
-- r1.tag = 新值
-- tag = 新值（在方法內）
+Q To really change a class variable shared by all instances, you should write:
++ Rabbit.tag = new_value
+- self.tag = new_value
+- r1.tag = new_value
+- tag = new_value (inside a method)
 E
 
-Q str(1).zfill(3) 的結果？
+Q What is str(1).zfill(3)?
 + '001'
 - '1'
 - '100'
 - 1
 E zfill 在左邊補 0 到指定長度。
 
-Q 投影片 Rabbit 的 __add__：r4 = r1 + r2 的結果是？
-+ 一隻新的 Rabbit，年齡 0，父母為 r1 與 r2
-- r1 的年齡加上 r2 的年齡
+Q With Rabbit's __add__ from the slides, what is r4 = r1 + r2?
++ A new Rabbit of age 0 whose parents are r1 and r2
+- r1's age plus r2's age
 - TypeError
-- 修改 r1 的 parent
+- r1's parent is modified
 E return Rabbit(0, self, other)。
 
-Q 投影片 Rabbit 的 __eq__ 為什麼要檢查兩種父母順序？
-+ parent1/parent2 順序不同但其實是同一對父母，也應視為相等
-- 語法規定
-- 為了加快比較
-- 為了避免無窮遞迴
+Q Why does Rabbit's __eq__ in the slides check both orders of the parents?
++ If parent1/parent2 are in a different order but are really the same pair, the rabbits should still be equal
+- The syntax requires it
+- To make the comparison faster
+- To avoid infinite recursion
 E
 
-Q 投影片 Rabbit 的 __eq__ 比較父母時用的是？
-+ 父母的 rid
-- 父母的 age
-- 父母物件的記憶體位址
-- 父母的 name
+Q What does Rabbit's __eq__ in the slides compare for the parents?
++ The parents' rid
+- The parents' age
+- The parents' memory addresses
+- The parents' name
 E 比 rid 而不是直接比物件，可避免遞迴呼叫 __eq__。
 
-Q r1、r2 是第一代兔子（沒有父母，parent 為 None），r1 == r2 會？
-+ AttributeError，因為 None 沒有 rid
+Q r1 and r2 are first-generation rabbits (no parents; parent is None). What does r1 == r2 do?
++ AttributeError, because None has no rid
 - True
 - False
 - TypeError
 E self.parent1.rid 在 parent1 是 None 時出錯；投影片只比較有父母的兔子。
 
-Q 投影片 Animal 的 __init__ 設定 self.name = None，代表？
-+ 剛建立時沒有名字，之後可用 set_name 設定
-- name 屬性不存在
-- 名字固定為 'None'
-- 不能被修改
+Q Animal's __init__ in the slides sets self.name = None. What does this mean?
++ It has no name when first created; set_name can set one later
+- The name attribute does not exist
+- The name is always 'None'
+- It cannot be modified
 E
 
-Q Student 的 speak() 用 random.random() 決定說什麼，這展示了？
-+ 子類別可以用完全不同的實作 override 父類別的方法
-- random 只能在子類別使用
-- 父類別必須有 random
-- 子類別不能有新的 import
+Q Student's speak() uses random.random() to decide what to say. What does this show?
++ A subclass can override a parent's method with a completely different implementation
+- random can only be used in subclasses
+- The parent class must have random
+- A subclass cannot have new imports
 E
 
-Q Person 新增了 self.friends = [] 與 add_friend 方法，這展示了？
-+ 子類別可以新增父類別沒有的屬性和方法
-- 子類別只能 override
-- friends 是 class variable
-- 父類別也會有 friends
+Q Person adds self.friends = [] and an add_friend method. What does this show?
++ A subclass can add attributes and methods that the parent does not have
+- A subclass can only override
+- friends is a class variable
+- The parent class also gets friends
 E
 
-Q 若 friends = [] 寫在 class 層級（class variable）而不是 __init__ 內，會發生？
-+ 所有 Person 共用同一個 friends list，一人加朋友大家都看得到
-- 每個 Person 有自己的 list
+Q What happens if friends = [] is written at class level (a class variable) instead of inside __init__?
++ All Persons share one friends list, so when one adds a friend, everyone sees it
+- Each Person has its own list
 - SyntaxError
-- friends 永遠是空的
+- friends is always empty
 E mutable 的 class variable 是共用的同一個物件（aliasing）。
 
-Q 下列程式印出什麼？
+Q What does the code below print?
 C class Animal:
 C     def speak(self):
 C         return "..."
@@ -215,7 +215,7 @@ C print([p.speak() for p in pets])
 - AttributeError
 E 每個物件依自己的 class 找方法（多型）。
 
-Q 下列程式印出什麼？
+Q What does the code below print?
 C class A:
 C     def f(self):
 C         return "A"
@@ -231,7 +231,7 @@ C print(B().g())
 - AttributeError
 E g 繼承自 A，但 self 是 B 的 instance，self.f() 會找到 B.f。
 
-Q 下列程式印出什麼？
+Q What does the code below print?
 C class A:
 C     def __init__(self):
 C         self.x = 1
@@ -246,7 +246,7 @@ C print(b.x)
 - None
 E B 的 __init__ 沒呼叫 A.__init__，所以 self.x 從未被設定。
 
-Q 下列程式印出什麼？
+Q What does the code below print?
 C class A:
 C     def __init__(self):
 C         self.x = 1
@@ -262,7 +262,7 @@ C print(b.x + b.y)
 - 1
 E 有呼叫父類別 __init__ 就有 x。
 
-Q 下列程式印出什麼？
+Q What does the code below print?
 C class Animal:
 C     def __init__(self, age):
 C         self.age = age
@@ -277,49 +277,49 @@ C print(Cat(3))
 - TypeError
 E Cat 沒 override __str__，用繼承來的版本。
 
-Q 繼承（inheritance）的主要好處是？
-+ 重用父類別的程式碼，只撰寫子類別不同的部分
-- 讓程式執行更快
-- 避免使用 class
-- 讓所有屬性變 private
+Q What is the main benefit of inheritance?
++ Reusing the parent's code and writing only what is different in the subclass
+- The program runs faster
+- Avoiding classes
+- Making every attribute private
 E
 
-Q 「Student is a Person」這種關係最適合用？
-+ 繼承
-- 把 Person 存成 Student 的一個字串屬性
-- dictionary
-- 全域變數
+Q The relationship "a Student is a Person" is best modeled with:
++ Inheritance
+- Storing Person as a string attribute of Student
+- A dictionary
+- A global variable
 E is-a 關係用繼承。
 
-Q 投影片 Person 的 age_diff(self, other) 中 other 是？
-+ 另一個 Person 物件
-- 一個整數
-- Person class 本身
-- 一個字串
+Q In Person's age_diff(self, other) in the slides, what is other?
++ Another Person object
+- An integer
+- The Person class itself
+- A string
 E diff = self.age - other.age。
 
-Q 投影片 Animal 有 get_age 但 Rabbit 也有自己的 get_rid，下列敘述何者正確？
-+ Rabbit 可同時使用繼承來的 get_age 與自己的 get_rid
-- Rabbit 只能使用 get_rid
-- Rabbit 不能使用 get_age
-- get_rid 會覆蓋 get_age
+Q In the slides, Animal has get_age and Rabbit has its own get_rid. Which statement is correct?
++ Rabbit can use both the inherited get_age and its own get_rid
+- Rabbit can only use get_rid
+- Rabbit cannot use get_age
+- get_rid overrides get_age
 E 名稱不同，不是 override。
 
-Q 每建立一隻 Rabbit 都會得到唯一的 rid，這是靠？
-+ 共用的 class variable tag 每次 +1
-- random 產生
-- 記憶體位址
-- 使用者輸入
+Q Each new Rabbit gets a unique rid. How is this done?
++ The shared class variable tag is incremented by 1 each time
+- It is generated with random
+- It is the memory address
+- The user types it in
 E
 
-Q 下列哪個是 getter 的例子？
+Q Which of the following is an example of a getter?
 + def get_age(self): return self.age
 - def set_age(self, newage): self.age = newage
 - def __init__(self, age): self.age = age
 - def __str__(self): return str(self.age)
 E setter 是用來修改。
 
-Q 下列程式印出什麼？
+Q What does the code below print?
 C class Counter:
 C     count = 0
 C     def __init__(self):
@@ -334,98 +334,98 @@ E a 沒有自己的 count，讀取時找到 class variable。
 
 @10 Lec 10｜Understanding Program Efficiency, Part 1
 
-Q 投影片比較 timing、counting operations、order of growth，哪一種最適合抽象地比較演算法？
+Q The slides compare timing, counting operations, and order of growth. Which is best for comparing algorithms abstractly?
 + Order of growth
 - Timing
 - Counting operations
-- 三者一樣好
+- All three are equally good
 E
 
-Q 用 timing（量執行時間）評估效率的缺點是？
-+ 結果會隨機器、實作與輸入而變，無法單純比較演算法
-- 無法量測
-- 只能用在遞迴
-- 沒有缺點
+Q What is the drawback of evaluating efficiency by timing (measuring run time)?
++ Results vary with the machine, the implementation, and the input, so they do not compare algorithms alone
+- It cannot be measured
+- It only works for recursion
+- There is no drawback
 E
 
-Q Counting operations 的優點與缺點？
-+ 不受機器影響，但仍受實作影響，且沒有明確定義哪些算一個 operation
-- 受機器影響，但不受實作影響
-- 完全沒有缺點
-- 只適用於 sort
+Q What are the pros and cons of counting operations?
++ It does not depend on the machine, but it still depends on the implementation, and there is no clear definition of what counts as one operation
+- It depends on the machine but not on the implementation
+- It has no drawbacks at all
+- It only works for sorting
 E
 
-Q 分析 order of growth 時，主要關注？
-+ 輸入規模 n 變大時，最差情況下執行時間如何成長
-- 最佳情況的精確秒數
-- 程式碼行數
-- 記憶體位址
+Q When analyzing order of growth, the main focus is:
++ How the running time grows in the worst case as the input size n gets large
+- The exact number of seconds in the best case
+- The number of lines of code
+- Memory addresses
 E
 
-Q Big O 表示法描述的是？
-+ 成長率的上界（通常用於最差情況）
-- 精確的執行秒數
-- 最佳情況下界
-- 記憶體大小
+Q Big O notation describes:
++ An upper bound on the growth rate (usually for the worst case)
+- The exact running time in seconds
+- A lower bound for the best case
+- The memory size
 E
 
-Q n² + 2n + 2 的 Big O 是？
+Q What is the Big O of n² + 2n + 2?
 + O(n²)
 - O(n² + n)
 - O(2n)
 - O(1)
 E 只留主導項、去掉係數。
 
-Q n² + 100000n + 3¹⁰⁰⁰ 的 Big O 是？
+Q What is the Big O of n² + 100000n + 3¹⁰⁰⁰?
 + O(n²)
 - O(3¹⁰⁰⁰)
 - O(n)
 - O(100000n)
 E 3¹⁰⁰⁰ 是常數。
 
-Q log(n) + n + 4 的 Big O 是？
+Q What is the Big O of log(n) + n + 4?
 + O(n)
 - O(log n)
 - O(n log n)
 - O(4)
 E
 
-Q 0.0001·n·log(n) + 300n 的 Big O 是？
+Q What is the Big O of 0.0001·n·log(n) + 300n?
 + O(n log n)
 - O(n)
 - O(300n)
 - O(log n)
 E n log n 終究會超過 300n。
 
-Q 2n³⁰ + 3ⁿ 的 Big O 是？
+Q What is the Big O of 2n³⁰ + 3ⁿ?
 + O(3ⁿ)
 - O(n³⁰)
 - O(2n³⁰)
 - O(n)
 E 指數成長大於任何多項式。
 
-Q 由小到大正確的成長順序是？
+Q Which order of growth is correct, from slowest-growing to fastest-growing?
 + O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ)
 - O(log n) < O(1) < O(n) < O(n²) < O(n log n) < O(2ⁿ)
 - O(1) < O(n) < O(log n) < O(n log n) < O(2ⁿ) < O(n²)
 - O(1) < O(log n) < O(n log n) < O(n) < O(n²) < O(2ⁿ)
 E
 
-Q 兩段程式依序執行，複雜度分別為 O(n) 與 O(n²)，整體是？（Law of Addition）
+Q Two pieces of code run one after the other, with complexities O(n) and O(n²). What is the overall complexity? (Law of Addition)
 + O(n²)
 - O(n³)
 - O(n)
 - O(2n)
 E O(n) + O(n²) = O(n + n²) = O(n²)。
 
-Q 外層迴圈 n 次、內層每次 n 次，整體是？（Law of Multiplication）
+Q An outer loop runs n times and the inner loop runs n times each time. What is the overall complexity? (Law of Multiplication)
 + O(n²)
 - O(n)
 - O(2n)
 - O(log n)
 E
 
-Q 下列程式的複雜度？
+Q What is the complexity of the code below?
 C for i in range(n):
 C     j = n
 C     while j > 1:
@@ -436,7 +436,7 @@ C         j = j // 2
 - O(log n)
 E 巢狀迴圈不一定 O(n²)，內層每次減半 → log n。
 
-Q 下列程式的複雜度？
+Q What is the complexity of the code below?
 C for i in range(n):
 C     for j in range(10):
 C         print(i, j)
@@ -446,7 +446,7 @@ C         print(i, j)
 - O(log n)
 E 內層是常數 10 次。
 
-Q 下列程式的複雜度？
+Q What is the complexity of the code below?
 C i = n
 C while i > 0:
 C     i = i // 2
@@ -456,7 +456,7 @@ C     i = i // 2
 - O(1)
 E 每次減半。
 
-Q 下列程式的複雜度？
+Q What is the complexity of the code below?
 C for i in range(n):
 C     print(i)
 C for j in range(n):
@@ -467,49 +467,49 @@ C     print(j)
 - O(log n)
 E 依序執行：O(n) + O(n) = O(n)。
 
-Q 投影片 linear_search（未排序 list，走完整個 list）的複雜度？
+Q What is the complexity of linear_search in the slides (unsorted list, walks the whole list)?
 + O(n)
 - O(1)
 - O(log n)
 - O(n²)
 E
 
-Q 在「已排序」list 上做線性搜尋，遇到比目標大的元素就提早回傳 False，最差情況是？
+Q Linear search on a sorted list returns False early once it sees an element larger than the target. What is the worst case?
 + O(n)
 - O(1)
 - O(log n)
 - O(n²)
 E 提早停只改善平均情況，最差仍要看完整個 list。
 
-Q 投影片 addDigits(s)（對字串 s 每個字元轉 int 相加）的複雜度？
+Q What is the complexity of addDigits(s) in the slides (convert each character of s to int and add them)?
 + O(len(s))
 - O(1)
 - O(len(s)²)
 - O(log len(s))
 E
 
-Q 投影片 fact_iter(n) 的複雜度？
+Q What is the complexity of fact_iter(n) in the slides?
 + O(n)
 - O(1)
 - O(n²)
 - O(log n)
 E 迴圈 n 次，每次常數工作。
 
-Q 投影片 isSubset(L1, L2) 的複雜度？
+Q What is the complexity of isSubset(L1, L2) in the slides?
 + O(len(L1) × len(L2))
 - O(len(L1) + len(L2))
 - O(log n)
 - O(1)
 E 外層走 L1，內層線性搜尋 L2。
 
-Q 投影片 intersect(L1, L2) 的複雜度？
+Q What is the complexity of intersect(L1, L2) in the slides?
 + O(n²)
 - O(n)
 - O(n³)
 - O(n log n)
 E 第一段巢狀 O(n²)；第二段 e in res 也是 O(n)，在迴圈中 → O(n²)；相加仍 O(n²)。
 
-Q 下列程式的複雜度（L 長度為 n）？
+Q What is the complexity of the code below (L has length n)?
 C res = []
 C for e in L:
 C     if e not in res:
@@ -520,21 +520,21 @@ C         res.append(e)
 - O(1)
 E e not in res 對 list 是 O(n)，藏在迴圈裡。
 
-Q 兩個演算法都是 O(n)，下列何者正確？
-+ 成長趨勢相同，但常數因子不同，實際執行速度可能差很多
-- 執行時間一定相同
-- 其中一個一定是 O(n²)
-- 無法比較
+Q Two algorithms are both O(n). Which statement is correct?
++ They grow the same way, but the constant factors differ, so their actual speed can differ a lot
+- Their running times must be the same
+- One of them must be O(n²)
+- They cannot be compared
 E 常見誤解：同階 ≠ 同速。
 
-Q 某函式最佳情況 O(1)、最差情況 O(n)，通常說它是？
+Q A function is O(1) in the best case and O(n) in the worst case. We usually say it is:
 + O(n)
 - O(1)
 - O(n/2)
 - O(log n)
 E Big O 一般描述最差情況。
 
-Q 下列程式的複雜度？
+Q What is the complexity of the code below?
 C def f(n):
 C     total = 0
 C     for i in range(n):
@@ -547,7 +547,7 @@ C     return total
 - O(log n)
 E 0 + 1 + … + (n−1) = n(n−1)/2。
 
-Q 下列程式的複雜度？
+Q What is the complexity of the code below?
 C def g(L):
 C     return L[0] + L[-1]
 + O(1)
@@ -556,7 +556,7 @@ C     return L[0] + L[-1]
 - O(n²)
 E list 索引存取是常數時間。
 
-Q 下列程式的複雜度？
+Q What is the complexity of the code below?
 C for i in range(n):
 C     for j in range(n):
 C         for k in range(n):
@@ -567,35 +567,35 @@ C             pass
 - O(n)
 E
 
-Q 若輸入變為兩倍，O(n²) 演算法的執行時間大約變成？
-+ 4 倍
-- 2 倍
-- 不變
-- 8 倍
+Q If the input size doubles, roughly how does the running time of an O(n²) algorithm change?
++ 4 times
+- 2 times
+- Unchanged
+- 8 times
 E (2n)² = 4n²。
 
-Q 若輸入變為兩倍，O(n) 演算法的執行時間大約變成？
-+ 2 倍
-- 4 倍
-- 不變
-- 1.5 倍
+Q If the input size doubles, roughly how does the running time of an O(n) algorithm change?
++ 2 times
+- 4 times
+- Unchanged
+- 1.5 times
 E
 
-Q 若輸入變為兩倍，O(log n) 演算法的執行時間大約？
-+ 只多一個常數量的工作（例如多一次迭代）
-- 變成 2 倍
-- 變成 4 倍
-- 減半
+Q If the input size doubles, roughly how does the running time of an O(log n) algorithm change?
++ Only a constant amount of extra work (e.g. one more iteration)
+- It doubles
+- It becomes 4 times
+- It halves
 E log(2n) = log n + 1。
 
-Q 下列敘述何者錯誤？
-+ 巢狀迴圈一定是 O(n²)
-- Big O 會忽略常數係數
-- 依序的程式段取複雜度較大者
-- O(log n) 比 O(n) 成長慢
+Q Which statement is FALSE?
++ Nested loops are always O(n²)
+- Big O ignores constant factors
+- For code run in sequence, take the larger complexity
+- O(log n) grows more slowly than O(n)
 E 要看內層計數器怎麼變化。
 
-Q 下列程式的複雜度？
+Q What is the complexity of the code below?
 C def h(n):
 C     for i in range(1000000):
 C         print(i)
@@ -605,28 +605,28 @@ C         print(i)
 - O(log n)
 E 迴圈次數與 n 無關，是常數。
 
-Q 投影片 linear_search 即使找到目標也繼續走完迴圈，若改成找到就 return，最差情況複雜度？
-+ 仍是 O(n)
-- 變成 O(1)
-- 變成 O(log n)
-- 變成 O(n²)
+Q linear_search in the slides keeps looping even after finding the target. If it is changed to return as soon as it finds the target, what is the worst-case complexity?
++ Still O(n)
+- It becomes O(1)
+- It becomes O(log n)
+- It becomes O(n²)
 E 目標在最後或不存在時仍要全部走完。
 
-Q 計算複雜度時「n」通常代表？
-+ 輸入的大小（例如 list 長度、數字的位數或數值）
-- 程式碼的行數
-- 迴圈的層數
-- CPU 時脈
+Q When computing complexity, what does "n" usually stand for?
++ The size of the input (e.g. the list length, or the number of digits or value of a number)
+- The number of lines of code
+- The number of nested loops
+- The CPU clock speed
 E 要先講清楚 n 指的是什麼。
 
-Q 下列哪一種寫法最可能讓演算法從 O(n²) 降為 O(n)？
-+ 把在迴圈中重複的 list 搜尋（e in L）改用 dict 或 set 查詢
-- 把 for 改成 while
-- 把變數名稱改短
-- 多加幾個 print
+Q Which change is most likely to bring an algorithm down from O(n²) to O(n)?
++ Replacing a repeated list search inside a loop (e in L) with a dict or set lookup
+- Changing for to while
+- Using shorter variable names
+- Adding more prints
 E dict/set 查詢平均 O(1)。
 
-Q 下列程式的複雜度（s 是長度 n 的字串）？
+Q What is the complexity of the code below (s is a string of length n)?
 C count = 0
 C for c in s:
 C     if c in 'aeiou':
