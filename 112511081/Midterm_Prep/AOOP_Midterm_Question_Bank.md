@@ -20,112 +20,112 @@
 
 ## Lec 5｜Tuples, Lists, Aliasing, Mutability, Cloning
 
-**5-1.** 下列關於 tuple 的敘述何者正確？
+**5-1.** Which statement about tuples is correct?
 
-(A) tuple 不能被索引或切片  
-(B) tuple 只能存放數字  
-(C) tuple 是可變的，可以用 t[i] = x 修改  
-(D) tuple 是有序、不可變的序列，元素可以是不同型別  
+(A) A tuple cannot be indexed or sliced  
+(B) A tuple can only hold numbers  
+(C) A tuple is mutable and can be changed with t[i] = x  
+(D) A tuple is an ordered, immutable sequence; its elements can be of different types  
 
-**5-2.** t = (2, "mit", 3)，t[1:2] 的結果是？
+**5-2.** t = (2, "mit", 3). What is t[1:2]?
 
 (A) ('mit', 3)  
 (B) ['mit']  
 (C) ('mit',)  
 (D) 'mit'  
 
-**5-3.** t = (2, "mit", 3)，執行 t[1] = 4 會？
+**5-3.** t = (2, "mit", 3). What happens when t[1] = 4 is executed?
 
-(A) t 變成 (2, 4, 3)  
-(B) TypeError：tuple 不支援元素賦值  
-(C) t 變成 (2, 'mit', 3, 4)  
+(A) t becomes (2, 4, 3)  
+(B) TypeError: tuple does not support item assignment  
+(C) t becomes (2, 'mit', 3, 4)  
 (D) IndexError  
 
-**5-4.** type((1)) 與 type((1,)) 分別是？
+**5-4.** What are type((1)) and type((1,)) respectively?
 
-(A) tuple、int  
-(B) int、tuple  
-(C) int、int  
-(D) tuple、tuple  
+(A) tuple, int  
+(B) int, tuple  
+(C) int, int  
+(D) tuple, tuple  
 
-**5-5.** (2, "a") + (5, 6) 的結果是？
+**5-5.** What is (2, "a") + (5, 6)?
 
 (A) ((2, 'a'), (5, 6))  
 (B) TypeError  
 (C) (7, 'a', 6)  
 (D) (2, 'a', 5, 6)  
 
-**5-6.** 投影片中交換兩個變數 x、y 的寫法是？
+**5-6.** In the lecture slides, how are two variables x and y swapped?
 
 (A) swap(x, y)  
 (B) x = y; y = x  
 (C) x, y = x, y  
 (D) (x, y) = (y, x)  
 
-**5-7.** 投影片 quotient_and_remainder(x, y) 寫 return (q, r) 的意義是？
+**5-7.** In the slides, quotient_and_remainder(x, y) ends with return (q, r). What does this show?
 
-(A) 讓函式執行更快  
-(B) 讓回傳值可以被修改  
-(C) Python 函式只能回傳 tuple  
-(D) 函式透過 tuple 一次回傳多個值  
+(A) It makes the function run faster  
+(B) It makes the return value modifiable  
+(C) Python functions can only return tuples  
+(D) A function can return multiple values at once using a tuple  
 
-**5-8.** 執行 t = (1, [2, 3]); t[1].append(4) 之後 t 為何？
+**5-8.** After t = (1, [2, 3]); t[1].append(4), what is t?
 
-(A) TypeError，因為 tuple 不可變  
+(A) TypeError, because tuples are immutable  
 (B) (1, [2, 3], 4)  
 (C) (1, [2, 3])  
 (D) (1, [2, 3, 4])  
 
-**5-9.** t = (1, [2, 3])，執行 t[1] = [5] 會？
+**5-9.** t = (1, [2, 3]). What happens when t[1] = [5] is executed?
 
 (A) TypeError  
-(B) 沒有任何效果  
-(C) t 變成 (1, [2, 3, 5])  
-(D) t 變成 (1, [5])  
+(B) Nothing happens  
+(C) t becomes (1, [2, 3, 5])  
+(D) t becomes (1, [5])  
 
-**5-10.** 投影片 get_data 中寫 words = words + (t[1],)，為什麼要加逗號？
+**5-10.** In the slides, get_data uses words = words + (t[1],). Why is the comma needed?
 
-(A) 逗號讓 tuple 變成可變  
-(B) 不加逗號是 SyntaxError  
-(C) 純粹是風格問題，不加也一樣  
-(D) (t[1]) 只是括號運算式而不是 tuple，不能和 tuple 相加  
+(A) The comma makes the tuple mutable  
+(B) Without the comma it is a SyntaxError  
+(C) It is only a matter of style; it works the same without it  
+(D) (t[1]) is just a parenthesized expression, not a tuple, so it cannot be added to a tuple  
 
-**5-11.** 下列何者可以作為 dictionary 的 key？
+**5-11.** Which of the following can be used as a dictionary key?
 
 (A) [1, 2]  
 (B) {1: 2}  
 (C) (1, 2)  
 (D) (1, [2])  
 
-**5-12.** 下列關於 list 的敘述何者錯誤？
+**5-12.** Which statement about lists is FALSE?
 
-(A) list 是 mutable  
-(B) list 只能放同一種型別的元素  
-(C) L[i] = v 會原地修改 L  
-(D) list 可以包含其他 list  
+(A) A list is mutable  
+(B) A list can only hold elements of the same type  
+(C) L[i] = v modifies L in place  
+(D) A list can contain other lists  
 
-**5-13.** len([1, [2, 3], (4, 5)]) 的結果是？
+**5-13.** What is len([1, [2, 3], (4, 5)])?
 
 (A) 3  
 (B) 5  
 (C) 2  
 (D) 6  
 
-**5-14.** 執行 L = [2, 1, 3]; L = L.append(5) 之後 L 為何？
+**5-14.** After L = [2, 1, 3]; L = L.append(5), what is L?
 
 (A) [2, 1, 3, 5]  
 (B) AttributeError  
 (C) [5]  
 (D) None  
 
-**5-15.** L1 = [2, 1, 3]，下列哪個敘述正確？
+**5-15.** L1 = [2, 1, 3]. Which statement is correct?
 
-(A) L1 + [0, 6] 回傳 None  
-(B) L1 + [0, 6] 會修改 L1  
-(C) L1.extend([0, 6]) 回傳一個新 list，L1 不變  
-(D) L1.extend([0, 6]) 會修改 L1 且回傳 None  
+(A) L1 + [0, 6] returns None  
+(B) L1 + [0, 6] mutates L1  
+(C) L1.extend([0, 6]) returns a new list and leaves L1 unchanged  
+(D) L1.extend([0, 6]) mutates L1 and returns None  
 
-**5-16.** 依序執行後 L 與 x 為何？
+**5-16.** After running the code below, what are L and x?
 ```python
 L = [2, 1, 3, 6, 3, 7, 0]
 L.remove(2)
@@ -133,88 +133,88 @@ L.remove(3)
 del(L[1])
 x = L.pop()
 ```
-(A) L = [1, 3, 7, 0]，x = 7  
-(B) L = [1, 3, 7]，x = 0  
-(C) L = [1, 6, 7]，x = 0  
-(D) L = [1, 6, 3]，x = 7  
+(A) L = [1, 3, 7, 0], x = 7  
+(B) L = [1, 3, 7], x = 0  
+(C) L = [1, 6, 7], x = 0  
+(D) L = [1, 6, 3], x = 7  
 
-**5-17.** L.remove(e) 的行為是？
+**5-17.** What does L.remove(e) do?
 
-(A) 刪除所有等於 e 的元素  
-(B) 刪除索引為 e 的元素  
-(C) e 不存在時不做任何事  
-(D) 刪除第一個等於 e 的元素；不存在時 ValueError  
+(A) Removes all elements equal to e  
+(B) Removes the element at index e  
+(C) Does nothing if e is not in L  
+(D) Removes the first element equal to e; raises ValueError if e is not in L  
 
-**5-18.** L.pop() 與 del(L[i]) 的差異是？
+**5-18.** What is the difference between L.pop() and del(L[i])?
 
-(A) del 只能刪最後一個元素  
-(B) pop() 預設刪最後一個並回傳它；del 只刪除、不回傳值  
-(C) 兩者都會回傳被刪除的元素  
-(D) pop 不會修改 L  
+(A) del can only remove the last element  
+(B) pop() removes the last element by default and returns it; del only removes, returning nothing  
+(C) Both return the removed element  
+(D) pop does not modify L  
 
-**5-19.** list("I<3 cs") 的結果是？
+**5-19.** What is list("I<3 cs")?
 
 (A) ['I', '<', '3', ' ', 'c', 's']  
 (B) ['I<3 cs']  
 (C) ['I', '<3', 'cs']  
 (D) ['I', '<', '3', 'c', 's']  
 
-**5-20.** "I<3 cs".split('<') 的結果是？
+**5-20.** What is "I<3 cs".split('<')?
 
 (A) 'I3 cs'  
 (B) ['I', '3 cs']  
 (C) ['I', '<', '3 cs']  
 (D) ['I<3', 'cs']  
 
-**5-21.** '_'.join(['a', 'b', 'c']) 的結果是？
+**5-21.** What is '_'.join(['a', 'b', 'c'])?
 
 (A) 'abc'  
 (B) '_a_b_c_'  
 (C) ['a_b_c']  
 (D) 'a_b_c'  
 
-**5-22.** ' '.join([1, 2, 3]) 會？
+**5-22.** What does ' '.join([1, 2, 3]) do?
 
-(A) 回傳 [1, 2, 3]  
-(B) 回傳 '123'  
-(C) TypeError，因為 join 的元素必須是字串  
-(D) 回傳 '1 2 3'  
+(A) Returns [1, 2, 3]  
+(B) Returns '123'  
+(C) Raises TypeError, because the elements passed to join must be strings  
+(D) Returns '1 2 3'  
 
-**5-23.** L = [9, 6, 0, 3]，下列關於 sorted(L) 與 L.sort() 何者正確？
+**5-23.** L = [9, 6, 0, 3]. Which statement about sorted(L) and L.sort() is correct?
 
-(A) sorted(L) 回傳新 list、L 不變；L.sort() 原地排序並回傳 None  
-(B) 兩者都回傳排序好的 list 並修改 L  
-(C) sorted(L) 原地排序；L.sort() 回傳新 list  
-(D) 兩者都不會修改 L  
+(A) sorted(L) returns a new list and leaves L unchanged; L.sort() sorts in place and returns None  
+(B) Both return a sorted list and mutate L  
+(C) sorted(L) sorts in place; L.sort() returns a new list  
+(D) Neither mutates L  
 
-**5-24.** 下列哪一個運算「不會」修改 L？
+**5-24.** Which operation does NOT mutate L?
 
 (A) L.append(1)  
 (B) L.sort()  
 (C) L + [1]  
 (D) L.extend([1])  
 
-**5-25.** 下列敘述何者正確？
+**5-25.** Given the code below, which statement is correct?
 ```python
 warm = ['red', 'yellow', 'orange']
 sortedwarm = warm.sort()
 ```
-(A) 兩者都是排好的 list  
-(B) sortedwarm 是 None，warm 已被排序  
-(C) 兩者都是 None  
-(D) sortedwarm 是排好的 list，warm 不變  
+(A) Both are sorted lists  
+(B) sortedwarm is None and warm has been sorted  
+(C) Both are None  
+(D) sortedwarm is a sorted list and warm is unchanged  
 
-**5-26.** 執行後 cool 與 sortedcool 為何？
+**5-26.** After running the code below, what are cool and sortedcool?
 ```python
 cool = ['grey', 'green', 'blue']
 sortedcool = sorted(cool)
 ```
-(A) sortedcool 是 None  
-(B) cool 不變；sortedcool = ['blue', 'green', 'grey']  
-(C) cool 被排序，sortedcool 不變  
-(D) 兩者都被排序  
+(A) sortedcool is None  
+(B) cool is unchanged; sortedcool = ['blue', 'green', 'grey']  
+(C) cool is sorted and sortedcool is unchanged  
+(D) Both are sorted  
 
-**5-27.** 執行後 warm 為何？
+**5-27.** After running the code below, what is warm?
 ```python
 warm = ['red', 'yellow', 'orange']
 hot = warm
@@ -225,28 +225,28 @@ hot.append('pink')
 (C) ['pink']  
 (D) NameError  
 
-**5-28.** a = 1; b = a; a = 2 之後 b 為何？
+**5-28.** After a = 1; b = a; a = 2, what is b?
 
 (A) NameError  
-(B) 1，int 不可變，a = 2 只是讓 a 改指向另一個物件  
+(B) 1; ints are immutable, and a = 2 just makes a point to a different object  
 (C) None  
-(D) 2，因為 b 是 a 的 alias  
+(D) 2, because b is an alias of a  
 
-**5-29.** aliasing 會造成 side effect，根本原因是？
+**5-29.** What is the root cause of side effects from aliasing?
 
-(A) Python 會自動複製 list  
-(B) 多個名字指向同一個 mutable 物件，透過任一名字修改，其他名字都看得到  
-(C) 變數名稱不同  
-(D) list 是 immutable  
+(A) Python copies lists automatically  
+(B) Several names point to the same mutable object, so a change made through one name is visible through all of them  
+(C) The variable names are different  
+(D) Lists are immutable  
 
-**5-30.** a = [1, 2]; b = [1, 2]，a == b 與 a is b 分別為何？
+**5-30.** a = [1, 2]; b = [1, 2]. What are a == b and a is b respectively?
 
-(A) False、True  
-(B) True、False  
-(C) False、False  
-(D) True、True  
+(A) False, True  
+(B) True, False  
+(C) False, False  
+(D) True, True  
 
-**5-31.** 執行後 cool 為何？
+**5-31.** After running the code below, what is cool?
 ```python
 cool = ['blue', 'green', 'grey']
 chill = cool[:]
@@ -257,14 +257,14 @@ chill.append('black')
 (C) ['blue', 'green', 'grey', 'black']  
 (D) TypeError  
 
-**5-32.** 下列哪一種寫法「不會」產生新的 list？
+**5-32.** Which of the following does NOT create a new list?
 
 (A) M = list(L)  
 (B) M = L  
 (C) M = L.copy()  
 (D) M = L[:]  
 
-**5-33.** 投影片題：執行後 brightcolors 為何？
+**5-33.** (From the slides) After running the code below, what is brightcolors?
 ```python
 warm = ['yellow', 'orange']
 hot = ['red']
@@ -277,7 +277,7 @@ hot.append('pink')
 (C) [['yellow', 'orange'], ['red']]  
 (D) ['yellow', 'orange', 'red', 'pink']  
 
-**5-34.** 執行後 L 為何？
+**5-34.** After running the code below, what is L?
 ```python
 L = [[1, 2], [3]]
 M = L[:]
@@ -289,14 +289,14 @@ M.append(5)
 (C) [[1, 2, 9], [3]]  
 (D) [[1, 2, 9], [3], 5]  
 
-**5-35.** 要讓巢狀 list 的每一層都完全獨立複製，應使用？
+**5-35.** To copy a nested list so that every level is fully independent, you should use:
 
 (A) copy.deepcopy(L)  
 (B) L[:]  
 (C) M = L  
 (D) list(L)  
 
-**5-36.** 執行後 g 為何？
+**5-36.** After running the code below, what is g?
 ```python
 g = [[0] * 3] * 3
 g[0][0] = 1
@@ -306,7 +306,7 @@ g[0][0] = 1
 (C) IndexError  
 (D) [[1, 1, 1], [0, 0, 0], [0, 0, 0]]  
 
-**5-37.** 投影片題：執行後 L1 為何？
+**5-37.** (From the slides) After running the code below, what is L1?
 ```python
 def remove_dups(L1, L2):
     for e in L1:
@@ -321,14 +321,14 @@ remove_dups(L1, L2)
 (C) [4]  
 (D) [3, 4]  
 
-**5-38.** 上題 remove_dups 的錯誤，下列哪個修正「無效」？
+**5-38.** Which of the following does NOT fix the remove_dups bug from the previous question?
 
-(A) 先寫 L1_copy = L1，再 for e in L1_copy  
-(B) 先寫 L1_copy = L1[:]，再 for e in L1_copy  
+(A) Write L1_copy = L1, then for e in L1_copy  
+(B) Write L1_copy = L1[:], then for e in L1_copy  
 (C) for e in list(L1)  
 (D) for e in L1[:]  
 
-**5-39.** 執行後 x 與 y 為何？
+**5-39.** After running the code below, what are x and y?
 ```python
 def f(L):
     L.append(1)
@@ -337,41 +337,41 @@ def g(L):
 x = []; f(x)
 y = [0]; g(y)
 ```
-(A) x = [1]，y = [9]  
-(B) x = []，y = [0]  
-(C) x = [1]，y = [0]  
-(D) x = []，y = [9]  
+(A) x = [1], y = [9]  
+(B) x = [], y = [0]  
+(C) x = [1], y = [0]  
+(D) x = [], y = [9]  
 
-**5-40.** 執行後 b 分別為何？
+**5-40.** After running the code below, what is b in each case?
 ```python
-a = [1]; b = a; a = a + [2]   # 情況 1
-a = [1]; b = a; a += [2]      # 情況 2
+a = [1]; b = a; a = a + [2]   # case 1
+a = [1]; b = a; a += [2]      # case 2
 ```
-(A) 情況 1：[1, 2]；情況 2：[1]  
-(B) 兩者都是 [1, 2]  
-(C) 兩者都是 [1]  
-(D) 情況 1：[1]；情況 2：[1, 2]  
+(A) Case 1: [1, 2]; Case 2: [1]  
+(B) [1, 2] in both cases  
+(C) [1] in both cases  
+(D) Case 1: [1]; Case 2: [1, 2]  
 
-**5-41.** 下列何者是 immutable？
+**5-41.** Which of the following is immutable?
 
 (A) str  
 (B) dict  
 (C) list  
-(D) 自訂 class 的物件  
+(D) An object of a user-defined class  
 
-**5-42.** s = "hello"，s.upper() 執行後 s 為何？
+**5-42.** s = "hello". After s.upper() is executed, what is s?
 
-(A) 仍是 'hello'，upper() 回傳新字串  
+(A) Still 'hello'; upper() returns a new string  
 (B) TypeError  
 (C) 'HELLO'  
 (D) None  
 
-**5-43.** 下列兩種迴圈對 list L 求和：「for i in range(len(L)): total += L[i]」與「for e in L: total += e」，何者正確？
+**5-43.** Two loops sum a list L: "for i in range(len(L)): total += L[i]" and "for e in L: total += e". Which is correct?
 
-(A) 兩者結果相同，後者較 Pythonic  
-(B) 兩者都錯  
-(C) 只有第一種正確  
-(D) 只有第二種正確  
+(A) Both give the same result; the second is more Pythonic  
+(B) Both are wrong  
+(C) Only the first is correct  
+(D) Only the second is correct  
 
 ### Lec 5 解答
 
@@ -425,250 +425,250 @@ a = [1]; b = a; a += [2]      # 情況 2
 
 ## Lec 6｜Recursion, Dictionaries
 
-**6-1.** 一個正確的遞迴函式必須具備？
+**6-1.** A correct recursive function must have:
 
-(A) 至少一個 base case，且每次遞迴都往 base case 收斂  
-(B) 全域變數  
-(C) 一個 while 迴圈  
-(D) 一個 dictionary  
+(A) At least one base case, and each recursive call must move toward a base case  
+(B) A global variable  
+(C) A while loop  
+(D) A dictionary  
 
-**6-2.** 下列敘述何者正確？
+**6-2.** Which statement is correct?
 
-(A) 只要寫了 base case，遞迴就一定會停  
-(B) 遞迴呼叫必須讓問題變小並最終到達 base case，否則仍會出錯  
-(C) 遞迴一定比迴圈快  
-(D) 所有遞迴呼叫共用同一組區域變數  
+(A) As long as there is a base case, the recursion will always stop  
+(B) Each recursive call must make the problem smaller and eventually reach a base case; otherwise it still fails  
+(C) Recursion is always faster than a loop  
+(D) All recursive calls share the same local variables  
 
-**6-3.** 遞迴版 mult(a, b) 的遞迴步驟是？
+**6-3.** What is the recursive step of the recursive mult(a, b)?
 
 (A) return a * mult(a, b)  
 (B) return mult(a - 1, b - 1)  
 (C) return b + mult(a, b)  
-(D) return a + mult(a, b - 1)，base case b == 1 時 return a  
+(D) return a + mult(a, b - 1), with base case return a when b == 1  
 
-**6-4.** 每次呼叫 fact(n - 1) 時會發生什麼？
+**6-4.** What happens each time fact(n - 1) is called?
 
-(A) 建立新的 frame/scope，有自己的 n  
-(B) 覆蓋上一層的 n  
-(C) n 被存成全域變數  
-(D) 與上一層共用同一個 n  
+(A) A new frame/scope is created with its own n  
+(B) It overwrites the caller's n  
+(C) n is stored as a global variable  
+(D) It shares the same n with the caller  
 
-**6-5.** 遞迴版 fact(n) 的 base case 是？
+**6-5.** What is the base case of the recursive fact(n)?
 
-(A) n > 1 時 return n  
-(B) n == 0 時 return 0  
-(C) n == 1 時 return 1  
-(D) 沒有 base case  
+(A) return n when n > 1  
+(B) return 0 when n == 0  
+(C) return 1 when n == 1  
+(D) There is no base case  
 
-**6-6.** 下列函式呼叫 f(3) 會？
+**6-6.** What happens when f(3) is called?
 ```python
 def f(n):
     if n == 0:
         return 0
     return f(n + 1)
 ```
-(A) 無窮迴圈但不會報錯  
-(B) RecursionError（超過最大遞迴深度）  
-(C) 回傳 0  
-(D) 回傳 3  
+(A) Loops forever without an error  
+(B) RecursionError (maximum recursion depth exceeded)  
+(C) Returns 0  
+(D) Returns 3  
 
-**6-7.** Python 預設最大遞迴深度大約是？
+**6-7.** Roughly what is Python's default maximum recursion depth?
 
 (A) 1000  
-(B) 沒有限制  
+(B) There is no limit  
 (C) 10  
 (D) 100000  
 
-**6-8.** n 個盤子的 Towers of Hanoi 最少需要幾次移動？
+**6-8.** What is the minimum number of moves for Towers of Hanoi with n disks?
 
 (A) 2ⁿ − 1  
 (B) n²  
 (C) n  
 (D) n log n  
 
-**6-9.** Towers of Hanoi 的遞迴解法步驟是？
+**6-9.** What are the steps of the recursive Towers of Hanoi solution?
 
-(A) 先排序盤子  
-(B) 每次只移最上面一個到 to  
-(C) 先把 n−1 個移到 spare，再移最大的到 to，再把 n−1 個從 spare 移到 to  
-(D) 先移最大的，再移其他  
+(A) Sort the disks first  
+(B) Move only the top disk to the target each time  
+(C) Move n−1 disks to spare, move the largest disk to the target, then move the n−1 disks from spare to the target  
+(D) Move the largest disk first, then the others  
 
-**6-10.** 投影片的 fib(x) 有幾個 base case？
+**6-10.** How many base cases does fib(x) in the slides have?
 
-(A) 0 個  
-(B) 2 個（x == 0 與 x == 1）  
-(C) 3 個  
-(D) 1 個  
+(A) 0  
+(B) 2 (x == 0 and x == 1)  
+(C) 3  
+(D) 1  
 
-**6-11.** 用 fib(0) = fib(1) = 1 的遞迴（不做 memo），fib(5) 總共呼叫 fib 幾次（含第一次）？
+**6-11.** With the recursive fib where fib(0) = fib(1) = 1 (no memo), how many calls to fib does fib(5) make in total, including the first call?
 
 (A) 5  
 (B) 8  
 (C) 15  
 (D) 31  
 
-**6-12.** 用 dictionary 做 memoization 加速 fib 的原理是？
+**6-12.** How does memoization with a dictionary speed up fib?
 
-(A) 把算過的結果存起來，再次需要時直接查表，避免重複計算  
-(B) 把遞迴深度降為 1  
-(C) dictionary 會自動排序  
-(D) 把遞迴改成平行執行  
+(A) It stores results already computed and looks them up when needed again, avoiding repeated work  
+(B) It reduces the recursion depth to 1  
+(C) Dictionaries sort automatically  
+(D) It runs the recursion in parallel  
 
-**6-13.** 加了 memo 之後，計算 fib(n) 的時間複雜度約為？
+**6-13.** With memoization, roughly what is the time complexity of computing fib(n)?
 
 (A) O(1)  
 (B) O(n)  
 (C) O(n²)  
 (D) O(2ⁿ)  
 
-**6-14.** 投影片 isPalindrome 先做什麼前處理？
+**6-14.** What preprocessing does isPalindrome in the slides do first?
 
-(A) 先排序字串  
-(B) 轉小寫並去掉非字母字元，再遞迴比較頭尾  
-(C) 轉成整數  
-(D) 先反轉字串  
+(A) Sorts the string  
+(B) Converts to lowercase and removes non-letter characters, then recursively compares the first and last characters  
+(C) Converts it to an integer  
+(D) Reverses the string  
 
-**6-15.** isPal(s) 的遞迴步驟是？
+**6-15.** What is the recursive step of isPal(s)?
 
 (A) return s[0] == s[1] and isPal(s[2:])  
 (B) return s[0] == s[-1] and isPal(s[1:-1])  
 (C) return isPal(s[1:])  
 (D) return s == s[::-1] and isPal(s)  
 
-**6-16.** 數學歸納法與遞迴的關係，何者正確？
+**6-16.** Which statement about mathematical induction and recursion is correct?
 
-(A) 歸納法只能證明迴圈  
-(B) 歸納法只適用於 fib  
-(C) 兩者毫無關聯  
-(D) 證明 base case 成立，並證明「k 成立 ⇒ k+1 成立」，即可說明遞迴程式正確  
+(A) Induction can only prove loops correct  
+(B) Induction only applies to fib  
+(C) They are unrelated  
+(D) Proving the base case and proving "true for k ⇒ true for k+1" shows the recursive code is correct  
 
-**6-17.** 關於迭代與遞迴，何者正確？
+**6-17.** Which statement about iteration and recursion is correct?
 
-(A) 迭代不能用在數學問題  
-(B) 兩者可以互相改寫；遞迴有時更直觀，迭代沒有函式呼叫開銷  
-(C) 遞迴一定比較有效率  
-(D) 遞迴能解的問題迭代都不能解  
+(A) Iteration cannot be used for math problems  
+(B) Each can be rewritten as the other; recursion is sometimes more intuitive, and iteration avoids function-call overhead  
+(C) Recursion is always more efficient  
+(D) Iteration cannot solve problems that recursion can  
 
-**6-18.** 下列關於 dictionary 的敘述何者「錯誤」？
+**6-18.** Which statement about dictionaries is FALSE?
 
-(A) key 可以重複  
-(B) 透過 key 查找 value  
-(C) value 可以是任何型別  
-(D) key 必須 immutable（hashable）  
+(A) Keys can be duplicated  
+(B) Values are looked up by key  
+(C) Values can be of any type  
+(D) Keys must be immutable (hashable)  
 
-**6-19.** 執行 d = {[1, 2]: 'a'} 會？
+**6-19.** What happens when d = {[1, 2]: 'a'} is executed?
 
 (A) TypeError: unhashable type: 'list'  
-(B) 自動把 list 轉成 tuple  
+(B) The list is automatically converted to a tuple  
 (C) KeyError  
-(D) 成功建立  
+(D) The dict is created successfully  
 
-**6-20.** grades = {'Ana': 'B'}，執行 grades['John'] 會？
+**6-20.** grades = {'Ana': 'B'}. What happens when grades['John'] is executed?
 
-(A) 回傳空字串  
+(A) Returns an empty string  
 (B) KeyError  
-(C) 自動新增 'John'  
-(D) 回傳 None  
+(C) Adds 'John' automatically  
+(D) Returns None  
 
-**6-21.** d = {'a': 1}，1 in d 與 'a' in d 分別為何？
+**6-21.** d = {'a': 1}. What are 1 in d and 'a' in d respectively?
 
-(A) True、False  
-(B) False、True  
-(C) True、True  
-(D) False、False  
+(A) True, False  
+(B) False, True  
+(C) True, True  
+(D) False, False  
 
-**6-22.** 對已存在的 key 再賦值 d['Ana'] = 'A' 會？
+**6-22.** What happens when you assign to an existing key again, d['Ana'] = 'A'?
 
-(A) 覆蓋原本的 value  
-(B) 不做任何事  
-(C) 新增第二個 'Ana'  
-(D) 報錯  
+(A) The old value is overwritten  
+(B) Nothing happens  
+(C) A second 'Ana' entry is added  
+(D) An error is raised  
 
-**6-23.** 刪除 dictionary 中 key 為 'Ana' 的項目的寫法是？
+**6-23.** How do you delete the entry with key 'Ana' from a dictionary?
 
 (A) grades['Ana'] = None  
 (B) del(grades['Ana'])  
 (C) grades.remove('Ana')  
 (D) grades.pop()  
 
-**6-24.** 下列何者「不能」當作 dict 的 value？
+**6-24.** Which of the following CANNOT be a dict value?
 
-(A) list  
-(B) 另一個 dict  
-(C) 函式  
-(D) 以上皆可當作 value  
+(A) A list  
+(B) Another dict  
+(C) A function  
+(D) All of the above can be values  
 
-**6-25.** grades.keys() 回傳的是？
+**6-25.** What does grades.keys() return?
 
-(A) 所有 value  
-(B) (key, value) 配對  
-(C) 所有 key 的可迭代集合  
-(D) 第一個 key  
+(A) All the values  
+(B) (key, value) pairs  
+(C) An iterable of all the keys  
+(D) The first key  
 
-**6-26.** 下列何者可以作為 dict 的 key？
+**6-26.** Which of the following can be a dict key?
 
 (A) [3.14]  
 (B) {3: 14}  
 (C) set([3])  
 (D) 3.14  
 
-**6-27.** 在 dict 中查找一個 key 的平均時間複雜度？
+**6-27.** What is the average time complexity of looking up a key in a dict?
 
 (A) O(log n)  
 (B) O(n²)  
 (C) O(n)  
 (D) O(1)  
 
-**6-28.** 投影片 lyrics_to_frequencies(lyrics) 的功能是？
+**6-28.** What does lyrics_to_frequencies(lyrics) in the slides do?
 
-(A) 回傳最常出現的字  
-(B) 回傳 dict：字 → 出現次數  
-(C) 排序歌詞  
-(D) 刪除重複的字  
+(A) Returns the most frequent word  
+(B) Returns a dict mapping each word to how many times it appears  
+(C) Sorts the lyrics  
+(D) Removes duplicate words  
 
-**6-29.** 投影片 words_often(freqs, minTimes) 執行過程中會？
+**6-29.** What does words_often(freqs, minTimes) in the slides do while it runs?
 
-(A) 回傳 freqs 的副本  
-(B) 不修改 freqs  
-(C) 修改 freqs：反覆刪除目前最常見的字  
-(D) 只讀取 freqs 的 keys  
+(A) Returns a copy of freqs  
+(B) Does not modify freqs  
+(C) Mutates freqs: it repeatedly deletes the current most common words  
+(D) Only reads the keys of freqs  
 
-**6-30.** 用遞迴計算 sum_list(L) = L[0] + sum_list(L[1:])，base case 最合理的是？
+**6-30.** For a recursive sum_list(L) = L[0] + sum_list(L[1:]), what is the most sensible base case?
 
-(A) 不需要 base case  
-(B) L 為空 list 時回傳 0  
-(C) L 長度為 2 時回傳 L[0]  
-(D) L[0] == 0 時回傳 0  
+(A) No base case is needed  
+(B) Return 0 when L is an empty list  
+(C) Return L[0] when L has length 2  
+(D) Return 0 when L[0] == 0  
 
-**6-31.** 執行 d = {}; d[(1, 2)] = 'x'; d[[1, 2]] = 'y' 的結果？
+**6-31.** What is the result of d = {}; d[(1, 2)] = 'x'; d[[1, 2]] = 'y'?
 
-(A) 兩個都失敗  
-(B) 第一個賦值發生 TypeError  
-(C) 兩個都成功  
-(D) 第二個賦值發生 TypeError  
+(A) Both fail  
+(B) The first assignment raises TypeError  
+(C) Both succeed  
+(D) The second assignment raises TypeError  
 
-**6-32.** d = {'a': [1, 2]}; d['a'].append(3) 之後 d 為何？
+**6-32.** d = {'a': [1, 2]}; d['a'].append(3). What is d afterwards?
 
 (A) {'a': [1, 2, 3]}  
-(B) TypeError，value 不能修改  
+(B) TypeError, values cannot be modified  
 (C) {'a': [3]}  
 (D) {'a': [1, 2]}  
 
-**6-33.** 下列哪一個情況最適合用 dictionary 而不是 list？
+**6-33.** In which situation is a dictionary a better choice than a list?
 
-(A) 需要用整數索引 0、1、2 存取  
-(B) 依序存放一串會排序的數字  
-(C) 用學生名字快速查詢成績  
-(D) 存放固定順序的座標點  
+(A) Accessing items by integer index 0, 1, 2  
+(B) Storing a sequence of numbers that will be sorted  
+(C) Quickly looking up a grade by student name  
+(D) Storing coordinate points in a fixed order  
 
-**6-34.** 遞迴計算 fib 時重複計算很多次相同值，這個問題屬於？
+**6-34.** Recursive fib computes the same values many times. This problem is called:
 
-(A) 無窮遞迴  
-(B) 重疊子問題（overlapping subproblems），可用 memo 解決  
-(C) dict 的 key 衝突  
-(D) 語法錯誤  
+(A) Infinite recursion  
+(B) Overlapping subproblems, which memoization solves  
+(C) A dict key collision  
+(D) A syntax error  
 
-**6-35.** 下列遞迴函式 count(n) 回傳什麼？
+**6-35.** What does count(5) return?
 ```python
 def count(n):
     if n <= 0:
@@ -681,7 +681,7 @@ count(5)
 (C) 0  
 (D) 3  
 
-**6-36.** 下列程式印出什麼？
+**6-36.** What does the code below print?
 ```python
 def f(n):
     if n == 1:
@@ -694,23 +694,23 @@ print(f(3))
 (C) [1, 2, 3]  
 (D) 6  
 
-**6-37.** 遞迴中「每一層的 return 值」如何被使用？
+**6-37.** In recursion, how is the return value of each level used?
 
-(A) 直接印到螢幕  
-(B) 存到全域變數  
-(C) 被丟棄  
-(D) 回傳給呼叫它的上一層，用來組合上一層的結果  
+(A) It is printed to the screen  
+(B) It is stored in a global variable  
+(C) It is discarded  
+(D) It is returned to the caller one level up and used to build that level's result  
 
-**6-38.** d = {'x': 1, 'y': 2}，len(d) 為何？
+**6-38.** d = {'x': 1, 'y': 2}. What is len(d)?
 
 (A) 4  
 (B) 2  
 (C) 1  
 (D) 3  
 
-**6-39.** d.get('z') 在 'z' 不存在時回傳？
+**6-39.** What does d.get('z') return when 'z' is not a key?
 
-(A) 空字串  
+(A) An empty string  
 (B) KeyError  
 (C) 0  
 (D) None  
@@ -763,42 +763,42 @@ print(f(3))
 
 ## Lec 7｜Testing, Debugging, Exceptions, Assertions
 
-**7-1.** Testing 與 debugging 的差別是？
+**7-1.** What is the difference between testing and debugging?
 
-(A) debugging 在寫程式之前做  
-(B) 兩者完全相同  
-(C) testing 只用在 GUI 程式  
-(D) testing 比對輸入輸出是否符合 spec，找出有沒有錯；debugging 研究導致錯誤的原因並修正  
+(A) Debugging is done before writing the code  
+(B) They are exactly the same  
+(C) Testing is only used for GUI programs  
+(D) Testing compares input/output against the spec to find out whether there is a bug; debugging studies what causes the bug and fixes it  
 
-**7-2.** 下列何者屬於 defensive programming 的做法？
+**7-2.** Which of the following is a defensive programming practice?
 
-(A) 不寫註解以免過時  
-(B) 寫清楚 spec、模組化程式、檢查輸入與輸出條件  
-(C) 只在最後測試整個程式  
-(D) 盡量把程式寫在同一個大函式裡  
+(A) Write no comments so they never go out of date  
+(B) Write clear specs, modularize the code, and check input and output conditions  
+(C) Only test the whole program at the end  
+(D) Put as much code as possible into one big function  
 
-**7-3.** Black box testing 的測資依據是？
+**7-3.** Black box test cases are designed based on:
 
-(A) 編譯器的輸出  
-(B) 程式碼的每一條路徑  
-(C) specification（不看程式碼）  
-(D) 隨機挑選程式碼行  
+(A) The compiler output  
+(B) Every path through the code  
+(C) The specification (without looking at the code)  
+(D) Randomly chosen lines of code  
 
-**7-4.** Black box testing 的優點之一是？
+**7-4.** One advantage of black box testing is:
 
-(A) 測資不受實作細節影響，換實作也能沿用  
-(B) 不需要 spec  
-(C) 只能由寫程式的人來做  
-(D) 一定能測到每一條程式路徑  
+(A) The tests do not depend on implementation details, so they can be reused if the implementation changes  
+(B) It does not need a spec  
+(C) It can only be done by the person who wrote the code  
+(D) It is guaranteed to test every path through the code  
 
-**7-5.** Glass box testing 中 path-complete 的意思是？
+**7-5.** In glass box testing, what does path-complete mean?
 
-(A) 測試所有可能的輸入  
-(B) 測試涵蓋程式中每一條可能的執行路徑  
-(C) 只測 base case  
-(D) 只測迴圈執行 0 次  
+(A) The tests cover every possible input  
+(B) The tests cover every possible execution path through the code  
+(C) Only the base case is tested  
+(D) Only the case where the loop runs 0 times is tested  
 
-**7-6.** 投影片 abs 例子用 x = 2 與 x = -2 測試，結論為何？
+**7-6.** In the slides, abs is tested with x = 2 and x = -2. What is the conclusion?
 ```python
 def abs(x):
     if x < -1:
@@ -806,103 +806,103 @@ def abs(x):
     else:
         return x
 ```
-(A) 不是 path-complete  
-(B) 程式沒有 bug  
-(C) 能找出所有 bug  
-(D) 這是 path-complete 的測試，卻沒發現 abs(-1) 回傳 -1 的 bug  
+(A) It is not path-complete  
+(B) The code has no bug  
+(C) It can find every bug  
+(D) The test is path-complete, yet it misses the bug that abs(-1) returns -1  
 
-**7-7.** 選擇黑箱測資時，除了一般值，投影片特別強調要測？
+**7-7.** When choosing black box test cases, besides typical values, what do the slides stress testing?
 
-(A) 只測最常見的輸入  
-(B) 只測隨機值  
-(C) 只測一個值  
-(D) 邊界（boundary）與極端情況，例如空 list、0、很大或很小的數  
+(A) Only the most common inputs  
+(B) Only random values  
+(C) Only one value  
+(D) Boundary and extreme cases, such as an empty list, 0, and very large or very small numbers  
 
-**7-8.** 修改程式後重新跑所有舊測試，確認沒有引入新 bug，稱為？
+**7-8.** Rerunning all old tests after changing the code, to make sure no new bug was introduced, is called:
 
 (A) Integration testing  
 (B) Regression testing  
 (C) Black box testing  
 (D) Unit testing  
 
-**7-9.** 測試單一函式是否正確，稱為？
+**7-9.** Testing whether a single function is correct is called:
 
 (A) Unit testing  
 (B) Integration testing  
 (C) System crash testing  
 (D) Regression testing  
 
-**7-10.** 把各模組合在一起測試整體程式，稱為？
+**7-10.** Putting the modules together and testing the whole program is called:
 
 (A) Unit testing  
 (B) Integration testing  
 (C) Glass box testing  
 (D) Regression testing  
 
-**7-11.** 程式回傳一個「看起來合理但其實錯誤」的值，這種 bug 稱為？
+**7-11.** A bug where the program returns a value that looks reasonable but is actually wrong is called:
 
 (A) Persistent bug  
 (B) Overt bug  
 (C) Syntax error  
 (D) Covert bug  
 
-**7-12.** 最難處理的 bug 組合是？
+**7-12.** Which combination of bugs is the hardest to deal with?
 
-(A) Overt 且 intermittent  
-(B) Covert 且 intermittent  
-(C) Overt 且 persistent  
-(D) 語法錯誤  
+(A) Overt and intermittent  
+(B) Covert and intermittent  
+(C) Overt and persistent  
+(D) Syntax errors  
 
-**7-13.** 投影片建議用 print 除錯的有效策略是？
+**7-13.** What effective print-debugging strategy do the slides suggest?
 
-(A) 用 bisection：在中間放 print，判斷錯誤在前半或後半，逐步縮小範圍  
-(B) 在每一行都加 print  
-(C) 只看最後的輸出  
-(D) 直接重寫整個程式  
+(A) Bisection: put a print in the middle, decide whether the bug is in the first or second half, and keep narrowing down  
+(B) Add a print to every line  
+(C) Only look at the final output  
+(D) Rewrite the whole program  
 
-**7-14.** 遇到 bug 時，投影片建議的心態是？
+**7-14.** What attitude toward a bug do the slides recommend?
 
-(A) 先研究錯誤訊息與程式行為，找出原因並形成假設，再修改  
-(B) 忽略 intermittent 的錯誤  
-(C) 立刻隨便修改程式碼看看會不會好  
-(D) 直接刪掉出錯的函式  
+(A) Study the error message and program behavior, form a hypothesis about the cause, then change the code  
+(B) Ignore intermittent errors  
+(C) Immediately make random changes and see if it works  
+(D) Delete the function with the error  
 
-**7-15.** [1, 2, 3][4] 會引發？
+**7-15.** What does [1, 2, 3][4] raise?
 
 (A) TypeError  
 (B) ValueError  
 (C) KeyError  
 (D) IndexError  
 
-**7-16.** int('a') 會引發？
+**7-16.** What does int('a') raise?
 
 (A) SyntaxError  
 (B) TypeError  
 (C) ValueError  
 (D) NameError  
 
-**7-17.** '3' + 4 會引發？
+**7-17.** What does '3' + 4 raise?
 
 (A) ValueError  
 (B) TypeError  
 (C) SyntaxError  
-(D) 回傳 '34'  
+(D) It returns '34'  
 
-**7-18.** 使用從未定義的變數名稱會引發？
+**7-18.** Using a variable name that was never defined raises:
 
 (A) IndexError  
 (B) AttributeError  
 (C) KeyError  
 (D) NameError  
 
-**7-19.** 存取物件不存在的屬性 obj.nothing 會引發？
+**7-19.** Accessing an attribute that does not exist, obj.nothing, raises:
 
 (A) NameError  
 (B) AttributeError  
 (C) KeyError  
 (D) TypeError  
 
-**7-20.** 下列程式執行後印出什麼？（使用者輸入 a）
+**7-20.** What does the code below print? (The user types a)
 ```python
 try:
     a = int(input("num: "))
@@ -912,24 +912,24 @@ except ValueError:
 ```
 (A) bad  
 (B) ok  
-(C) 程式當掉並顯示 ValueError  
-(D) ok 然後 bad  
+(C) The program crashes with ValueError  
+(D) ok, then bad  
 
-**7-21.** try / except / else / finally 中，else 何時執行？
+**7-21.** In try / except / else / finally, when does else run?
 
-(A) 發生例外時  
-(B) 永遠不會執行  
-(C) try 區塊沒有引發例外時  
-(D) 一定執行  
+(A) When an exception occurs  
+(B) Never  
+(C) When the try block raises no exception  
+(D) Always  
 
-**7-22.** finally 區塊何時執行？
+**7-22.** When does the finally block run?
 
-(A) 只有 except 執行之後  
-(B) 無論是否發生例外都會執行，即使 try 中有 return  
-(C) 只有沒發生例外時  
-(D) 只有發生例外時  
+(A) Only after except runs  
+(B) Whether or not an exception occurs, even if try contains a return  
+(C) Only when no exception occurs  
+(D) Only when an exception occurs  
 
-**7-23.** 下列函式回傳什麼？
+**7-23.** What does the function below return?
 ```python
 def tf():
     try:
@@ -942,7 +942,7 @@ def tf():
 (C) SyntaxError  
 (D) 1  
 
-**7-24.** 下列函式執行 tf() 時印出與回傳什麼？
+**7-24.** What does tf() below print and return?
 ```python
 def tf():
     try:
@@ -950,75 +950,75 @@ def tf():
     finally:
         print("fin")
 ```
-(A) 先回傳 1，之後永遠不會印 fin  
-(B) 回傳 1，不印任何東西  
-(C) 先印 fin，再回傳 1  
-(D) 印 fin，回傳 None  
+(A) It returns 1 first and never prints fin  
+(B) It returns 1 and prints nothing  
+(C) It prints fin first, then returns 1  
+(D) It prints fin and returns None  
 
-**7-25.** 有多個 except 時，下列敘述何者正確？
+**7-25.** When there are several except clauses, which statement is correct?
 
-(A) 由上而下比對，第一個符合的 except 會被執行  
-(B) 只能有一個 except  
-(C) 由下而上比對  
-(D) 所有符合的 except 都會執行  
+(A) They are checked from top to bottom, and the first matching except runs  
+(B) Only one except is allowed  
+(C) They are checked from bottom to top  
+(D) Every matching except runs  
 
-**7-26.** 不帶任何例外名稱的 except: 會？
+**7-26.** What does a bare except: (with no exception name) do?
 
-(A) 只捕捉 ValueError  
-(B) 捕捉所有例外  
-(C) 不捕捉任何例外  
-(D) 是語法錯誤  
+(A) Catches only ValueError  
+(B) Catches every exception  
+(C) Catches no exception  
+(D) It is a syntax error  
 
-**7-27.** 主動引發例外的語法是？
+**7-27.** What is the syntax for raising an exception yourself?
 
 (A) throw ValueError("something is wrong")  
 (B) except ValueError("something is wrong")  
 (C) error ValueError("something is wrong")  
 (D) raise ValueError("something is wrong")  
 
-**7-28.** 投影片 get_ratios(L1, L2) 遇到 ZeroDivisionError 時怎麼處理？
+**7-28.** How does get_ratios(L1, L2) in the slides handle ZeroDivisionError?
 
-(A) 重新嘗試除法  
-(B) 回傳空 list  
-(C) 程式直接結束  
-(D) 在結果中放 float('nan')，繼續處理其他元素  
+(A) It retries the division  
+(B) It returns an empty list  
+(C) The program ends immediately  
+(D) It puts float('nan') in the result and continues with the other elements  
 
-**7-29.** assert 敘述的條件為 False 時會？
+**7-29.** What happens when the condition of an assert statement is False?
 
-(A) 回傳 False  
-(B) 印出警告然後繼續  
-(C) 什麼也不做  
-(D) 引發 AssertionError  
+(A) It returns False  
+(B) It prints a warning and continues  
+(C) Nothing happens  
+(D) AssertionError is raised  
 
-**7-30.** 依投影片，assertion 最適合用來？
+**7-30.** According to the slides, assertions are best used to:
 
-(A) 檢查前置條件、後置條件或不變量，讓錯誤一發生就停下來  
-(B) 處理使用者輸入錯誤並讓使用者重新輸入  
-(C) 提升程式速度  
-(D) 取代所有 if 判斷  
+(A) Check preconditions, postconditions, or invariants so that the program stops as soon as an error happens  
+(B) Handle bad user input and let the user try again  
+(C) Make the program faster  
+(D) Replace every if statement  
 
-**7-31.** 投影片 avg(grades) 中的 assert len(grades) != 0, 'no grades data' 若 grades 為空，結果是？
+**7-31.** In the slides, avg(grades) contains assert len(grades) != 0, 'no grades data'. What happens if grades is empty?
 
-(A) 回傳 0  
+(A) It returns 0  
 (B) AssertionError: no grades data  
-(C) 回傳 None  
+(C) It returns None  
 (D) ZeroDivisionError  
 
-**7-32.** 函式內遇到違反 spec 的參數（呼叫者無法合理繼續）時，比較好的作法是？
+**7-32.** A function receives an argument that violates its spec and the caller cannot reasonably continue. What is the better approach?
 
-(A) 直接 print 錯誤然後繼續  
-(B) raise 一個例外，讓呼叫者知道並決定如何處理  
-(C) 默默回傳 None  
-(D) 修改呼叫者的變數  
+(A) Print an error and keep going  
+(B) Raise an exception so the caller knows and can decide how to handle it  
+(C) Silently return None  
+(D) Modify the caller's variables  
 
-**7-33.** SyntaxError 和其他例外的主要差別是？
+**7-33.** What is the main difference between SyntaxError and other exceptions?
 
-(A) SyntaxError 在程式執行之前（解析階段）就會被發現  
-(B) SyntaxError 不會讓程式停止  
-(C) SyntaxError 只在執行到那一行才出現  
-(D) SyntaxError 可以被同一段程式的 try 捕捉  
+(A) SyntaxError is detected before the program runs (at parse time)  
+(B) SyntaxError does not stop the program  
+(C) SyntaxError only appears when that line is executed  
+(D) SyntaxError can be caught by a try in the same code  
 
-**7-34.** 下列程式印出什麼？
+**7-34.** What does the code below print?
 ```python
 try:
     x = 1 / 0
@@ -1034,7 +1034,7 @@ finally:
 (C) A C  
 (D) A B C  
 
-**7-35.** 下列程式印出什麼？
+**7-35.** What does the code below print?
 ```python
 try:
     x = 1 / 1
@@ -1050,42 +1050,42 @@ finally:
 (C) B  
 (D) A C  
 
-**7-36.** 沒有被任何 except 捕捉的例外會？
+**7-36.** What happens to an exception that no except catches?
 
-(A) 轉成警告訊息  
-(B) 自動被忽略  
-(C) 往呼叫者一層層傳遞，若都沒處理，程式終止並顯示 traceback  
-(D) 讓函式回傳 None  
+(A) It turns into a warning  
+(B) It is ignored automatically  
+(C) It is passed up to each caller in turn; if none handles it, the program stops and shows a traceback  
+(D) The function returns None  
 
-**7-37.** 下列哪一個「不是」投影片建議的除錯工具或方法？
+**7-37.** Which of the following is NOT a debugging tool or method suggested in the slides?
 
-(A) print 敘述  
-(B) 用 bisection 縮小範圍  
-(C) 隨機修改程式碼直到能跑  
-(D) 讀錯誤訊息（traceback）  
+(A) print statements  
+(B) Using bisection to narrow down the location  
+(C) Randomly changing the code until it runs  
+(D) Reading the error message (traceback)  
 
-**7-38.** 先寫測試再寫程式碼（或寫程式時就設計好測資），主要好處是？
+**7-38.** What is the main benefit of writing tests before the code (or designing test cases while writing it)?
 
-(A) 讓程式跑得更快  
-(B) 及早發現錯誤，也讓 spec 更清楚  
-(C) 可以省略 spec  
-(D) 不需要再除錯  
+(A) The program runs faster  
+(B) Bugs are found early, and the spec becomes clearer  
+(C) The spec can be skipped  
+(D) No more debugging is needed  
 
-**7-39.** 要測試 sqrt(x) 的黑箱測資，下列哪組最好？
+**7-39.** Which set of black box test cases for sqrt(x) is best?
 
-(A) 只測 4  
-(B) 只測 4、9、16  
-(C) 0、1、完全平方數、小於 1 的數、非常大的數  
-(D) 只測負數  
+(A) Only 4  
+(B) Only 4, 9, 16  
+(C) 0, 1, perfect squares, numbers less than 1, and very large numbers  
+(D) Only negative numbers  
 
-**7-40.** 下列何者會在程式碼還沒執行任何一行前就被報告？
+**7-40.** Which of the following is reported before any line of the code runs?
 
-(A) list 索引超出範圍  
-(B) 除以 0  
-(C) 字典查不到 key  
-(D) 少了右括號  
+(A) A list index out of range  
+(B) Division by 0  
+(C) A key not found in a dictionary  
+(D) A missing closing parenthesis  
 
-**7-41.** 下列程式印出什麼？
+**7-41.** What does the code below print?
 ```python
 def f(L):
     try:
@@ -1149,196 +1149,196 @@ print(f([1, 2]))
 
 ## Lec 8｜Object Oriented Programming
 
-**8-1.** 依投影片，Python 中每個物件都具有？
+**8-1.** According to the slides, every object in Python has:
 
-(A) 只有方法  
-(B) 只有值  
-(C) 型別、內部資料表示，以及一組與物件互動的介面（methods）  
-(D) 只有名字  
+(A) Only methods  
+(B) Only a value  
+(C) A type, an internal data representation, and a set of procedures (methods) for interacting with it  
+(D) Only a name  
 
-**8-2.** class 與 instance 的關係是？
+**8-2.** What is the relationship between a class and an instance?
 
-(A) class 定義型別（藍圖）；instance 是用 class 建立的具體物件  
-(B) instance 定義 class  
-(C) 一個 class 只能建立一個 instance  
-(D) 兩者是同一個概念  
+(A) A class defines a type (the blueprint); an instance is a concrete object created from the class  
+(B) An instance defines a class  
+(C) A class can only create one instance  
+(D) They are the same concept  
 
-**8-3.** __init__ 的作用是？
+**8-3.** What does __init__ do?
 
-(A) 建立 instance 時自動呼叫，用來初始化 data attributes  
-(B) 印出物件  
-(C) 比較兩個物件  
-(D) 刪除物件  
+(A) It is called automatically when an instance is created, to initialize its data attributes  
+(B) Prints the object  
+(C) Compares two objects  
+(D) Deletes the object  
 
-**8-4.** 方法定義中的 self 代表？
+**8-4.** In a method definition, what does self refer to?
 
-(A) 呼叫這個方法的那個 instance  
-(B) 一定要叫 self 的關鍵字  
-(C) class 本身  
-(D) 全域變數  
+(A) The instance the method is called on  
+(B) A keyword that must be named self  
+(C) The class itself  
+(D) A global variable  
 
-**8-5.** c = Coordinate(3, 4); origin = Coordinate(0, 0)，下列哪一個與 c.distance(origin) 等價？
+**8-5.** c = Coordinate(3, 4); origin = Coordinate(0, 0). Which is equivalent to c.distance(origin)?
 
 (A) distance(c, origin)  
 (B) c.distance(c, origin)  
 (C) Coordinate.distance(origin)  
 (D) Coordinate.distance(c, origin)  
 
-**8-6.** c = Coordinate(3, 4); origin = Coordinate(0, 0)，c.distance(origin) 的值？
+**8-6.** c = Coordinate(3, 4); origin = Coordinate(0, 0). What is c.distance(origin)?
 
 (A) 5  
 (B) 7  
 (C) 5.0  
 (D) 25  
 
-**8-7.** 沒有定義 __str__ 時 print(c) 會印出？
+**8-7.** If __str__ is not defined, what does print(c) print?
 
 (A) None  
 (B) <3,4>  
 (C) TypeError  
-(D) 類似 <__main__.Coordinate object at 0x...> 的字串  
+(D) A string like <__main__.Coordinate object at 0x...>  
 
-**8-8.** 關於 __str__ 何者正確？
+**8-8.** Which statement about __str__ is correct?
 
-(A) 應該在裡面 print 而不 return  
-(B) 不能自訂  
-(C) 必須回傳 str，否則 print 時會 TypeError  
-(D) 可以回傳任何型別  
+(A) It should print inside instead of returning  
+(B) It cannot be customized  
+(C) It must return a str; otherwise print raises TypeError  
+(D) It can return any type  
 
-**8-9.** 要讓自訂類別支援 p1 + p2，需要定義？
+**8-9.** To support p1 + p2 for a user-defined class, you must define:
 
 (A) __sum__  
 (B) __init__  
 (C) __add__  
 (D) __plus__  
 
-**8-10.** 要讓自訂類別支援 len(obj)，需要定義？
+**8-10.** To support len(obj) for a user-defined class, you must define:
 
 (A) __size__  
 (B) __length__  
 (C) __len__  
 (D) __count__  
 
-**8-11.** 要讓自訂類別支援 a < b，需要定義？
+**8-11.** To support a < b for a user-defined class, you must define:
 
 (A) __cmp__  
 (B) __gt__  
 (C) __lt__  
 (D) __less__  
 
-**8-12.** 沒有定義 __eq__ 時，兩個屬性完全相同的不同物件 a == b 的結果是？
+**8-12.** Without __eq__, what is a == b for two different objects whose attributes are all the same?
 
 (A) True  
-(B) False，預設比較的是是否為同一個物件  
+(B) False; by default it checks whether they are the same object  
 (C) None  
 (D) TypeError  
 
-**8-13.** isinstance(c, Coordinate) 的用途是？
+**8-13.** What is isinstance(c, Coordinate) used for?
 
-(A) 刪除 c 的屬性  
-(B) 檢查 c 是否為 Coordinate（或其子類別）的 instance  
-(C) 建立新的 Coordinate  
-(D) 複製 c  
+(A) Deleting c's attributes  
+(B) Checking whether c is an instance of Coordinate (or a subclass of it)  
+(C) Creating a new Coordinate  
+(D) Copying c  
 
-**8-14.** type(c) 的結果（c 是 Coordinate 物件）？
+**8-14.** What is type(c), where c is a Coordinate object?
 
 (A) Coordinate(3, 4)  
 (B) <class '__main__.Coordinate'>  
 (C) <class 'object'>  
 (D) <class 'type'>  
 
-**8-15.** data attribute 與 method 的差別是？
+**8-15.** What is the difference between a data attribute and a method?
 
-(A) method 不能有參數  
-(B) data attribute 存資料（如 self.x）；method 是屬於 class 的函式（如 distance）  
-(C) 兩者相同  
-(D) data attribute 不能被修改  
+(A) A method cannot take parameters  
+(B) A data attribute stores data (e.g. self.x); a method is a function that belongs to the class (e.g. distance)  
+(C) They are the same  
+(D) A data attribute cannot be modified  
 
-**8-16.** 方法定義漏寫 self：def distance(other):，呼叫 c.distance(origin) 會？
+**8-16.** A method is defined without self: def distance(other):. What happens on c.distance(origin)?
 
 (A) NameError  
-(B) 正常執行  
-(C) 回傳 None  
-(D) TypeError：takes 1 positional argument but 2 were given  
+(B) It runs normally  
+(C) It returns None  
+(D) TypeError: takes 1 positional argument but 2 were given  
 
-**8-17.** 投影片 Fraction 的 __add__ 應回傳？
+**8-17.** In the slides, what should Fraction's __add__ return?
 
-(A) 修改 self 後回傳 None  
-(B) 一個新的 Fraction 物件  
-(C) 一個 tuple  
-(D) 一個 float  
+(A) None, after modifying self  
+(B) A new Fraction object  
+(C) A tuple  
+(D) A float  
 
-**8-18.** 投影片 Fraction 定義 __float__ 後，float(f) 的意義是？
+**8-18.** In the slides, after Fraction defines __float__, what does float(f) mean?
 
-(A) 把 f 改成 float 型別的物件  
+(A) It turns f into an object of type float  
 (B) TypeError  
-(C) 回傳 num / denom 的浮點數值  
-(D) 回傳分子  
+(C) It returns num / denom as a float  
+(D) It returns the numerator  
 
-**8-19.** 投影片 intSet 的 insert(e) 會？
+**8-19.** What does insert(e) of intSet in the slides do?
 
-(A) 回傳新的 intSet  
-(B) 不論是否存在都加入  
-(C) 只有當 e 不在 self.vals 中時才加入  
-(D) 先排序再加入  
+(A) Returns a new intSet  
+(B) Adds e whether or not it is already there  
+(C) Adds e only if e is not already in self.vals  
+(D) Sorts first, then adds  
 
-**8-20.** 投影片 intSet 的 remove(e) 在 e 不存在時會？
+**8-20.** What does remove(e) of intSet in the slides do when e is not present?
 
-(A) 靜默略過  
-(B) 刪除全部元素  
-(C) 引發 ValueError（str(e) + ' not found'）  
-(D) 回傳 False  
+(A) Silently does nothing  
+(B) Removes every element  
+(C) Raises ValueError(str(e) + ' not found')  
+(D) Returns False  
 
-**8-21.** 資料抽象化（data abstraction / encapsulation）的主要好處是？
+**8-21.** What is the main benefit of data abstraction (encapsulation)?
 
-(A) 不需要測試  
-(B) 程式一定比較快  
-(C) 不需要寫 method  
-(D) 介面與實作分離，使用者不需知道內部表示，可改實作而不影響使用者  
+(A) No testing is needed  
+(B) The program is always faster  
+(C) No methods are needed  
+(D) The interface is separated from the implementation, so users need not know the internal representation, and the implementation can change without affecting them  
 
-**8-22.** 下列關於 OOP 的優點，何者正確？
+**8-22.** Which statement about the advantages of OOP is correct?
 
-(A) 只能用在 GUI 程式  
-(B) 把資料和操作資料的程序綁在一起，方便模組化、重用與維護  
-(C) 讓所有屬性都無法被修改  
-(D) 讓程式不需要函式  
+(A) It can only be used for GUI programs  
+(B) It bundles data with the procedures that operate on it, which helps modularity, reuse, and maintenance  
+(C) It makes every attribute unmodifiable  
+(D) It removes the need for functions  
 
-**8-23.** p = Coordinate(1, 2); q = p; q.x = 10，之後 p.x 為何？
+**8-23.** p = Coordinate(1, 2); q = p; q.x = 10. What is p.x afterwards?
 
 (A) 1  
 (B) None  
 (C) AttributeError  
 (D) 10  
 
-**8-24.** 在 class 中定義方法時，第一個參數通常命名為？
+**8-24.** When defining a method in a class, the first parameter is usually named:
 
 (A) obj  
 (B) self  
 (C) this  
 (D) cls  
 
-**8-25.** 下列敘述何者正確？
+**8-25.** Which statement is correct?
 
-(A) 所有 instance 共用 self.x  
-(B) 建立 instance 時不會呼叫 __init__  
-(C) instance 不能有 data attribute  
-(D) 同一個 class 可以建立多個 instance，各自有自己的 data attribute 值  
+(A) All instances share self.x  
+(B) __init__ is not called when an instance is created  
+(C) Instances cannot have data attributes  
+(D) One class can create many instances, each with its own data attribute values  
 
-**8-26.** Python 中，外部程式碼直接修改 c.x = 100 會？
+**8-26.** In Python, what happens when outside code directly sets c.x = 100?
 
 (A) TypeError  
 (B) AttributeError  
-(C) 只有在 class 內才能執行  
-(D) 可以成功；Python 沒有真正的 private，但良好風格是透過 method 存取  
+(C) It only works inside the class  
+(D) It succeeds; Python has no true private attributes, but good style is to go through methods  
 
-**8-27.** 屬性名稱以單一底線開頭（如 self._x），代表？
+**8-27.** What does an attribute name starting with a single underscore (e.g. self._x) mean?
 
 (A) SyntaxError  
-(B) 該屬性無法被存取  
-(C) 慣例上表示內部使用，外部不應直接存取（但 Python 不強制）  
-(D) 該屬性是 class variable  
+(B) The attribute cannot be accessed  
+(C) By convention it is for internal use and should not be accessed from outside (but Python does not enforce this)  
+(D) The attribute is a class variable  
 
-**8-28.** 下列程式印出什麼？
+**8-28.** What does the code below print?
 ```python
 class P:
     def __init__(self, v):
@@ -1352,7 +1352,7 @@ print(P(3))
 (C) <__main__.P object at 0x...>  
 (D) P(3)  
 
-**8-29.** 下列程式會？
+**8-29.** What does the code below do?
 ```python
 class P:
     def __init__(self, v):
@@ -1361,12 +1361,12 @@ class P:
         return self.v
 print(P(3))
 ```
-(A) 印出 None  
-(B) TypeError：__str__ returned non-string  
-(C) 印出 P(3)  
-(D) 印出 3  
+(A) Prints None  
+(B) TypeError: __str__ returned non-string  
+(C) Prints P(3)  
+(D) Prints 3  
 
-**8-30.** 下列程式 print(a == b) 印出什麼？
+**8-30.** What does print(a == b) print for the code below?
 ```python
 class P:
     def __init__(self, v):
@@ -1380,7 +1380,7 @@ a = P(1); b = P(1)
 (C) None  
 (D) False  
 
-**8-31.** 下列程式 len(s) 為何？
+**8-31.** For the code below, what is len(s)?
 ```python
 class S:
     def __init__(self):
@@ -1394,49 +1394,49 @@ s = S()
 (C) 0  
 (D) 1  
 
-**8-32.** 定義 class 時寫 class Coordinate(object):，括號中的 object 代表？
+**8-32.** What does object mean in class Coordinate(object):?
 
-(A) 建構子的參數  
-(B) Coordinate 繼承自 Python 最基本的 object 類別  
-(C) 一定要寫，否則 SyntaxError  
-(D) Coordinate 是一個物件而不是類別  
+(A) It is a parameter of the constructor  
+(B) Coordinate inherits from object, the most basic class in Python  
+(C) It is required; otherwise SyntaxError  
+(D) Coordinate is an object, not a class  
 
-**8-33.** 建立物件 c = Coordinate(3, 4) 時，3 與 4 會傳給？
+**8-33.** When c = Coordinate(3, 4) is created, where are 3 and 4 passed?
 
-(A) __str__  
-(B) distance  
-(C) class 本身的變數  
-(D) __init__ 的 x 與 y 參數（self 自動提供）  
+(A) To __str__  
+(B) To distance  
+(C) To variables of the class itself  
+(D) To the x and y parameters of __init__ (self is supplied automatically)  
 
-**8-34.** 投影片 intSet 的 __str__ 輸出格式例如 {1,2,3}，裡面先做了什麼？
+**8-34.** intSet's __str__ in the slides prints a format like {1,2,3}. What does it do first?
 
-(A) 先把元素轉成 float  
-(B) 先刪除重複元素  
-(C) 不做任何處理  
-(D) 先把 self.vals 排序再組字串  
+(A) Converts the elements to float  
+(B) Removes duplicate elements  
+(C) Nothing  
+(D) Sorts self.vals, then builds the string  
 
-**8-35.** 下列何者是 special method（dunder method）？
+**8-35.** Which of the following is a special (dunder) method?
 
 (A) __init__  
 (B) get_age  
 (C) distance  
 (D) insert  
 
-**8-36.** 物件導向中「介面（interface）」指的是？
+**8-36.** In object-oriented programming, what is the "interface"?
 
-(A) 外部可以使用的方法與其行為說明  
-(B) 檔案名稱  
-(C) class 的內部資料結構  
-(D) 物件在記憶體中的位址  
+(A) The methods that outside code can use, and descriptions of how they behave  
+(B) The file name  
+(C) The class's internal data structure  
+(D) The object's address in memory  
 
-**8-37.** intSet 內部用 list 實作，之後改成用 dict 實作，使用者程式需要修改嗎？
+**8-37.** intSet is implemented with a list internally and later changed to use a dict. Does user code need to change?
 
-(A) 不需要，只要介面（方法名稱與行為）不變  
-(B) 只需要改 import  
-(C) 需要全部改寫  
-(D) 一定會出錯  
+(A) No, as long as the interface (method names and behavior) stays the same  
+(B) Only the import needs to change  
+(C) Yes, it must all be rewritten  
+(D) It will always break  
 
-**8-38.** 下列程式印出什麼？
+**8-38.** What does the code below print?
 ```python
 class C:
     def __init__(self):
@@ -1500,105 +1500,105 @@ print(c.n)
 
 ## Lec 9｜Python Classes and Inheritance
 
-**9-1.** 使用 getter / setter 而不直接存取 a.age 的主要理由是？
+**9-1.** What is the main reason to use getters/setters instead of accessing a.age directly?
 
-(A) 保持資訊隱藏，內部表示改變時外部程式碼不必修改  
-(B) 才能被繼承  
-(C) Python 禁止直接存取屬性  
-(D) 執行速度較快  
+(A) Information hiding: outside code does not need to change when the internal representation changes  
+(B) It is required for inheritance  
+(C) Python forbids direct attribute access  
+(D) It runs faster  
 
-**9-2.** def set_name(self, newname="") 中的 newname="" 稱為？
+**9-2.** In def set_name(self, newname=""), what is newname="" called?
 
-(A) 必填參數  
-(B) class variable  
-(C) 預設參數（default argument），呼叫時可省略  
-(D) 關鍵字參數錯誤  
+(A) A required argument  
+(B) A class variable  
+(C) A default argument; it can be omitted in the call  
+(D) A keyword argument error  
 
-**9-3.** 在 class 外執行 a.size = "tiny"（class 中沒有 size）會？
+**9-3.** Outside the class, a.size = "tiny" is executed (the class has no size). What happens?
 
-(A) 動態新增一個 instance attribute（合法但風格不好）  
+(A) A new instance attribute is added dynamically (legal, but bad style)  
 (B) AttributeError  
 (C) SyntaxError  
-(D) 修改 class 定義  
+(D) The class definition is modified  
 
-**9-4.** class Cat(Animal): 中，Animal 是 Cat 的？
+**9-4.** In class Cat(Animal):, what is Animal to Cat?
 
-(A) 父類別（parent / superclass）  
-(B) 方法  
-(C) 子類別  
-(D) instance  
+(A) The parent class (superclass)  
+(B) A method  
+(C) A subclass  
+(D) An instance  
 
-**9-5.** 子類別可以對父類別做哪些事？
+**9-5.** What can a subclass do relative to its parent class?
 
-(A) 只能新增屬性  
-(B) 只能使用父類別的方法，不能新增  
-(C) 只能刪除父類別的方法  
-(D) 新增屬性、新增方法、override 父類別的方法  
+(A) Only add attributes  
+(B) Only use the parent's methods, without adding any  
+(C) Only delete the parent's methods  
+(D) Add new attributes, add new methods, and override the parent's methods  
 
-**9-6.** Cat 繼承 Animal，但 Cat 沒定義 __init__，那麼 Cat(5) 會？
+**9-6.** Cat inherits from Animal but does not define __init__. What does Cat(5) do?
 
-(A) 建立一個沒有任何屬性的物件  
-(B) 報錯，Cat 必須自己定義 __init__  
-(C) 呼叫 object.__init__ 並忽略 5  
-(D) 使用繼承來的 Animal.__init__  
+(A) Creates an object with no attributes  
+(B) Raises an error; Cat must define its own __init__  
+(C) Calls object.__init__ and ignores 5  
+(D) Uses the inherited Animal.__init__  
 
-**9-7.** 子類別自己定義了 __init__，父類別的 __init__ 會？
+**9-7.** If a subclass defines its own __init__, what happens to the parent's __init__?
 
-(A) 一定會先自動執行  
-(B) 會在子類別 __init__ 結束後自動執行  
-(C) 被刪除  
-(D) 不會自動執行，需要自己呼叫 Animal.__init__(self, ...) 或 super().__init__(...)  
+(A) It always runs automatically first  
+(B) It runs automatically after the subclass __init__ finishes  
+(C) It is deleted  
+(D) It does not run automatically; you must call Animal.__init__(self, ...) or super().__init__(...) yourself  
 
-**9-8.** Person.__init__ 中寫 Animal.__init__(self, age) 的目的是？
+**9-8.** What is the purpose of writing Animal.__init__(self, age) inside Person.__init__?
 
-(A) 讓 Person 不再繼承 Animal  
-(B) 用父類別的初始化設定 age 與 name 等共通屬性  
-(C) 建立一個新的 Animal 物件  
-(D) 呼叫 Animal 的 __str__  
+(A) To make Person stop inheriting from Animal  
+(B) To use the parent's initialization to set common attributes such as age and name  
+(C) To create a new Animal object  
+(D) To call Animal's __str__  
 
-**9-9.** Animal.__init__(self, age) 與 super().__init__(age) 的差別？
+**9-9.** What is the difference between Animal.__init__(self, age) and super().__init__(age)?
 
-(A) super() 不用傳 self 也不用寫死父類名稱；單一繼承時效果相同  
-(B) 兩者完全不能互換  
-(C) Animal.__init__ 不需要傳 self  
-(D) super() 會建立新的父類別物件  
+(A) super() does not need self or a hard-coded parent class name; with single inheritance they have the same effect  
+(B) They can never be swapped  
+(C) Animal.__init__ does not need self  
+(D) super() creates a new parent object  
 
-**9-10.** 呼叫 obj.method() 時，Python 找方法的順序？
+**9-10.** When obj.method() is called, in what order does Python look for the method?
 
-(A) 只找父類別  
-(B) 先找 instance 與自己的 class，找不到再往父類別一層層找  
-(C) 隨機  
-(D) 先找父類別，再找子類別  
+(A) Only the parent class  
+(B) First the instance and its own class, then up through the parent classes one level at a time  
+(C) Random  
+(D) First the parent class, then the subclass  
 
-**9-11.** Student 繼承 Person 並定義自己的 speak()，s.speak() 會執行？
+**9-11.** Student inherits from Person and defines its own speak(). What does s.speak() run?
 
 (A) Person.speak  
-(B) 兩者都執行  
-(C) Student.speak（override）  
-(D) 報錯  
+(B) Both  
+(C) Student.speak (it overrides)  
+(D) An error  
 
-**9-12.** Cat 定義了 speak()，但 Animal 沒有。a = Animal(3); a.speak() 會？
+**9-12.** Cat defines speak(), but Animal does not. a = Animal(3); a.speak() does what?
 
-(A) 印出 meow  
-(B) 呼叫 object.speak  
-(C) 回傳 None  
+(A) Prints meow  
+(B) Calls object.speak  
+(C) Returns None  
 (D) AttributeError  
 
-**9-13.** s 是 Student（Student → Person → Animal），isinstance(s, Animal) 為何？
+**9-13.** s is a Student (Student → Person → Animal). What is isinstance(s, Animal)?
 
 (A) True  
 (B) TypeError  
-(C) 取決於 s 的屬性  
+(C) It depends on s's attributes  
 (D) False  
 
-**9-14.** Rabbit 中定義在 class 層級的 tag = 1 是？
+**9-14.** In Rabbit, tag = 1 is defined at class level. What is it?
 
-(A) 區域變數  
-(B) instance variable  
-(C) 常數，不能修改  
-(D) class variable，所有 instance 共用  
+(A) A local variable  
+(B) An instance variable  
+(C) A constant that cannot be changed  
+(D) A class variable, shared by all instances  
 
-**9-15.** 下列程式中，建立 r2 之後 r1.rid 為何？
+**9-15.** For the code below, what is r1.rid after r2 is created?
 ```python
 class Rabbit:
     tag = 1
@@ -1613,96 +1613,96 @@ r2 = Rabbit()
 (C) AttributeError  
 (D) 2  
 
-**9-16.** 承上題，建立 r1、r2 之後 Rabbit.tag 為何？
+**9-16.** Continuing the previous question, what is Rabbit.tag after r1 and r2 are created?
 
 (A) 0  
 (B) 1  
 (C) 3  
 (D) 2  
 
-**9-17.** 執行後 A.tag、a1.tag、A().tag 分別為何？
+**9-17.** After running the code below, what are A.tag, a1.tag, and A().tag respectively?
 ```python
 class A:
     tag = 1
 a1 = A()
 a1.tag = 99
 ```
-(A) 1、99、1  
-(B) 99、99、1  
-(C) 1、1、1  
-(D) 99、99、99  
+(A) 1, 99, 1  
+(B) 99, 99, 1  
+(C) 1, 1, 1  
+(D) 99, 99, 99  
 
-**9-18.** 要真正改變所有 instance 共用的 class variable，應該寫？
+**9-18.** To really change a class variable shared by all instances, you should write:
 
-(A) tag = 新值（在方法內）  
-(B) Rabbit.tag = 新值  
-(C) r1.tag = 新值  
-(D) self.tag = 新值  
+(A) tag = new_value (inside a method)  
+(B) Rabbit.tag = new_value  
+(C) r1.tag = new_value  
+(D) self.tag = new_value  
 
-**9-19.** str(1).zfill(3) 的結果？
+**9-19.** What is str(1).zfill(3)?
 
 (A) '1'  
 (B) 1  
 (C) '001'  
 (D) '100'  
 
-**9-20.** 投影片 Rabbit 的 __add__：r4 = r1 + r2 的結果是？
+**9-20.** With Rabbit's __add__ from the slides, what is r4 = r1 + r2?
 
-(A) 一隻新的 Rabbit，年齡 0，父母為 r1 與 r2  
-(B) r1 的年齡加上 r2 的年齡  
+(A) A new Rabbit of age 0 whose parents are r1 and r2  
+(B) r1's age plus r2's age  
 (C) TypeError  
-(D) 修改 r1 的 parent  
+(D) r1's parent is modified  
 
-**9-21.** 投影片 Rabbit 的 __eq__ 為什麼要檢查兩種父母順序？
+**9-21.** Why does Rabbit's __eq__ in the slides check both orders of the parents?
 
-(A) 為了避免無窮遞迴  
-(B) 語法規定  
-(C) 為了加快比較  
-(D) parent1/parent2 順序不同但其實是同一對父母，也應視為相等  
+(A) To avoid infinite recursion  
+(B) The syntax requires it  
+(C) To make the comparison faster  
+(D) If parent1/parent2 are in a different order but are really the same pair, the rabbits should still be equal  
 
-**9-22.** 投影片 Rabbit 的 __eq__ 比較父母時用的是？
+**9-22.** What does Rabbit's __eq__ in the slides compare for the parents?
 
-(A) 父母的 name  
-(B) 父母的 rid  
-(C) 父母的 age  
-(D) 父母物件的記憶體位址  
+(A) The parents' name  
+(B) The parents' rid  
+(C) The parents' age  
+(D) The parents' memory addresses  
 
-**9-23.** r1、r2 是第一代兔子（沒有父母，parent 為 None），r1 == r2 會？
+**9-23.** r1 and r2 are first-generation rabbits (no parents; parent is None). What does r1 == r2 do?
 
-(A) AttributeError，因為 None 沒有 rid  
+(A) AttributeError, because None has no rid  
 (B) TypeError  
 (C) True  
 (D) False  
 
-**9-24.** 投影片 Animal 的 __init__ 設定 self.name = None，代表？
+**9-24.** Animal's __init__ in the slides sets self.name = None. What does this mean?
 
-(A) name 屬性不存在  
-(B) 不能被修改  
-(C) 剛建立時沒有名字，之後可用 set_name 設定  
-(D) 名字固定為 'None'  
+(A) The name attribute does not exist  
+(B) It cannot be modified  
+(C) It has no name when first created; set_name can set one later  
+(D) The name is always 'None'  
 
-**9-25.** Student 的 speak() 用 random.random() 決定說什麼，這展示了？
+**9-25.** Student's speak() uses random.random() to decide what to say. What does this show?
 
-(A) 子類別不能有新的 import  
-(B) 父類別必須有 random  
-(C) 子類別可以用完全不同的實作 override 父類別的方法  
-(D) random 只能在子類別使用  
+(A) A subclass cannot have new imports  
+(B) The parent class must have random  
+(C) A subclass can override a parent's method with a completely different implementation  
+(D) random can only be used in subclasses  
 
-**9-26.** Person 新增了 self.friends = [] 與 add_friend 方法，這展示了？
+**9-26.** Person adds self.friends = [] and an add_friend method. What does this show?
 
-(A) 子類別只能 override  
-(B) 子類別可以新增父類別沒有的屬性和方法  
-(C) 父類別也會有 friends  
-(D) friends 是 class variable  
+(A) A subclass can only override  
+(B) A subclass can add attributes and methods that the parent does not have  
+(C) The parent class also gets friends  
+(D) friends is a class variable  
 
-**9-27.** 若 friends = [] 寫在 class 層級（class variable）而不是 __init__ 內，會發生？
+**9-27.** What happens if friends = [] is written at class level (a class variable) instead of inside __init__?
 
-(A) friends 永遠是空的  
-(B) 所有 Person 共用同一個 friends list，一人加朋友大家都看得到  
-(C) 每個 Person 有自己的 list  
+(A) friends is always empty  
+(B) All Persons share one friends list, so when one adds a friend, everyone sees it  
+(C) Each Person has its own list  
 (D) SyntaxError  
 
-**9-28.** 下列程式印出什麼？
+**9-28.** What does the code below print?
 ```python
 class Animal:
     def speak(self):
@@ -1718,7 +1718,7 @@ print([p.speak() for p in pets])
 (C) AttributeError  
 (D) ['...', '...']  
 
-**9-29.** 下列程式印出什麼？
+**9-29.** What does the code below print?
 ```python
 class A:
     def f(self):
@@ -1735,7 +1735,7 @@ print(B().g())
 (C) A  
 (D) AB  
 
-**9-30.** 下列程式印出什麼？
+**9-30.** What does the code below print?
 ```python
 class A:
     def __init__(self):
@@ -1751,7 +1751,7 @@ print(b.x)
 (C) 1  
 (D) None  
 
-**9-31.** 下列程式印出什麼？
+**9-31.** What does the code below print?
 ```python
 class A:
     def __init__(self):
@@ -1768,7 +1768,7 @@ print(b.x + b.y)
 (C) AttributeError  
 (D) 2  
 
-**9-32.** 下列程式印出什麼？
+**9-32.** What does the code below print?
 ```python
 class Animal:
     def __init__(self, age):
@@ -1784,49 +1784,49 @@ print(Cat(3))
 (C) cat:3  
 (D) animal:3  
 
-**9-33.** 繼承（inheritance）的主要好處是？
+**9-33.** What is the main benefit of inheritance?
 
-(A) 重用父類別的程式碼，只撰寫子類別不同的部分  
-(B) 避免使用 class  
-(C) 讓程式執行更快  
-(D) 讓所有屬性變 private  
+(A) Reusing the parent's code and writing only what is different in the subclass  
+(B) Avoiding classes  
+(C) The program runs faster  
+(D) Making every attribute private  
 
-**9-34.** 「Student is a Person」這種關係最適合用？
+**9-34.** The relationship "a Student is a Person" is best modeled with:
 
-(A) 全域變數  
-(B) dictionary  
-(C) 把 Person 存成 Student 的一個字串屬性  
-(D) 繼承  
+(A) A global variable  
+(B) A dictionary  
+(C) Storing Person as a string attribute of Student  
+(D) Inheritance  
 
-**9-35.** 投影片 Person 的 age_diff(self, other) 中 other 是？
+**9-35.** In Person's age_diff(self, other) in the slides, what is other?
 
-(A) 一個字串  
-(B) 另一個 Person 物件  
-(C) Person class 本身  
-(D) 一個整數  
+(A) A string  
+(B) Another Person object  
+(C) The Person class itself  
+(D) An integer  
 
-**9-36.** 投影片 Animal 有 get_age 但 Rabbit 也有自己的 get_rid，下列敘述何者正確？
+**9-36.** In the slides, Animal has get_age and Rabbit has its own get_rid. Which statement is correct?
 
-(A) Rabbit 可同時使用繼承來的 get_age 與自己的 get_rid  
-(B) get_rid 會覆蓋 get_age  
-(C) Rabbit 不能使用 get_age  
-(D) Rabbit 只能使用 get_rid  
+(A) Rabbit can use both the inherited get_age and its own get_rid  
+(B) get_rid overrides get_age  
+(C) Rabbit cannot use get_age  
+(D) Rabbit can only use get_rid  
 
-**9-37.** 每建立一隻 Rabbit 都會得到唯一的 rid，這是靠？
+**9-37.** Each new Rabbit gets a unique rid. How is this done?
 
-(A) 共用的 class variable tag 每次 +1  
-(B) 記憶體位址  
-(C) random 產生  
-(D) 使用者輸入  
+(A) The shared class variable tag is incremented by 1 each time  
+(B) It is the memory address  
+(C) It is generated with random  
+(D) The user types it in  
 
-**9-38.** 下列哪個是 getter 的例子？
+**9-38.** Which of the following is an example of a getter?
 
 (A) def __init__(self, age): self.age = age  
 (B) def __str__(self): return str(self.age)  
 (C) def set_age(self, newage): self.age = newage  
 (D) def get_age(self): return self.age  
 
-**9-39.** 下列程式印出什麼？
+**9-39.** What does the code below print?
 ```python
 class Counter:
     count = 0
@@ -1888,98 +1888,98 @@ print(Counter.count, a.count)
 
 ## Lec 10｜Understanding Program Efficiency, Part 1
 
-**10-1.** 投影片比較 timing、counting operations、order of growth，哪一種最適合抽象地比較演算法？
+**10-1.** The slides compare timing, counting operations, and order of growth. Which is best for comparing algorithms abstractly?
 
 (A) Counting operations  
-(B) 三者一樣好  
+(B) All three are equally good  
 (C) Order of growth  
 (D) Timing  
 
-**10-2.** 用 timing（量執行時間）評估效率的缺點是？
+**10-2.** What is the drawback of evaluating efficiency by timing (measuring run time)?
 
-(A) 沒有缺點  
-(B) 無法量測  
-(C) 只能用在遞迴  
-(D) 結果會隨機器、實作與輸入而變，無法單純比較演算法  
+(A) There is no drawback  
+(B) It cannot be measured  
+(C) It only works for recursion  
+(D) Results vary with the machine, the implementation, and the input, so they do not compare algorithms alone  
 
-**10-3.** Counting operations 的優點與缺點？
+**10-3.** What are the pros and cons of counting operations?
 
-(A) 只適用於 sort  
-(B) 不受機器影響，但仍受實作影響，且沒有明確定義哪些算一個 operation  
-(C) 受機器影響，但不受實作影響  
-(D) 完全沒有缺點  
+(A) It only works for sorting  
+(B) It does not depend on the machine, but it still depends on the implementation, and there is no clear definition of what counts as one operation  
+(C) It depends on the machine but not on the implementation  
+(D) It has no drawbacks at all  
 
-**10-4.** 分析 order of growth 時，主要關注？
+**10-4.** When analyzing order of growth, the main focus is:
 
-(A) 程式碼行數  
-(B) 記憶體位址  
-(C) 輸入規模 n 變大時，最差情況下執行時間如何成長  
-(D) 最佳情況的精確秒數  
+(A) The number of lines of code  
+(B) Memory addresses  
+(C) How the running time grows in the worst case as the input size n gets large  
+(D) The exact number of seconds in the best case  
 
-**10-5.** Big O 表示法描述的是？
+**10-5.** Big O notation describes:
 
-(A) 最佳情況下界  
-(B) 記憶體大小  
-(C) 成長率的上界（通常用於最差情況）  
-(D) 精確的執行秒數  
+(A) A lower bound for the best case  
+(B) The memory size  
+(C) An upper bound on the growth rate (usually for the worst case)  
+(D) The exact running time in seconds  
 
-**10-6.** n² + 2n + 2 的 Big O 是？
+**10-6.** What is the Big O of n² + 2n + 2?
 
 (A) O(1)  
 (B) O(2n)  
 (C) O(n²)  
 (D) O(n² + n)  
 
-**10-7.** n² + 100000n + 3¹⁰⁰⁰ 的 Big O 是？
+**10-7.** What is the Big O of n² + 100000n + 3¹⁰⁰⁰?
 
 (A) O(3¹⁰⁰⁰)  
 (B) O(n)  
 (C) O(n²)  
 (D) O(100000n)  
 
-**10-8.** log(n) + n + 4 的 Big O 是？
+**10-8.** What is the Big O of log(n) + n + 4?
 
 (A) O(n)  
 (B) O(n log n)  
 (C) O(log n)  
 (D) O(4)  
 
-**10-9.** 0.0001·n·log(n) + 300n 的 Big O 是？
+**10-9.** What is the Big O of 0.0001·n·log(n) + 300n?
 
 (A) O(log n)  
 (B) O(n)  
 (C) O(300n)  
 (D) O(n log n)  
 
-**10-10.** 2n³⁰ + 3ⁿ 的 Big O 是？
+**10-10.** What is the Big O of 2n³⁰ + 3ⁿ?
 
 (A) O(n)  
 (B) O(2n³⁰)  
 (C) O(3ⁿ)  
 (D) O(n³⁰)  
 
-**10-11.** 由小到大正確的成長順序是？
+**10-11.** Which order of growth is correct, from slowest-growing to fastest-growing?
 
 (A) O(log n) < O(1) < O(n) < O(n²) < O(n log n) < O(2ⁿ)  
 (B) O(1) < O(log n) < O(n log n) < O(n) < O(n²) < O(2ⁿ)  
 (C) O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ)  
 (D) O(1) < O(n) < O(log n) < O(n log n) < O(2ⁿ) < O(n²)  
 
-**10-12.** 兩段程式依序執行，複雜度分別為 O(n) 與 O(n²)，整體是？（Law of Addition）
+**10-12.** Two pieces of code run one after the other, with complexities O(n) and O(n²). What is the overall complexity? (Law of Addition)
 
 (A) O(n³)  
 (B) O(2n)  
 (C) O(n²)  
 (D) O(n)  
 
-**10-13.** 外層迴圈 n 次、內層每次 n 次，整體是？（Law of Multiplication）
+**10-13.** An outer loop runs n times and the inner loop runs n times each time. What is the overall complexity? (Law of Multiplication)
 
 (A) O(log n)  
 (B) O(2n)  
 (C) O(n²)  
 (D) O(n)  
 
-**10-14.** 下列程式的複雜度？
+**10-14.** What is the complexity of the code below?
 ```python
 for i in range(n):
     j = n
@@ -1991,7 +1991,7 @@ for i in range(n):
 (C) O(n²)  
 (D) O(n log n)  
 
-**10-15.** 下列程式的複雜度？
+**10-15.** What is the complexity of the code below?
 ```python
 for i in range(n):
     for j in range(10):
@@ -2002,7 +2002,7 @@ for i in range(n):
 (C) O(10)  
 (D) O(log n)  
 
-**10-16.** 下列程式的複雜度？
+**10-16.** What is the complexity of the code below?
 ```python
 i = n
 while i > 0:
@@ -2013,7 +2013,7 @@ while i > 0:
 (C) O(n)  
 (D) O(1)  
 
-**10-17.** 下列程式的複雜度？
+**10-17.** What is the complexity of the code below?
 ```python
 for i in range(n):
     print(i)
@@ -2025,49 +2025,49 @@ for j in range(n):
 (C) O(2ⁿ)  
 (D) O(n)  
 
-**10-18.** 投影片 linear_search（未排序 list，走完整個 list）的複雜度？
+**10-18.** What is the complexity of linear_search in the slides (unsorted list, walks the whole list)?
 
 (A) O(n²)  
 (B) O(log n)  
 (C) O(n)  
 (D) O(1)  
 
-**10-19.** 在「已排序」list 上做線性搜尋，遇到比目標大的元素就提早回傳 False，最差情況是？
+**10-19.** Linear search on a sorted list returns False early once it sees an element larger than the target. What is the worst case?
 
 (A) O(n)  
 (B) O(log n)  
 (C) O(n²)  
 (D) O(1)  
 
-**10-20.** 投影片 addDigits(s)（對字串 s 每個字元轉 int 相加）的複雜度？
+**10-20.** What is the complexity of addDigits(s) in the slides (convert each character of s to int and add them)?
 
 (A) O(len(s))  
 (B) O(len(s)²)  
 (C) O(1)  
 (D) O(log len(s))  
 
-**10-21.** 投影片 fact_iter(n) 的複雜度？
+**10-21.** What is the complexity of fact_iter(n) in the slides?
 
 (A) O(log n)  
 (B) O(n)  
 (C) O(1)  
 (D) O(n²)  
 
-**10-22.** 投影片 isSubset(L1, L2) 的複雜度？
+**10-22.** What is the complexity of isSubset(L1, L2) in the slides?
 
 (A) O(len(L1) × len(L2))  
 (B) O(1)  
 (C) O(log n)  
 (D) O(len(L1) + len(L2))  
 
-**10-23.** 投影片 intersect(L1, L2) 的複雜度？
+**10-23.** What is the complexity of intersect(L1, L2) in the slides?
 
 (A) O(n³)  
 (B) O(n)  
 (C) O(n²)  
 (D) O(n log n)  
 
-**10-24.** 下列程式的複雜度（L 長度為 n）？
+**10-24.** What is the complexity of the code below (L has length n)?
 ```python
 res = []
 for e in L:
@@ -2079,21 +2079,21 @@ for e in L:
 (C) O(1)  
 (D) O(n²)  
 
-**10-25.** 兩個演算法都是 O(n)，下列何者正確？
+**10-25.** Two algorithms are both O(n). Which statement is correct?
 
-(A) 無法比較  
-(B) 成長趨勢相同，但常數因子不同，實際執行速度可能差很多  
-(C) 其中一個一定是 O(n²)  
-(D) 執行時間一定相同  
+(A) They cannot be compared  
+(B) They grow the same way, but the constant factors differ, so their actual speed can differ a lot  
+(C) One of them must be O(n²)  
+(D) Their running times must be the same  
 
-**10-26.** 某函式最佳情況 O(1)、最差情況 O(n)，通常說它是？
+**10-26.** A function is O(1) in the best case and O(n) in the worst case. We usually say it is:
 
 (A) O(n/2)  
 (B) O(1)  
 (C) O(n)  
 (D) O(log n)  
 
-**10-27.** 下列程式的複雜度？
+**10-27.** What is the complexity of the code below?
 ```python
 def f(n):
     total = 0
@@ -2107,7 +2107,7 @@ def f(n):
 (C) O(n log n)  
 (D) O(n)  
 
-**10-28.** 下列程式的複雜度？
+**10-28.** What is the complexity of the code below?
 ```python
 def g(L):
     return L[0] + L[-1]
@@ -2117,7 +2117,7 @@ def g(L):
 (C) O(1)  
 (D) O(n)  
 
-**10-29.** 下列程式的複雜度？
+**10-29.** What is the complexity of the code below?
 ```python
 for i in range(n):
     for j in range(n):
@@ -2129,35 +2129,35 @@ for i in range(n):
 (C) O(n)  
 (D) O(n³)  
 
-**10-30.** 若輸入變為兩倍，O(n²) 演算法的執行時間大約變成？
+**10-30.** If the input size doubles, roughly how does the running time of an O(n²) algorithm change?
 
-(A) 8 倍  
-(B) 4 倍  
-(C) 2 倍  
-(D) 不變  
+(A) 8 times  
+(B) 4 times  
+(C) 2 times  
+(D) Unchanged  
 
-**10-31.** 若輸入變為兩倍，O(n) 演算法的執行時間大約變成？
+**10-31.** If the input size doubles, roughly how does the running time of an O(n) algorithm change?
 
-(A) 4 倍  
-(B) 不變  
-(C) 1.5 倍  
-(D) 2 倍  
+(A) 4 times  
+(B) Unchanged  
+(C) 1.5 times  
+(D) 2 times  
 
-**10-32.** 若輸入變為兩倍，O(log n) 演算法的執行時間大約？
+**10-32.** If the input size doubles, roughly how does the running time of an O(log n) algorithm change?
 
-(A) 變成 4 倍  
-(B) 只多一個常數量的工作（例如多一次迭代）  
-(C) 減半  
-(D) 變成 2 倍  
+(A) It becomes 4 times  
+(B) Only a constant amount of extra work (e.g. one more iteration)  
+(C) It halves  
+(D) It doubles  
 
-**10-33.** 下列敘述何者錯誤？
+**10-33.** Which statement is FALSE?
 
-(A) 依序的程式段取複雜度較大者  
-(B) O(log n) 比 O(n) 成長慢  
-(C) Big O 會忽略常數係數  
-(D) 巢狀迴圈一定是 O(n²)  
+(A) For code run in sequence, take the larger complexity  
+(B) O(log n) grows more slowly than O(n)  
+(C) Big O ignores constant factors  
+(D) Nested loops are always O(n²)  
 
-**10-34.** 下列程式的複雜度？
+**10-34.** What is the complexity of the code below?
 ```python
 def h(n):
     for i in range(1000000):
@@ -2168,28 +2168,28 @@ def h(n):
 (C) O(n)  
 (D) O(1000000n)  
 
-**10-35.** 投影片 linear_search 即使找到目標也繼續走完迴圈，若改成找到就 return，最差情況複雜度？
+**10-35.** linear_search in the slides keeps looping even after finding the target. If it is changed to return as soon as it finds the target, what is the worst-case complexity?
 
-(A) 變成 O(1)  
-(B) 仍是 O(n)  
-(C) 變成 O(log n)  
-(D) 變成 O(n²)  
+(A) It becomes O(1)  
+(B) Still O(n)  
+(C) It becomes O(log n)  
+(D) It becomes O(n²)  
 
-**10-36.** 計算複雜度時「n」通常代表？
+**10-36.** When computing complexity, what does "n" usually stand for?
 
-(A) 輸入的大小（例如 list 長度、數字的位數或數值）  
-(B) CPU 時脈  
-(C) 迴圈的層數  
-(D) 程式碼的行數  
+(A) The size of the input (e.g. the list length, or the number of digits or value of a number)  
+(B) The CPU clock speed  
+(C) The number of nested loops  
+(D) The number of lines of code  
 
-**10-37.** 下列哪一種寫法最可能讓演算法從 O(n²) 降為 O(n)？
+**10-37.** Which change is most likely to bring an algorithm down from O(n²) to O(n)?
 
-(A) 把在迴圈中重複的 list 搜尋（e in L）改用 dict 或 set 查詢  
-(B) 把變數名稱改短  
-(C) 把 for 改成 while  
-(D) 多加幾個 print  
+(A) Replacing a repeated list search inside a loop (e in L) with a dict or set lookup  
+(B) Using shorter variable names  
+(C) Changing for to while  
+(D) Adding more prints  
 
-**10-38.** 下列程式的複雜度（s 是長度 n 的字串）？
+**10-38.** What is the complexity of the code below (s is a string of length n)?
 ```python
 count = 0
 for c in s:
@@ -2248,70 +2248,70 @@ for c in s:
 
 ## Lec 11｜Understanding Program Efficiency, Part 2
 
-**11-1.** 下列哪一種操作是 O(1)？
+**11-1.** Which of the following operations is O(1)?
 
-(A) 排序一個 list  
-(B) 用索引存取 list 元素 L[i]  
-(C) 產生一個 list 的所有子集  
-(D) 在 list 中線性搜尋 e in L  
+(A) Sorting a list  
+(B) Accessing a list element by index, L[i]  
+(C) Generating all subsets of a list  
+(D) Linear search in a list, e in L  
 
-**11-2.** fact_iter(n) 與遞迴版 fact_recur(n) 的複雜度？
+**11-2.** What are the complexities of fact_iter(n) and the recursive fact_recur(n)?
 
-(A) 兩者都是 O(n)  
-(B) 兩者都是 O(log n)  
-(C) 迭代 O(1)，遞迴 O(n)  
-(D) 迭代 O(n)，遞迴 O(2ⁿ)  
+(A) Both are O(n)  
+(B) Both are O(log n)  
+(C) Iterative O(1), recursive O(n)  
+(D) Iterative O(n), recursive O(2ⁿ)  
 
-**11-3.** bisection search（傳索引、不切片）的複雜度？
+**11-3.** What is the complexity of bisection search (passing indices, no slicing)?
 
 (A) O(n)  
 (B) O(1)  
 (C) O(log n)  
 (D) O(n log n)  
 
-**11-4.** bisect_search1 每次遞迴用 L[:half] 切片傳下去，依投影片分析其複雜度為？
+**11-4.** bisect_search1 passes the slice L[:half] down in each recursive call. According to the slides, what is its complexity?
 
-(A) O(log n)，因為只遞迴 log n 次  
+(A) O(log n), because it recurses only log n times  
 (B) O(2ⁿ)  
 (C) O(1)  
-(D) O(n)：呼叫 log n 次，但切片複製長度每次減半，總和約 2n  
+(D) O(n): it makes log n calls, but the copied slice halves each time, adding up to about 2n  
 
-**11-5.** bisect_search2 改用 low、high 索引而不切片，改善了什麼？
+**11-5.** What does bisect_search2 improve by using low and high indices instead of slicing?
 
-(A) 遞迴深度變成 1  
-(B) 不需要 list 已排序  
-(C) 變成 O(1)  
-(D) 不再複製 list，每層只做常數工作，總共 O(log n)  
+(A) The recursion depth becomes 1  
+(B) The list no longer needs to be sorted  
+(C) It becomes O(1)  
+(D) It no longer copies the list; each level does constant work, for O(log n) in total  
 
-**11-6.** 分析遞迴函式的複雜度時，正確做法是？
+**11-6.** What is the correct way to analyze the complexity of a recursive function?
 
-(A) 同時考慮遞迴呼叫次數與每次呼叫內部的工作量  
-(B) 遞迴一律是 O(n)  
-(C) 只看遞迴深度  
-(D) 只看 base case  
+(A) Consider both the number of recursive calls and the work done inside each call  
+(B) Recursion is always O(n)  
+(C) Look only at the recursion depth  
+(D) Look only at the base case  
 
-**11-7.** 下列敘述何者錯誤？
+**11-7.** Which statement is FALSE?
 
-(A) 切片複製的成本也要算進複雜度  
-(B) 只要每次把輸入減半，整體一定是 O(log n)  
-(C) merge sort 每次減半但整體是 O(n log n)  
-(D) bisection search（傳索引）是 O(log n)  
+(A) The cost of copying slices must be included in the complexity  
+(B) If the input is halved each time, the whole thing is always O(log n)  
+(C) Merge sort halves each time but is O(n log n) overall  
+(D) Bisection search (passing indices) is O(log n)  
 
-**11-8.** bisection search 的前提是？
+**11-8.** What is the precondition for bisection search?
 
-(A) list 長度為偶數  
-(B) list 已排序  
-(C) list 元素不重複  
-(D) list 長度是 2 的次方  
+(A) The list has even length  
+(B) The list is sorted  
+(C) The list has no duplicates  
+(D) The list length is a power of 2  
 
-**11-9.** 投影片 intToStr(i)（每次 i = i // 10）的複雜度，相對於 i 的值？
+**11-9.** What is the complexity of intToStr(i) in the slides (i = i // 10 each time), relative to the value of i?
 
 (A) O(i)  
 (B) O(i²)  
 (C) O(log i)  
 (D) O(1)  
 
-**11-10.** 下列程式的複雜度（以 n 的數值為輸入大小）？
+**11-10.** What is the complexity of the code below (taking the value of n as the input size)?
 ```python
 def h(n):
     answer = 0
@@ -2325,63 +2325,63 @@ def h(n):
 (C) O(n)  
 (D) O(1)  
 
-**11-11.** 沒有 memo 的遞迴 fib(n) 的複雜度約為？
+**11-11.** Roughly what is the complexity of recursive fib(n) without memo?
 
-(A) O(2ⁿ)（指數）  
+(A) O(2ⁿ) (exponential)  
 (B) O(n)  
 (C) O(n²)  
 (D) O(log n)  
 
-**11-12.** 投影片 genSubsets(L) 產生 power set，複雜度？
+**11-12.** genSubsets(L) in the slides generates the power set. What is its complexity?
 
 (A) O(log n)  
 (B) O(n)  
-(C) O(2ⁿ)，因為要產生 2ⁿ 個子集  
+(C) O(2ⁿ), because it must generate 2ⁿ subsets  
 (D) O(n²)  
 
-**11-13.** genSubsets([1, 2, 3]) 回傳幾個子集？
+**11-13.** How many subsets does genSubsets([1, 2, 3]) return?
 
 (A) 6  
 (B) 7  
 (C) 8  
 (D) 3  
 
-**11-14.** genSubsets 的遞迴想法是？
+**11-14.** What is the recursive idea behind genSubsets?
 
-(A) 先排序再切半  
-(B) 先求不含最後一個元素的所有子集，再把最後一個元素加到每個子集上，兩者合併  
-(C) 每次刪掉第一個元素  
-(D) 用兩層迴圈列出所有配對  
+(A) Sort first, then split in half  
+(B) Find all subsets without the last element, then add the last element to each of them, and combine both groups  
+(C) Remove the first element each time  
+(D) List all pairs with two nested loops  
 
-**11-15.** Towers of Hanoi 的複雜度？
+**11-15.** What is the complexity of Towers of Hanoi?
 
 (A) O(n)  
 (B) O(2ⁿ)  
 (C) O(log n)  
 (D) O(n²)  
 
-**11-16.** 下列何者屬於指數複雜度？
+**11-16.** Which of the following have exponential complexity?
 
 (A) merge sort  
-(B) bisection search、intToStr  
-(C) linear search、fact_iter  
-(D) Towers of Hanoi、power set、沒 memo 的 fib  
+(B) bisection search, intToStr  
+(C) linear search, fact_iter  
+(D) Towers of Hanoi, power set, fib without memo  
 
-**11-17.** 下列何者屬於 O(log n)？
+**11-17.** Which of the following is O(log n)?
 
-(A) bisection search（傳索引）  
+(A) bisection search (passing indices)  
 (B) selection sort  
 (C) linear search  
 (D) merge sort  
 
-**11-18.** 下列何者屬於 O(n log n)？
+**11-18.** Which of the following is O(n log n)?
 
 (A) linear search  
 (B) bisection search  
 (C) bubble sort  
 (D) merge sort  
 
-**11-19.** 下列程式的複雜度？
+**11-19.** What is the complexity of the code below?
 ```python
 def fact_recur(n):
     if n <= 1:
@@ -2393,7 +2393,7 @@ def fact_recur(n):
 (C) O(n²)  
 (D) O(log n)  
 
-**11-20.** 下列程式的複雜度？
+**11-20.** What is the complexity of the code below?
 ```python
 def f(n):
     if n <= 1:
@@ -2405,7 +2405,7 @@ def f(n):
 (C) O(n²)  
 (D) O(log n)  
 
-**11-21.** 下列程式的複雜度？
+**11-21.** What is the complexity of the code below?
 ```python
 def f(n):
     if n <= 1:
@@ -2417,7 +2417,7 @@ def f(n):
 (C) O(2ⁿ)  
 (D) O(1)  
 
-**11-22.** 下列程式的複雜度？
+**11-22.** What is the complexity of the code below?
 ```python
 def f(L):
     if len(L) <= 1:
@@ -2429,28 +2429,28 @@ def f(L):
 (C) O(log n)  
 (D) O(n)  
 
-**11-23.** fib 加上 memoization 後的複雜度約為？
+**11-23.** Roughly what is the complexity of fib with memoization?
 
 (A) O(2ⁿ)  
 (B) O(1)  
 (C) O(n²)  
 (D) O(n)  
 
-**11-24.** 下列敘述何者正確？
+**11-24.** Which statement is correct?
 
-(A) 遞迴與迭代實作同一演算法時，複雜度可能相同  
-(B) 遞迴一定是指數  
-(C) 遞迴一定比迭代慢一個階  
-(D) 迭代一定是 O(n)  
+(A) Recursive and iterative implementations of the same algorithm can have the same complexity  
+(B) Recursion is always exponential  
+(C) Recursion is always one order slower than iteration  
+(D) Iteration is always O(n)  
 
-**11-25.** 對「長度為 n 的 list」做 k 次 linear search 的總成本？
+**11-25.** What is the total cost of doing k linear searches on a list of length n?
 
 (A) O(k·n)  
 (B) O(n log n)  
 (C) O(log n)  
 (D) O(k + n)  
 
-**11-26.** 下列程式的複雜度？
+**11-26.** What is the complexity of the code below?
 ```python
 def is_unique(L):
     for i in range(len(L)):
@@ -2464,7 +2464,7 @@ def is_unique(L):
 (C) O(n²)  
 (D) O(n log n)  
 
-**11-27.** 下列程式的複雜度？
+**11-27.** What is the complexity of the code below?
 ```python
 def is_unique(L):
     seen = {}
@@ -2479,42 +2479,42 @@ def is_unique(L):
 (C) O(n²)  
 (D) O(n)  
 
-**11-28.** 為什麼 bisection 的遞迴深度是 log n？
+**11-28.** Why is the recursion depth of bisection log n?
 
-(A) 因為有 log n 個 base case  
-(B) 因為每次呼叫 log n 次  
-(C) 因為 list 有 log n 個元素  
-(D) 每次遞迴範圍減半，減半 log₂ n 次就剩 1 個元素  
+(A) Because there are log n base cases  
+(B) Because each call makes log n calls  
+(C) Because the list has log n elements  
+(D) The range halves on each call, and after halving log₂ n times only 1 element is left  
 
-**11-29.** 某演算法在 n = 1000 時花 1 秒，n = 2000 時花約 2 秒，最可能是？
+**11-29.** An algorithm takes 1 second for n = 1000 and about 2 seconds for n = 2000. It is most likely:
 
 (A) O(n)  
 (B) O(n²)  
 (C) O(2ⁿ)  
 (D) O(1)  
 
-**11-30.** 某演算法在 n = 1000 時花 1 秒，n = 2000 時花約 4 秒，最可能是？
+**11-30.** An algorithm takes 1 second for n = 1000 and about 4 seconds for n = 2000. It is most likely:
 
 (A) O(n log n)  
 (B) O(log n)  
 (C) O(n)  
 (D) O(n²)  
 
-**11-31.** 下列哪一項會讓 bisect_search1 的成本高於 O(log n)？
+**11-31.** What makes bisect_search1 cost more than O(log n)?
 
-(A) 計算 half = len(L) // 2  
-(B) 比較 L[half] 與 e  
-(C) 回傳 True  
-(D) 每次遞迴的切片 L[:half] 會複製元素  
+(A) Computing half = len(L) // 2  
+(B) Comparing L[half] with e  
+(C) Returning True  
+(D) The slice L[:half] in each recursive call copies elements  
 
-**11-32.** intToStr 的迴圈對 i = 12345 執行幾次？
+**11-32.** How many times does the loop in intToStr run for i = 12345?
 
 (A) 5  
 (B) 12345  
 (C) 14  
 (D) 1  
 
-**11-33.** 下列程式的複雜度？
+**11-33.** What is the complexity of the code below?
 ```python
 def f(n):
     i = 1
@@ -2526,14 +2526,14 @@ def f(n):
 (C) O(log n)  
 (D) O(1)  
 
-**11-34.** 指數複雜度問題通常的意義是？
+**11-34.** What does exponential complexity usually mean for a problem?
 
-(A) 總是可以快速解完  
-(B) 輸入稍微變大時，執行時間急遽增加，只能處理小的 n 或需要近似解  
-(C) 跟 O(n) 差不多  
-(D) 只出現在排序  
+(A) It can always be solved quickly  
+(B) Running time explodes as the input grows a little, so only small n can be handled, or an approximate solution is needed  
+(C) It is about the same as O(n)  
+(D) It only appears in sorting  
 
-**11-35.** 下列程式的複雜度？
+**11-35.** What is the complexity of the code below?
 ```python
 def f(n):
     for i in range(n):
@@ -2546,29 +2546,29 @@ def f(n):
 (C) O(log n)  
 (D) O(n²)  
 
-**11-36.** genSubsets 中「smaller + new」的長度是 smaller 的幾倍？
+**11-36.** In genSubsets, how long is "smaller + new" compared with smaller?
 
-(A) 多 1 個  
-(B) n 倍  
-(C) 相同  
-(D) 2 倍  
+(A) One element longer  
+(B) n times as long  
+(C) The same  
+(D) Twice as long  
 
-**11-37.** 下列哪一種情況下，O(n²) 演算法可能比 O(n log n) 演算法跑得快？
+**11-37.** When might an O(n²) algorithm run faster than an O(n log n) algorithm?
 
-(A) n 很小、而 O(n log n) 演算法的常數因子很大時  
-(B) n 非常大時  
-(C) 只有在 list 已排序時  
-(D) 永遠不可能  
+(A) When n is small and the O(n log n) algorithm has a large constant factor  
+(B) When n is very large  
+(C) Only when the list is already sorted  
+(D) Never  
 
-**11-38.** 下列程式的複雜度（L 長度 n）？
+**11-38.** What is the complexity of the code below (L has length n)?
 ```python
 def f(L):
     L2 = L[:]
     L2.sort()
     return L2[0]
 ```
-(A) O(1)，因為只回傳 L2[0]  
-(B) 取決於 sort 的複雜度，Python 的 sort 是 O(n log n)  
+(A) O(1), because it only returns L2[0]  
+(B) It depends on the complexity of sort; Python's sort is O(n log n)  
 (C) O(log n)  
 (D) O(2ⁿ)  
 
@@ -2619,196 +2619,196 @@ def f(L):
 
 ## Lec 12｜Searching and Sorting
 
-**12-1.** Bisection search 的前提條件是？
+**12-1.** What is the precondition for bisection search?
 
-(A) 沒有前提  
-(B) list 元素必須是整數  
-(C) list 長度必須是 2 的次方  
-(D) list 必須已排序  
+(A) There is no precondition  
+(B) The elements must be integers  
+(C) The list length must be a power of 2  
+(D) The list must be sorted  
 
-**12-2.** 在未排序的 list 上執行 bisection search 會？
+**12-2.** What happens if bisection search is run on an unsorted list?
 
-(A) 只是變慢，答案仍正確  
-(B) 自動先排序  
-(C) 一定 IndexError  
-(D) 可能回傳錯誤答案  
+(A) It is just slower, but the answer is still correct  
+(B) It sorts the list automatically first  
+(C) It always raises IndexError  
+(D) It may return a wrong answer  
 
-**12-3.** 只搜尋一次時，「先排序再 bisection」為何不會比直接 linear search 快？
+**12-3.** When searching only once, why is "sort first, then bisection" not faster than plain linear search?
 
-(A) 排序至少要 O(n)（每個元素至少看一次），已不比 O(n) 線性搜尋好  
-(B) 二分搜尋是 O(n²)  
-(C) 排序是 O(1)  
-(D) 會比較快  
+(A) Sorting takes at least O(n) (every element must be looked at once), which is already no better than O(n) linear search  
+(B) Bisection search is O(n²)  
+(C) Sorting is O(1)  
+(D) It is faster  
 
-**12-4.** 何時「先排序再搜尋」划算？
+**12-4.** When is "sort first, then search" worth it?
 
-(A) 對同一個 list 要搜尋很多次，排序成本可被攤提（amortize）  
-(B) 永遠划算  
-(C) 只搜尋一次  
-(D) list 很小時  
+(A) When the same list is searched many times, so the sorting cost is amortized  
+(B) Always  
+(C) When searching only once  
+(D) When the list is small  
 
-**12-5.** Monkey sort / bogo sort 的做法與最差情況？
+**12-5.** How does monkey sort / bogo sort work, and what is its worst case?
 
-(A) 切半遞迴；O(n log n)  
-(B) 隨機打亂直到排好；最差情況無上界（unbounded）  
-(C) 相鄰比較交換；O(n²)  
-(D) 每次選最小；O(n²)  
+(A) Split in half recursively; O(n log n)  
+(B) Shuffle randomly until sorted; the worst case is unbounded  
+(C) Compare and swap neighbors; O(n²)  
+(D) Pick the smallest each time; O(n²)  
 
-**12-6.** Bubble sort 的做法是？
+**12-6.** How does bubble sort work?
 
-(A) 每次選出最小值放到前面  
-(B) 反覆比較相鄰兩個元素，順序錯就交換，直到某一輪沒有交換  
-(C) 隨機打亂  
-(D) 把 list 切半遞迴再合併  
+(A) Each time, pick the minimum and put it at the front  
+(B) Repeatedly compare adjacent elements and swap them if out of order, until a pass makes no swaps  
+(C) Shuffle randomly  
+(D) Split the list in half recursively, then merge  
 
-**12-7.** Bubble sort 的最差複雜度？
+**12-7.** What is the worst-case complexity of bubble sort?
 
 (A) O(n²)  
 (B) O(n)  
 (C) O(n log n)  
 (D) O(log n)  
 
-**12-8.** Bubble sort 對「已排序」的 list，最佳情況是？
+**12-8.** What is the best case of bubble sort on an already sorted list?
 
 (A) O(n²)  
 (B) O(1)  
 (C) O(log n)  
-(D) O(n)，第一輪沒有交換就結束  
+(D) O(n): the first pass makes no swaps, so it stops  
 
-**12-9.** 對 [5, 3, 1, 4] 做 bubble sort 的「第一輪」後，結果為？
+**12-9.** After the FIRST pass of bubble sort on [5, 3, 1, 4], the list is:
 
 (A) [3, 1, 4, 5]  
 (B) [1, 3, 4, 5]  
 (C) [3, 5, 1, 4]  
 (D) [1, 5, 3, 4]  
 
-**12-10.** Bubble sort 每完成一輪，必定成立的是？
+**12-10.** After each pass of bubble sort, what is always true?
 
-(A) 尚未排序部分中的最大值被移到該部分的最後  
-(B) 中位數就定位  
-(C) 最小值移到最前面  
-(D) 全部排好  
+(A) The largest value in the unsorted part has moved to the end of that part  
+(B) The median is in place  
+(C) The smallest value has moved to the front  
+(D) Everything is sorted  
 
-**12-11.** Selection sort 的做法是？
+**12-11.** How does selection sort work?
 
-(A) 每一輪找出剩下元素中最小的，放到未排序部分的最前面  
-(B) 相鄰元素比較交換  
-(C) 切半遞迴後合併  
-(D) 隨機打亂  
+(A) In each pass, find the smallest remaining element and put it at the front of the unsorted part  
+(B) Compare and swap adjacent elements  
+(C) Split in half recursively, then merge  
+(D) Shuffle randomly  
 
-**12-12.** Selection sort 的複雜度？
+**12-12.** What is the complexity of selection sort?
 
-(A) 已排序時 O(n)  
-(B) 不論輸入，都是 O(n²)  
+(A) O(n) when already sorted  
+(B) O(n²) regardless of the input  
 (C) O(n log n)  
 (D) O(log n)  
 
-**12-13.** Selection sort 的 loop invariant 是？
+**12-13.** What is the loop invariant of selection sort?
 
-(A) 沒有不變量  
-(B) 前綴（prefix）已排序，且其中每個元素都不大於後綴中的任何元素  
-(C) 後綴已排序  
-(D) 中間已排序  
+(A) There is no invariant  
+(B) The prefix is sorted, and no element in it is larger than any element in the suffix  
+(C) The suffix is sorted  
+(D) The middle is sorted  
 
-**12-14.** 投影片 selection_sort 對 [5, 3, 1, 4] 執行第一輪（suffixSt = 0）後，L[0] 為何？
+**12-14.** After the first pass (suffixSt = 0) of selection_sort from the slides on [5, 3, 1, 4], what is L[0]?
 
 (A) 5  
 (B) 1  
 (C) 3  
 (D) 4  
 
-**12-15.** Merge sort 的基本策略是？
+**12-15.** What is the basic strategy of merge sort?
 
-(A) 相鄰比較交換  
-(B) 每次選最小  
-(C) Divide and conquer：切成兩半分別遞迴排序，再把兩個已排序的 list 合併  
-(D) 隨機打亂  
+(A) Compare and swap neighbors  
+(B) Pick the smallest each time  
+(C) Divide and conquer: split into two halves, sort each recursively, then merge the two sorted lists  
+(D) Shuffle randomly  
 
-**12-16.** Merge sort 的複雜度？
+**12-16.** What is the complexity of merge sort?
 
 (A) O(n)  
 (B) O(n log n)  
 (C) O(n²)  
 (D) O(log n)  
 
-**12-17.** Merge sort 為什麼是 O(n log n)？
+**12-17.** Why is merge sort O(n log n)?
 
-(A) 每次只處理一個元素  
-(B) 因為用了 bisection search  
-(C) 有 n 層，每層 O(log n)  
-(D) 共有 log n 層切分，每一層 merge 的總工作量是 O(n)  
+(A) It handles only one element at a time  
+(B) Because it uses bisection search  
+(C) There are n levels, each O(log n)  
+(D) There are log n levels of splitting, and the total merge work at each level is O(n)  
 
-**12-18.** 合併兩個長度各為 n/2 的已排序 list，複雜度？
+**12-18.** What is the complexity of merging two sorted lists of length n/2 each?
 
 (A) O(log n)  
 (B) O(n²)  
 (C) O(1)  
 (D) O(n)  
 
-**12-19.** 投影片 merge_sort 的 base case 是？
+**12-19.** What is the base case of merge_sort in the slides?
 
-(A) 沒有 base case  
+(A) There is no base case  
 (B) len(L) == 3  
-(C) len(L) < 2 時直接回傳 L 的複本  
-(D) L 已排序時  
+(C) When len(L) < 2, return a copy of L  
+(D) When L is already sorted  
 
-**12-20.** merge([1, 4, 6], [2, 3, 8]) 的結果？
+**12-20.** What is merge([1, 4, 6], [2, 3, 8])?
 
 (A) [1, 2, 3, 4, 6, 8]  
 (B) [1, 4, 6, 2, 3, 8]  
 (C) [2, 3, 8, 1, 4, 6]  
 (D) [1, 2, 4, 3, 6, 8]  
 
-**12-21.** merge 時一邊先用完了，剩下的元素怎麼處理？
+**12-21.** During merge, one side runs out first. What happens to the remaining elements?
 
-(A) 重新排序後接上  
-(B) 直接依序全部接到結果後面，不需再比較  
-(C) 丟掉  
-(D) 再遞迴呼叫 merge_sort  
+(A) They are sorted again and then appended  
+(B) They are appended to the result in order, with no more comparisons  
+(C) They are thrown away  
+(D) merge_sort is called on them again  
 
-**12-22.** 下列哪一種排序在任何輸入下都是 O(n log n)？
+**12-22.** Which sort is O(n log n) for every input?
 
 (A) Monkey sort  
 (B) Merge sort  
 (C) Bubble sort  
 (D) Selection sort  
 
-**12-23.** 投影片的 bubble_sort 與 selection_sort 會？
+**12-23.** What do bubble_sort and selection_sort in the slides do?
 
-(A) 回傳新的 list，不修改原 list  
-(B) 原地修改傳入的 list（mutate）  
-(C) 把 list 轉成 tuple  
-(D) 回傳 None 且不修改  
+(A) Return a new list and leave the original unchanged  
+(B) Modify the list passed in, in place (mutate)  
+(C) Turn the list into a tuple  
+(D) Return None and modify nothing  
 
-**12-24.** 投影片的 merge_sort 會？
+**12-24.** What does merge_sort in the slides do?
 
-(A) 回傳 None  
-(B) 只能排數字  
-(C) 原地修改傳入的 list  
-(D) 回傳新的已排序 list，需要額外空間  
+(A) Returns None  
+(B) Only sorts numbers  
+(C) Modifies the list passed in, in place  
+(D) Returns a new sorted list, using extra space  
 
-**12-25.** 對長度 n 的 list 做 merge sort，遞迴切分的深度約為？
+**12-25.** For merge sort on a list of length n, roughly how deep does the recursive splitting go?
 
 (A) log₂ n  
 (B) n²  
 (C) 1  
 (D) n  
 
-**12-26.** 下列複雜度比較何者正確（n 很大時）？
+**12-26.** Which comparison is correct (for large n)?
 
-(A) selection sort 最快  
-(B) merge sort 比 bubble sort 和 selection sort 快  
-(C) 三者都一樣  
-(D) bubble sort 一定最快  
+(A) Selection sort is the fastest  
+(B) Merge sort is faster than bubble sort and selection sort  
+(C) All three are the same  
+(D) Bubble sort is always the fastest  
 
-**12-27.** 搜尋演算法比較：linear search 與 bisection search 的複雜度分別是？
+**12-27.** Comparing search algorithms: what are the complexities of linear search and bisection search respectively?
 
-(A) O(n)、O(log n)  
-(B) O(log n)、O(n)  
-(C) O(n²)、O(n)  
-(D) O(1)、O(log n)  
+(A) O(n), O(log n)  
+(B) O(log n), O(n)  
+(C) O(n²), O(n)  
+(D) O(1), O(log n)  
 
-**12-28.** 下列程式（投影片 bubble_sort）中，swap 變數的作用是？
+**12-28.** In the code below (bubble_sort from the slides), what does the variable swap do?
 ```python
 def bubble_sort(L):
     swap = False
@@ -2819,75 +2819,75 @@ def bubble_sort(L):
                 swap = False
                 L[j], L[j-1] = L[j-1], L[j]
 ```
-(A) 記錄最大值的位置  
-(B) 記錄交換的次數  
-(C) 記錄這一輪是否「沒有」發生交換；沒交換時 swap 保持 True，迴圈結束  
-(D) 沒有作用  
+(A) It records the position of the maximum  
+(B) It counts the number of swaps  
+(C) It records whether this pass made NO swaps; if no swap happened, swap stays True and the loop ends  
+(D) It does nothing  
 
-**12-29.** 對 [4, 3, 2, 1] 做 bubble sort（每輪從頭比到尾），最少需要幾輪「有交換」的掃描？
+**12-29.** Bubble sort on [4, 3, 2, 1] (each pass compares from start to end): at least how many passes that make swaps are needed?
 
 (A) 1  
 (B) 3  
 (C) 2  
 (D) 4  
 
-**12-30.** 對已排序的 list，selection sort 的比較次數？
+**12-30.** How many comparisons does selection sort make on an already sorted list?
 
-(A) 仍然約 n²/2，與未排序相同  
+(A) Still about n²/2, the same as on an unsorted list  
 (B) log n  
 (C) 0  
 (D) n  
 
-**12-31.** 對已排序的 list，merge sort 的複雜度？
+**12-31.** What is the complexity of merge sort on an already sorted list?
 
 (A) O(n²)  
 (B) O(n)  
 (C) O(1)  
-(D) 仍是 O(n log n)  
+(D) Still O(n log n)  
 
-**12-32.** 下列敘述何者錯誤？
+**12-32.** Which statement is FALSE?
 
-(A) bubble sort 一輪無交換就可結束  
-(B) merge sort 需要額外空間  
-(C) selection sort 遇到已排序的 list 會提早結束  
-(D) bisection search 需要已排序的 list  
+(A) Bubble sort can stop after a pass with no swaps  
+(B) Merge sort needs extra space  
+(C) Selection sort stops early on an already sorted list  
+(D) Bisection search needs a sorted list  
 
-**12-33.** 若要在一個很大的 list 中搜尋 1000 次，比較好的策略是？
+**12-33.** To search a very large list 1000 times, which strategy is better?
 
-(A) 每次都用 linear search  
-(B) 用 monkey sort 排序後搜尋  
-(C) 每次搜尋前都重新排序  
-(D) 先用 merge sort 排序一次，之後每次用 bisection search  
+(A) Use linear search every time  
+(B) Sort with monkey sort, then search  
+(C) Re-sort before every search  
+(D) Sort once with merge sort, then use bisection search each time  
 
-**12-34.** merge sort 的「merge」步驟中，比較 left[i] 與 right[j] 後？
+**12-34.** In the merge step of merge sort, after comparing left[i] and right[j], what happens?
 
-(A) 把較小者加入結果，並把該邊的索引往後移一格  
-(B) 交換兩者  
-(C) 兩者都加入結果  
-(D) 刪除較大者  
+(A) The smaller one is added to the result, and that side's index moves forward by one  
+(B) The two are swapped  
+(C) Both are added to the result  
+(D) The larger one is deleted  
 
-**12-35.** 投影片的排序演算法中，哪一個是遞迴的？
+**12-35.** Which of the sorting algorithms in the slides is recursive?
 
 (A) merge sort  
 (B) bubble sort  
-(C) 以上都不是  
+(C) None of the above  
 (D) selection sort  
 
-**12-36.** 若 n = 1,000,000，n log₂ n 約為 n² 的多少？
+**12-36.** If n = 1,000,000, roughly what fraction of n² is n log₂ n?
 
-(A) 約 2/100,000（n log n 約 2×10⁷，n² 為 10¹²）  
-(B) 一樣大  
-(C) 十倍  
-(D) 一半  
+(A) About 2/100,000 (n log n is about 2×10⁷, n² is 10¹²)  
+(B) The same  
+(C) Ten times  
+(D) Half  
 
-**12-37.** 下列哪一項描述 linear search 在已排序 list 上的改良？
+**12-37.** Which describes the improvement of linear search on a sorted list?
 
-(A) 變成 O(1)  
-(B) 遇到比目標大的元素就提早停止，平均變快但最差仍 O(n)  
-(C) 不能用在已排序 list  
-(D) 變成 O(log n)  
+(A) It becomes O(1)  
+(B) It stops early when it sees an element larger than the target; faster on average, but the worst case is still O(n)  
+(C) It cannot be used on a sorted list  
+(D) It becomes O(log n)  
 
-**12-38.** 下列哪一個排序演算法屬於 divide and conquer？
+**12-38.** Which sorting algorithm uses divide and conquer?
 
 (A) Merge sort  
 (B) Selection sort  
