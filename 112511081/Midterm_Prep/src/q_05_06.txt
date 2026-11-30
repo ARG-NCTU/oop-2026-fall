@@ -1,197 +1,197 @@
 @5 Lec 5｜Tuples, Lists, Aliasing, Mutability, Cloning
 
-Q 下列關於 tuple 的敘述何者正確？
-+ tuple 是有序、不可變的序列，元素可以是不同型別
-- tuple 是可變的，可以用 t[i] = x 修改
-- tuple 只能存放數字
-- tuple 不能被索引或切片
+Q Which statement about tuples is correct?
++ A tuple is an ordered, immutable sequence; its elements can be of different types
+- A tuple is mutable and can be changed with t[i] = x
+- A tuple can only hold numbers
+- A tuple cannot be indexed or sliced
 E tuple 是 immutable 的有序序列，可混型別、可索引切片。
 
-Q t = (2, "mit", 3)，t[1:2] 的結果是？
+Q t = (2, "mit", 3). What is t[1:2]?
 + ('mit',)
 - 'mit'
 - ('mit', 3)
 - ['mit']
 E 對 tuple 切片得到的仍是 tuple；單一元素的 tuple 顯示時會帶逗號。
 
-Q t = (2, "mit", 3)，執行 t[1] = 4 會？
-+ TypeError：tuple 不支援元素賦值
-- t 變成 (2, 4, 3)
+Q t = (2, "mit", 3). What happens when t[1] = 4 is executed?
++ TypeError: tuple does not support item assignment
+- t becomes (2, 4, 3)
 - IndexError
-- t 變成 (2, 'mit', 3, 4)
+- t becomes (2, 'mit', 3, 4)
 E tuple immutable，'tuple' object does not support item assignment。
 
-Q type((1)) 與 type((1,)) 分別是？
-+ int、tuple
-- tuple、tuple
-- int、int
-- tuple、int
+Q What are type((1)) and type((1,)) respectively?
++ int, tuple
+- tuple, tuple
+- int, int
+- tuple, int
 E (1) 只是加了括號的運算式；單元素 tuple 一定要有逗號。
 
-Q (2, "a") + (5, 6) 的結果是？
+Q What is (2, "a") + (5, 6)?
 + (2, 'a', 5, 6)
 - (7, 'a', 6)
 - ((2, 'a'), (5, 6))
 - TypeError
 E tuple 串接會產生一個新的 tuple。
 
-Q 投影片中交換兩個變數 x、y 的寫法是？
+Q In the lecture slides, how are two variables x and y swapped?
 + (x, y) = (y, x)
 - x = y; y = x
 - swap(x, y)
 - x, y = x, y
 E x = y; y = x 會讓兩者都變成原本 y 的值；tuple 賦值會先算出右邊整個 tuple。
 
-Q 投影片 quotient_and_remainder(x, y) 寫 return (q, r) 的意義是？
-+ 函式透過 tuple 一次回傳多個值
-- 讓回傳值可以被修改
-- Python 函式只能回傳 tuple
-- 讓函式執行更快
+Q In the slides, quotient_and_remainder(x, y) ends with return (q, r). What does this show?
++ A function can return multiple values at once using a tuple
+- It makes the return value modifiable
+- Python functions can only return tuples
+- It makes the function run faster
 E 回傳一個 tuple，呼叫端可寫 (q, r) = quotient_and_remainder(4, 5) 拆開。
 
-Q 執行 t = (1, [2, 3]); t[1].append(4) 之後 t 為何？
+Q After t = (1, [2, 3]); t[1].append(4), what is t?
 + (1, [2, 3, 4])
-- TypeError，因為 tuple 不可變
+- TypeError, because tuples are immutable
 - (1, [2, 3])
 - (1, [2, 3], 4)
 E tuple 不能換掉元素，但元素本身是 list（mutable）時仍可原地修改它。
 
-Q t = (1, [2, 3])，執行 t[1] = [5] 會？
+Q t = (1, [2, 3]). What happens when t[1] = [5] is executed?
 + TypeError
-- t 變成 (1, [5])
-- t 變成 (1, [2, 3, 5])
-- 沒有任何效果
+- t becomes (1, [5])
+- t becomes (1, [2, 3, 5])
+- Nothing happens
 E 這是要「換掉」tuple 的第 1 個元素，tuple 不允許。
 
-Q 投影片 get_data 中寫 words = words + (t[1],)，為什麼要加逗號？
-+ (t[1]) 只是括號運算式而不是 tuple，不能和 tuple 相加
-- 不加逗號是 SyntaxError
-- 逗號讓 tuple 變成可變
-- 純粹是風格問題，不加也一樣
+Q In the slides, get_data uses words = words + (t[1],). Why is the comma needed?
++ (t[1]) is just a parenthesized expression, not a tuple, so it cannot be added to a tuple
+- Without the comma it is a SyntaxError
+- The comma makes the tuple mutable
+- It is only a matter of style; it works the same without it
 E 只有 (x,) 才是 tuple；tuple + str 會 TypeError。
 
-Q 下列何者可以作為 dictionary 的 key？
+Q Which of the following can be used as a dictionary key?
 + (1, 2)
 - [1, 2]
 - {1: 2}
 - (1, [2])
 E key 必須 hashable；tuple 只有在裡面全是 immutable 時才可以。
 
-Q 下列關於 list 的敘述何者錯誤？
-+ list 只能放同一種型別的元素
-- list 是 mutable
-- L[i] = v 會原地修改 L
-- list 可以包含其他 list
+Q Which statement about lists is FALSE?
++ A list can only hold elements of the same type
+- A list is mutable
+- L[i] = v modifies L in place
+- A list can contain other lists
 E list 可以混合型別。
 
-Q len([1, [2, 3], (4, 5)]) 的結果是？
+Q What is len([1, [2, 3], (4, 5)])?
 + 3
 - 5
 - 2
 - 6
 E len 只算最外層元素個數。
 
-Q 執行 L = [2, 1, 3]; L = L.append(5) 之後 L 為何？
+Q After L = [2, 1, 3]; L = L.append(5), what is L?
 + None
 - [2, 1, 3, 5]
 - [5]
 - AttributeError
 E append 原地修改並回傳 None，再把 None 賦給 L，原 list 就找不到了。
 
-Q L1 = [2, 1, 3]，下列哪個敘述正確？
-+ L1.extend([0, 6]) 會修改 L1 且回傳 None
-- L1 + [0, 6] 會修改 L1
-- L1.extend([0, 6]) 回傳一個新 list，L1 不變
-- L1 + [0, 6] 回傳 None
+Q L1 = [2, 1, 3]. Which statement is correct?
++ L1.extend([0, 6]) mutates L1 and returns None
+- L1 + [0, 6] mutates L1
+- L1.extend([0, 6]) returns a new list and leaves L1 unchanged
+- L1 + [0, 6] returns None
 E + 產生新 list；extend 原地修改。
 
-Q 依序執行後 L 與 x 為何？
+Q After running the code below, what are L and x?
 C L = [2, 1, 3, 6, 3, 7, 0]
 C L.remove(2)
 C L.remove(3)
 C del(L[1])
 C x = L.pop()
-+ L = [1, 3, 7]，x = 0
-- L = [1, 6, 7]，x = 0
-- L = [1, 3, 7, 0]，x = 7
-- L = [1, 6, 3]，x = 7
++ L = [1, 3, 7], x = 0
+- L = [1, 6, 7], x = 0
+- L = [1, 3, 7, 0], x = 7
+- L = [1, 6, 3], x = 7
 E [1,3,6,3,7,0] → remove 第一個 3 → [1,6,3,7,0] → del index1 → [1,3,7,0] → pop 回傳 0。
 
-Q L.remove(e) 的行為是？
-+ 刪除第一個等於 e 的元素；不存在時 ValueError
-- 刪除所有等於 e 的元素
-- 刪除索引為 e 的元素
-- e 不存在時不做任何事
+Q What does L.remove(e) do?
++ Removes the first element equal to e; raises ValueError if e is not in L
+- Removes all elements equal to e
+- Removes the element at index e
+- Does nothing if e is not in L
 E remove 依「值」刪除，只刪第一個。
 
-Q L.pop() 與 del(L[i]) 的差異是？
-+ pop() 預設刪最後一個並回傳它；del 只刪除、不回傳值
-- 兩者都會回傳被刪除的元素
-- del 只能刪最後一個元素
-- pop 不會修改 L
+Q What is the difference between L.pop() and del(L[i])?
++ pop() removes the last element by default and returns it; del only removes, returning nothing
+- Both return the removed element
+- del can only remove the last element
+- pop does not modify L
 E pop(i) 也可以指定索引。
 
-Q list("I<3 cs") 的結果是？
+Q What is list("I<3 cs")?
 + ['I', '<', '3', ' ', 'c', 's']
 - ['I<3 cs']
 - ['I', '<3', 'cs']
 - ['I', '<', '3', 'c', 's']
 E 字串轉 list 時每個字元（包含空白）都成為一個元素。
 
-Q "I<3 cs".split('<') 的結果是？
+Q What is "I<3 cs".split('<')?
 + ['I', '3 cs']
 - ['I', '<', '3 cs']
 - ['I<3', 'cs']
 - 'I3 cs'
 E split 以參數為分隔符切開，分隔符本身不會留下；不給參數則以空白切。
 
-Q '_'.join(['a', 'b', 'c']) 的結果是？
+Q What is '_'.join(['a', 'b', 'c'])?
 + 'a_b_c'
 - ['a_b_c']
 - '_a_b_c_'
 - 'abc'
 E join 由分隔字串呼叫，把 list 中的字串接起來。
 
-Q ' '.join([1, 2, 3]) 會？
-+ TypeError，因為 join 的元素必須是字串
-- 回傳 '1 2 3'
-- 回傳 '123'
-- 回傳 [1, 2, 3]
+Q What does ' '.join([1, 2, 3]) do?
++ Raises TypeError, because the elements passed to join must be strings
+- Returns '1 2 3'
+- Returns '123'
+- Returns [1, 2, 3]
 E 需先轉成字串：' '.join(str(i) for i in L)。
 
-Q L = [9, 6, 0, 3]，下列關於 sorted(L) 與 L.sort() 何者正確？
-+ sorted(L) 回傳新 list、L 不變；L.sort() 原地排序並回傳 None
-- 兩者都回傳排序好的 list 並修改 L
-- sorted(L) 原地排序；L.sort() 回傳新 list
-- 兩者都不會修改 L
+Q L = [9, 6, 0, 3]. Which statement about sorted(L) and L.sort() is correct?
++ sorted(L) returns a new list and leaves L unchanged; L.sort() sorts in place and returns None
+- Both return a sorted list and mutate L
+- sorted(L) sorts in place; L.sort() returns a new list
+- Neither mutates L
 E 這是 Lec 5 最常考的對比。
 
-Q 下列哪一個運算「不會」修改 L？
+Q Which operation does NOT mutate L?
 + L + [1]
 - L.sort()
 - L.append(1)
 - L.extend([1])
 E + 會產生新 list。
 
-Q 下列敘述何者正確？
+Q Given the code below, which statement is correct?
 C warm = ['red', 'yellow', 'orange']
 C sortedwarm = warm.sort()
-+ sortedwarm 是 None，warm 已被排序
-- sortedwarm 是排好的 list，warm 不變
-- 兩者都是排好的 list
-- 兩者都是 None
++ sortedwarm is None and warm has been sorted
+- sortedwarm is a sorted list and warm is unchanged
+- Both are sorted lists
+- Both are None
 E 投影片原題：sort() 是 mutate 版本，回傳 None。
 
-Q 執行後 cool 與 sortedcool 為何？
+Q After running the code below, what are cool and sortedcool?
 C cool = ['grey', 'green', 'blue']
 C sortedcool = sorted(cool)
-+ cool 不變；sortedcool = ['blue', 'green', 'grey']
-- 兩者都被排序
-- sortedcool 是 None
-- cool 被排序，sortedcool 不變
++ cool is unchanged; sortedcool = ['blue', 'green', 'grey']
+- Both are sorted
+- sortedcool is None
+- cool is sorted and sortedcool is unchanged
 E sorted 不修改原 list。
 
-Q 執行後 warm 為何？
+Q After running the code below, what is warm?
 C warm = ['red', 'yellow', 'orange']
 C hot = warm
 C hot.append('pink')
@@ -201,28 +201,28 @@ C hot.append('pink')
 - NameError
 E hot = warm 不複製，只是讓 hot 也指向同一個 list（alias）。
 
-Q a = 1; b = a; a = 2 之後 b 為何？
-+ 1，int 不可變，a = 2 只是讓 a 改指向另一個物件
-- 2，因為 b 是 a 的 alias
+Q After a = 1; b = a; a = 2, what is b?
++ 1; ints are immutable, and a = 2 just makes a point to a different object
+- 2, because b is an alias of a
 - None
 - NameError
 E 只有「修改」mutable 物件時 alias 才會互相影響；重新綁定不會。
 
-Q aliasing 會造成 side effect，根本原因是？
-+ 多個名字指向同一個 mutable 物件，透過任一名字修改，其他名字都看得到
-- list 是 immutable
-- Python 會自動複製 list
-- 變數名稱不同
+Q What is the root cause of side effects from aliasing?
++ Several names point to the same mutable object, so a change made through one name is visible through all of them
+- Lists are immutable
+- Python copies lists automatically
+- The variable names are different
 E 名字只是指向物件的標籤。
 
-Q a = [1, 2]; b = [1, 2]，a == b 與 a is b 分別為何？
-+ True、False
-- True、True
-- False、False
-- False、True
+Q a = [1, 2]; b = [1, 2]. What are a == b and a is b respectively?
++ True, False
+- True, True
+- False, False
+- False, True
 E == 比內容；is 比是否為同一個物件。
 
-Q 執行後 cool 為何？
+Q After running the code below, what is cool?
 C cool = ['blue', 'green', 'grey']
 C chill = cool[:]
 C chill.append('black')
@@ -232,14 +232,14 @@ C chill.append('black')
 - TypeError
 E [:] 會複製出新 list（clone），修改 chill 不影響 cool。
 
-Q 下列哪一種寫法「不會」產生新的 list？
+Q Which of the following does NOT create a new list?
 + M = L
 - M = L[:]
 - M = list(L)
 - M = L.copy()
 E 直接賦值只產生 alias。
 
-Q 投影片題：執行後 brightcolors 為何？
+Q (From the slides) After running the code below, what is brightcolors?
 C warm = ['yellow', 'orange']
 C hot = ['red']
 C brightcolors = [warm]
@@ -251,7 +251,7 @@ C hot.append('pink')
 - [['yellow', 'orange'], ['red'], 'pink']
 E brightcolors 存的是 hot 這個 list 物件的參照，hot 改了它也看得到。
 
-Q 執行後 L 為何？
+Q After running the code below, what is L?
 C L = [[1, 2], [3]]
 C M = L[:]
 C M[0].append(9)
@@ -262,14 +262,14 @@ C M.append(5)
 - [[1, 2], [3], 5]
 E [:] 是淺拷貝：外層是新的，內層 list 共用。M.append(5) 只改 M 的外層。
 
-Q 要讓巢狀 list 的每一層都完全獨立複製，應使用？
+Q To copy a nested list so that every level is fully independent, you should use:
 + copy.deepcopy(L)
 - L[:]
 - list(L)
 - M = L
 E deepcopy 會遞迴複製每一層。
 
-Q 執行後 g 為何？
+Q After running the code below, what is g?
 C g = [[0] * 3] * 3
 C g[0][0] = 1
 + [[1, 0, 0], [1, 0, 0], [1, 0, 0]]
@@ -278,7 +278,7 @@ C g[0][0] = 1
 - IndexError
 E * 3 複製的是同一個內層 list 的參照，三列是同一個物件。
 
-Q 投影片題：執行後 L1 為何？
+Q (From the slides) After running the code below, what is L1?
 C def remove_dups(L1, L2):
 C     for e in L1:
 C         if e in L2:
@@ -292,301 +292,301 @@ C remove_dups(L1, L2)
 - [4]
 E 刪掉 1 後 2 移到 index 0，但迴圈內部計數器已前進到 index 1，因此跳過了 2。
 
-Q 上題 remove_dups 的錯誤，下列哪個修正「無效」？
-+ 先寫 L1_copy = L1，再 for e in L1_copy
+Q Which of the following does NOT fix the remove_dups bug from the previous question?
++ Write L1_copy = L1, then for e in L1_copy
 - for e in L1[:]
-- 先寫 L1_copy = L1[:]，再 for e in L1_copy
+- Write L1_copy = L1[:], then for e in L1_copy
 - for e in list(L1)
 E L1_copy = L1 只是 alias，迭代的仍是正在被修改的同一個 list。
 
-Q 執行後 x 與 y 為何？
+Q After running the code below, what are x and y?
 C def f(L):
 C     L.append(1)
 C def g(L):
 C     L = [9]
 C x = []; f(x)
 C y = [0]; g(y)
-+ x = [1]，y = [0]
-- x = [1]，y = [9]
-- x = []，y = [0]
-- x = []，y = [9]
++ x = [1], y = [0]
+- x = [1], y = [9]
+- x = [], y = [0]
+- x = [], y = [9]
 E f 修改傳進來的物件；g 只是讓區域變數 L 指向新 list，不影響 y。
 
-Q 執行後 b 分別為何？
-C a = [1]; b = a; a = a + [2]   # 情況 1
-C a = [1]; b = a; a += [2]      # 情況 2
-+ 情況 1：[1]；情況 2：[1, 2]
-- 兩者都是 [1, 2]
-- 兩者都是 [1]
-- 情況 1：[1, 2]；情況 2：[1]
+Q After running the code below, what is b in each case?
+C a = [1]; b = a; a = a + [2]   # case 1
+C a = [1]; b = a; a += [2]      # case 2
++ Case 1: [1]; Case 2: [1, 2]
+- [1, 2] in both cases
+- [1] in both cases
+- Case 1: [1, 2]; Case 2: [1]
 E a + [2] 產生新 list；list 的 += 是原地 extend，所以 b 也看得到。
 
-Q 下列何者是 immutable？
+Q Which of the following is immutable?
 + str
 - list
 - dict
-- 自訂 class 的物件
+- An object of a user-defined class
 E int、float、bool、str、tuple 都是 immutable。
 
-Q s = "hello"，s.upper() 執行後 s 為何？
-+ 仍是 'hello'，upper() 回傳新字串
+Q s = "hello". After s.upper() is executed, what is s?
++ Still 'hello'; upper() returns a new string
 - 'HELLO'
 - None
 - TypeError
 E 字串 immutable，所有字串方法都回傳新字串。
 
-Q 下列兩種迴圈對 list L 求和：「for i in range(len(L)): total += L[i]」與「for e in L: total += e」，何者正確？
-+ 兩者結果相同，後者較 Pythonic
-- 只有第一種正確
-- 只有第二種正確
-- 兩者都錯
+Q Two loops sum a list L: "for i in range(len(L)): total += L[i]" and "for e in L: total += e". Which is correct?
++ Both give the same result; the second is more Pythonic
+- Only the first is correct
+- Only the second is correct
+- Both are wrong
 E 可以用索引迭代，也可以直接迭代元素。
 
 @6 Lec 6｜Recursion, Dictionaries
 
-Q 一個正確的遞迴函式必須具備？
-+ 至少一個 base case，且每次遞迴都往 base case 收斂
-- 一個 while 迴圈
-- 全域變數
-- 一個 dictionary
+Q A correct recursive function must have:
++ At least one base case, and each recursive call must move toward a base case
+- A while loop
+- A global variable
+- A dictionary
 E 缺 base case 或不收斂都會 RecursionError。
 
-Q 下列敘述何者正確？
-+ 遞迴呼叫必須讓問題變小並最終到達 base case，否則仍會出錯
-- 只要寫了 base case，遞迴就一定會停
-- 遞迴一定比迴圈快
-- 所有遞迴呼叫共用同一組區域變數
+Q Which statement is correct?
++ Each recursive call must make the problem smaller and eventually reach a base case; otherwise it still fails
+- As long as there is a base case, the recursion will always stop
+- Recursion is always faster than a loop
+- All recursive calls share the same local variables
 E 常見誤解：有 base case ≠ 到得了 base case（例如 n 每次 +1）。
 
-Q 遞迴版 mult(a, b) 的遞迴步驟是？
-+ return a + mult(a, b - 1)，base case b == 1 時 return a
+Q What is the recursive step of the recursive mult(a, b)?
++ return a + mult(a, b - 1), with base case return a when b == 1
 - return a * mult(a, b)
 - return mult(a - 1, b - 1)
 - return b + mult(a, b)
 E a·b = a + a·(b−1)。
 
-Q 每次呼叫 fact(n - 1) 時會發生什麼？
-+ 建立新的 frame/scope，有自己的 n
-- 與上一層共用同一個 n
-- 覆蓋上一層的 n
-- n 被存成全域變數
+Q What happens each time fact(n - 1) is called?
++ A new frame/scope is created with its own n
+- It shares the same n with the caller
+- It overwrites the caller's n
+- n is stored as a global variable
 E 每層呼叫的 n 互相獨立，返回時逐層退回。
 
-Q 遞迴版 fact(n) 的 base case 是？
-+ n == 1 時 return 1
-- n == 0 時 return 0
-- n > 1 時 return n
-- 沒有 base case
+Q What is the base case of the recursive fact(n)?
++ return 1 when n == 1
+- return 0 when n == 0
+- return n when n > 1
+- There is no base case
 E 投影片寫法 if n == 1: return 1。
 
-Q 下列函式呼叫 f(3) 會？
+Q What happens when f(3) is called?
 C def f(n):
 C     if n == 0:
 C         return 0
 C     return f(n + 1)
-+ RecursionError（超過最大遞迴深度）
-- 回傳 0
-- 回傳 3
-- 無窮迴圈但不會報錯
++ RecursionError (maximum recursion depth exceeded)
+- Returns 0
+- Returns 3
+- Loops forever without an error
 E n 越來越大，永遠到不了 base case。
 
-Q Python 預設最大遞迴深度大約是？
+Q Roughly what is Python's default maximum recursion depth?
 + 1000
 - 10
 - 100000
-- 沒有限制
+- There is no limit
 E sys.getrecursionlimit() 預設 1000；深度跟 n 線性成長時應考慮改用迴圈。
 
-Q n 個盤子的 Towers of Hanoi 最少需要幾次移動？
+Q What is the minimum number of moves for Towers of Hanoi with n disks?
 + 2ⁿ − 1
 - n
 - n²
 - n log n
 E T(n) = 2T(n−1) + 1。
 
-Q Towers of Hanoi 的遞迴解法步驟是？
-+ 先把 n−1 個移到 spare，再移最大的到 to，再把 n−1 個從 spare 移到 to
-- 先移最大的，再移其他
-- 每次只移最上面一個到 to
-- 先排序盤子
+Q What are the steps of the recursive Towers of Hanoi solution?
++ Move n−1 disks to spare, move the largest disk to the target, then move the n−1 disks from spare to the target
+- Move the largest disk first, then the others
+- Move only the top disk to the target each time
+- Sort the disks first
 E towers(n-1, fr, spare, to)、towers(1, fr, to, spare)、towers(n-1, spare, to, fr)。
 
-Q 投影片的 fib(x) 有幾個 base case？
-+ 2 個（x == 0 與 x == 1）
-- 1 個
-- 0 個
-- 3 個
+Q How many base cases does fib(x) in the slides have?
++ 2 (x == 0 and x == 1)
+- 1
+- 0
+- 3
 E fib 需要前兩項，所以有兩個 base case。
 
-Q 用 fib(0) = fib(1) = 1 的遞迴（不做 memo），fib(5) 總共呼叫 fib 幾次（含第一次）？
+Q With the recursive fib where fib(0) = fib(1) = 1 (no memo), how many calls to fib does fib(5) make in total, including the first call?
 + 15
 - 5
 - 8
 - 31
 E calls(n) = 1 + calls(n−1) + calls(n−2)：1, 1, 3, 5, 9, 15。
 
-Q 用 dictionary 做 memoization 加速 fib 的原理是？
-+ 把算過的結果存起來，再次需要時直接查表，避免重複計算
-- dictionary 會自動排序
-- 把遞迴深度降為 1
-- 把遞迴改成平行執行
+Q How does memoization with a dictionary speed up fib?
++ It stores results already computed and looks them up when needed again, avoiding repeated work
+- Dictionaries sort automatically
+- It reduces the recursion depth to 1
+- It runs the recursion in parallel
 E fib_efficient(n, d)：if n in d: return d[n]。
 
-Q 加了 memo 之後，計算 fib(n) 的時間複雜度約為？
+Q With memoization, roughly what is the time complexity of computing fib(n)?
 + O(n)
 - O(2ⁿ)
 - O(1)
 - O(n²)
 E 每個 fib(k) 只真正計算一次。
 
-Q 投影片 isPalindrome 先做什麼前處理？
-+ 轉小寫並去掉非字母字元，再遞迴比較頭尾
-- 先排序字串
-- 轉成整數
-- 先反轉字串
+Q What preprocessing does isPalindrome in the slides do first?
++ Converts to lowercase and removes non-letter characters, then recursively compares the first and last characters
+- Sorts the string
+- Converts it to an integer
+- Reverses the string
 E 例如 "Able was I, ere I saw Elba" 要先清理才能比。
 
-Q isPal(s) 的遞迴步驟是？
+Q What is the recursive step of isPal(s)?
 + return s[0] == s[-1] and isPal(s[1:-1])
 - return isPal(s[1:])
 - return s == s[::-1] and isPal(s)
 - return s[0] == s[1] and isPal(s[2:])
 E 比較頭尾後，去掉頭尾再遞迴；len(s) <= 1 時回傳 True。
 
-Q 數學歸納法與遞迴的關係，何者正確？
-+ 證明 base case 成立，並證明「k 成立 ⇒ k+1 成立」，即可說明遞迴程式正確
-- 兩者毫無關聯
-- 歸納法只能證明迴圈
-- 歸納法只適用於 fib
+Q Which statement about mathematical induction and recursion is correct?
++ Proving the base case and proving "true for k ⇒ true for k+1" shows the recursive code is correct
+- They are unrelated
+- Induction can only prove loops correct
+- Induction only applies to fib
 E 投影片用歸納法說明 mult 與 fact 的正確性。
 
-Q 關於迭代與遞迴，何者正確？
-+ 兩者可以互相改寫；遞迴有時更直觀，迭代沒有函式呼叫開銷
-- 遞迴能解的問題迭代都不能解
-- 遞迴一定比較有效率
-- 迭代不能用在數學問題
+Q Which statement about iteration and recursion is correct?
++ Each can be rewritten as the other; recursion is sometimes more intuitive, and iteration avoids function-call overhead
+- Iteration cannot solve problems that recursion can
+- Recursion is always more efficient
+- Iteration cannot be used for math problems
 E 投影片以 mult/fact 對照兩種寫法。
 
-Q 下列關於 dictionary 的敘述何者「錯誤」？
-+ key 可以重複
-- key 必須 immutable（hashable）
-- value 可以是任何型別
-- 透過 key 查找 value
+Q Which statement about dictionaries is FALSE?
++ Keys can be duplicated
+- Keys must be immutable (hashable)
+- Values can be of any type
+- Values are looked up by key
 E 同一 key 再次賦值會覆蓋。
 
-Q 執行 d = {[1, 2]: 'a'} 會？
+Q What happens when d = {[1, 2]: 'a'} is executed?
 + TypeError: unhashable type: 'list'
-- 成功建立
+- The dict is created successfully
 - KeyError
-- 自動把 list 轉成 tuple
+- The list is automatically converted to a tuple
 E list 是 mutable，不能當 key。
 
-Q grades = {'Ana': 'B'}，執行 grades['John'] 會？
+Q grades = {'Ana': 'B'}. What happens when grades['John'] is executed?
 + KeyError
-- 回傳 None
-- 自動新增 'John'
-- 回傳空字串
+- Returns None
+- Adds 'John' automatically
+- Returns an empty string
 E 可用 'John' in grades 先檢查，或 grades.get('John') 回傳 None。
 
-Q d = {'a': 1}，1 in d 與 'a' in d 分別為何？
-+ False、True
-- True、True
-- True、False
-- False、False
+Q d = {'a': 1}. What are 1 in d and 'a' in d respectively?
++ False, True
+- True, True
+- True, False
+- False, False
 E in 檢查的是 key，不是 value。
 
-Q 對已存在的 key 再賦值 d['Ana'] = 'A' 會？
-+ 覆蓋原本的 value
-- 報錯
-- 新增第二個 'Ana'
-- 不做任何事
+Q What happens when you assign to an existing key again, d['Ana'] = 'A'?
++ The old value is overwritten
+- An error is raised
+- A second 'Ana' entry is added
+- Nothing happens
 E key 唯一。
 
-Q 刪除 dictionary 中 key 為 'Ana' 的項目的寫法是？
+Q How do you delete the entry with key 'Ana' from a dictionary?
 + del(grades['Ana'])
 - grades.remove('Ana')
 - grades.pop()
 - grades['Ana'] = None
 E grades.pop('Ana') 也可以，但 pop() 不給 key 會出錯；設為 None 只是改 value。
 
-Q! 下列何者「不能」當作 dict 的 value？
-- list
-- 另一個 dict
-- 函式
-+ 以上皆可當作 value
+Q! Which of the following CANNOT be a dict value?
+- A list
+- Another dict
+- A function
++ All of the above can be values
 E value 沒有限制，可重複、可為任何型別。
 
-Q grades.keys() 回傳的是？
-+ 所有 key 的可迭代集合
-- 所有 value
-- (key, value) 配對
-- 第一個 key
+Q What does grades.keys() return?
++ An iterable of all the keys
+- All the values
+- (key, value) pairs
+- The first key
 E values() 回傳 value，items() 回傳配對。
 
-Q 下列何者可以作為 dict 的 key？
+Q Which of the following can be a dict key?
 + 3.14
 - [3.14]
 - {3: 14}
 - set([3])
 E int、float、str、tuple、bool 都可以。
 
-Q 在 dict 中查找一個 key 的平均時間複雜度？
+Q What is the average time complexity of looking up a key in a dict?
 + O(1)
 - O(n)
 - O(log n)
 - O(n²)
 E dict 用 hash table；list 的 in 是 O(n)。
 
-Q 投影片 lyrics_to_frequencies(lyrics) 的功能是？
-+ 回傳 dict：字 → 出現次數
-- 回傳最常出現的字
-- 排序歌詞
-- 刪除重複的字
+Q What does lyrics_to_frequencies(lyrics) in the slides do?
++ Returns a dict mapping each word to how many times it appears
+- Returns the most frequent word
+- Sorts the lyrics
+- Removes duplicate words
 E 對每個字：在 dict 中就 +1，否則設為 1。
 
-Q 投影片 words_often(freqs, minTimes) 執行過程中會？
-+ 修改 freqs：反覆刪除目前最常見的字
-- 不修改 freqs
-- 回傳 freqs 的副本
-- 只讀取 freqs 的 keys
+Q What does words_often(freqs, minTimes) in the slides do while it runs?
++ Mutates freqs: it repeatedly deletes the current most common words
+- Does not modify freqs
+- Returns a copy of freqs
+- Only reads the keys of freqs
 E 它呼叫 most_common_words 後刪除那些字，因此是有 side effect 的函式。
 
-Q 用遞迴計算 sum_list(L) = L[0] + sum_list(L[1:])，base case 最合理的是？
-+ L 為空 list 時回傳 0
-- L 長度為 2 時回傳 L[0]
-- L[0] == 0 時回傳 0
-- 不需要 base case
+Q For a recursive sum_list(L) = L[0] + sum_list(L[1:]), what is the most sensible base case?
++ Return 0 when L is an empty list
+- Return L[0] when L has length 2
+- Return 0 when L[0] == 0
+- No base case is needed
 E 空 list 的總和是 0，任何長度都能收斂到它。
 
-Q 執行 d = {}; d[(1, 2)] = 'x'; d[[1, 2]] = 'y' 的結果？
-+ 第二個賦值發生 TypeError
-- 兩個都成功
-- 第一個賦值發生 TypeError
-- 兩個都失敗
+Q What is the result of d = {}; d[(1, 2)] = 'x'; d[[1, 2]] = 'y'?
++ The second assignment raises TypeError
+- Both succeed
+- The first assignment raises TypeError
+- Both fail
 E tuple 可當 key，list 不行。
 
-Q d = {'a': [1, 2]}; d['a'].append(3) 之後 d 為何？
+Q d = {'a': [1, 2]}; d['a'].append(3). What is d afterwards?
 + {'a': [1, 2, 3]}
-- TypeError，value 不能修改
+- TypeError, values cannot be modified
 - {'a': [1, 2]}
 - {'a': [3]}
 E value 可以是 mutable 物件並原地修改；只有 key 有 immutable 限制。
 
-Q 下列哪一個情況最適合用 dictionary 而不是 list？
-+ 用學生名字快速查詢成績
-- 依序存放一串會排序的數字
-- 存放固定順序的座標點
-- 需要用整數索引 0、1、2 存取
+Q In which situation is a dictionary a better choice than a list?
++ Quickly looking up a grade by student name
+- Storing a sequence of numbers that will be sorted
+- Storing coordinate points in a fixed order
+- Accessing items by integer index 0, 1, 2
 E dict 用 key 直接查找；索引式序列用 list 即可。
 
-Q 遞迴計算 fib 時重複計算很多次相同值，這個問題屬於？
-+ 重疊子問題（overlapping subproblems），可用 memo 解決
-- 語法錯誤
-- 無窮遞迴
-- dict 的 key 衝突
+Q Recursive fib computes the same values many times. This problem is called:
++ Overlapping subproblems, which memoization solves
+- A syntax error
+- Infinite recursion
+- A dict key collision
 E fib(n−2) 在 fib(n) 和 fib(n−1) 中都會被算到。
 
-Q 下列遞迴函式 count(n) 回傳什麼？
+Q What does count(5) return?
 C def count(n):
 C     if n <= 0:
 C         return 0
@@ -598,7 +598,7 @@ C count(5)
 - 0
 E 5 → 3 → 1 → −1(0)：1+1+1+0 = 3。
 
-Q 下列程式印出什麼？
+Q What does the code below print?
 C def f(n):
 C     if n == 1:
 C         return [1]
@@ -610,23 +610,23 @@ C print(f(3))
 - 6
 E f(1)=[1]，f(2)=[1,2]，f(3)=[1,2,3]。
 
-Q 遞迴中「每一層的 return 值」如何被使用？
-+ 回傳給呼叫它的上一層，用來組合上一層的結果
-- 直接印到螢幕
-- 存到全域變數
-- 被丟棄
+Q In recursion, how is the return value of each level used?
++ It is returned to the caller one level up and used to build that level's result
+- It is printed to the screen
+- It is stored in a global variable
+- It is discarded
 E 例如 fact：上一層拿到 fact(n−1) 的值再乘 n。
 
-Q d = {'x': 1, 'y': 2}，len(d) 為何？
+Q d = {'x': 1, 'y': 2}. What is len(d)?
 + 2
 - 4
 - 1
 - 3
 E len 回傳 key 的個數。
 
-Q d.get('z') 在 'z' 不存在時回傳？
+Q What does d.get('z') return when 'z' is not a key?
 + None
 - KeyError
 - 0
-- 空字串
+- An empty string
 E get(key, default) 可指定其他預設值。

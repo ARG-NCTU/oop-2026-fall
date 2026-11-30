@@ -1,0 +1,410 @@
+Q Which statement about tuples is correct?
++ A tuple is an ordered, immutable sequence; its elements can be of different types
+- A tuple is mutable and can be changed with t[i] = x
+- A tuple can only hold numbers
+- A tuple cannot be indexed or sliced
+Q t = (2, "mit", 3). What is t[1:2]?
++ ('mit',)
+- 'mit'
+- ('mit', 3)
+- ['mit']
+Q t = (2, "mit", 3). What happens when t[1] = 4 is executed?
++ TypeError: tuple does not support item assignment
+- t becomes (2, 4, 3)
+- IndexError
+- t becomes (2, 'mit', 3, 4)
+Q What are type((1)) and type((1,)) respectively?
++ int, tuple
+- tuple, tuple
+- int, int
+- tuple, int
+Q What is (2, "a") + (5, 6)?
++ (2, 'a', 5, 6)
+- (7, 'a', 6)
+- ((2, 'a'), (5, 6))
+- TypeError
+Q In the lecture slides, how are two variables x and y swapped?
++ (x, y) = (y, x)
+- x = y; y = x
+- swap(x, y)
+- x, y = x, y
+Q In the slides, quotient_and_remainder(x, y) ends with return (q, r). What does this show?
++ A function can return multiple values at once using a tuple
+- It makes the return value modifiable
+- Python functions can only return tuples
+- It makes the function run faster
+Q After t = (1, [2, 3]); t[1].append(4), what is t?
++ (1, [2, 3, 4])
+- TypeError, because tuples are immutable
+- (1, [2, 3])
+- (1, [2, 3], 4)
+Q t = (1, [2, 3]). What happens when t[1] = [5] is executed?
++ TypeError
+- t becomes (1, [5])
+- t becomes (1, [2, 3, 5])
+- Nothing happens
+Q In the slides, get_data uses words = words + (t[1],). Why is the comma needed?
++ (t[1]) is just a parenthesized expression, not a tuple, so it cannot be added to a tuple
+- Without the comma it is a SyntaxError
+- The comma makes the tuple mutable
+- It is only a matter of style; it works the same without it
+Q Which of the following can be used as a dictionary key?
++ (1, 2)
+- [1, 2]
+- {1: 2}
+- (1, [2])
+Q Which statement about lists is FALSE?
++ A list can only hold elements of the same type
+- A list is mutable
+- L[i] = v modifies L in place
+- A list can contain other lists
+Q What is len([1, [2, 3], (4, 5)])?
++ 3
+- 5
+- 2
+- 6
+Q After L = [2, 1, 3]; L = L.append(5), what is L?
++ None
+- [2, 1, 3, 5]
+- [5]
+- AttributeError
+Q L1 = [2, 1, 3]. Which statement is correct?
++ L1.extend([0, 6]) mutates L1 and returns None
+- L1 + [0, 6] mutates L1
+- L1.extend([0, 6]) returns a new list and leaves L1 unchanged
+- L1 + [0, 6] returns None
+Q After running the code below, what are L and x?
++ L = [1, 3, 7], x = 0
+- L = [1, 6, 7], x = 0
+- L = [1, 3, 7, 0], x = 7
+- L = [1, 6, 3], x = 7
+Q What does L.remove(e) do?
++ Removes the first element equal to e; raises ValueError if e is not in L
+- Removes all elements equal to e
+- Removes the element at index e
+- Does nothing if e is not in L
+Q What is the difference between L.pop() and del(L[i])?
++ pop() removes the last element by default and returns it; del only removes, returning nothing
+- Both return the removed element
+- del can only remove the last element
+- pop does not modify L
+Q What is list("I<3 cs")?
++ ['I', '<', '3', ' ', 'c', 's']
+- ['I<3 cs']
+- ['I', '<3', 'cs']
+- ['I', '<', '3', 'c', 's']
+Q What is "I<3 cs".split('<')?
++ ['I', '3 cs']
+- ['I', '<', '3 cs']
+- ['I<3', 'cs']
+- 'I3 cs'
+Q What is '_'.join(['a', 'b', 'c'])?
++ 'a_b_c'
+- ['a_b_c']
+- '_a_b_c_'
+- 'abc'
+Q What does ' '.join([1, 2, 3]) do?
++ Raises TypeError, because the elements passed to join must be strings
+- Returns '1 2 3'
+- Returns '123'
+- Returns [1, 2, 3]
+Q L = [9, 6, 0, 3]. Which statement about sorted(L) and L.sort() is correct?
++ sorted(L) returns a new list and leaves L unchanged; L.sort() sorts in place and returns None
+- Both return a sorted list and mutate L
+- sorted(L) sorts in place; L.sort() returns a new list
+- Neither mutates L
+Q Which operation does NOT mutate L?
++ L + [1]
+- L.sort()
+- L.append(1)
+- L.extend([1])
+Q Given the code below, which statement is correct?
++ sortedwarm is None and warm has been sorted
+- sortedwarm is a sorted list and warm is unchanged
+- Both are sorted lists
+- Both are None
+Q After running the code below, what are cool and sortedcool?
++ cool is unchanged; sortedcool = ['blue', 'green', 'grey']
+- Both are sorted
+- sortedcool is None
+- cool is sorted and sortedcool is unchanged
+Q After running the code below, what is warm?
++ ['red', 'yellow', 'orange', 'pink']
+- ['red', 'yellow', 'orange']
+- ['pink']
+- NameError
+Q After a = 1; b = a; a = 2, what is b?
++ 1; ints are immutable, and a = 2 just makes a point to a different object
+- 2, because b is an alias of a
+- None
+- NameError
+Q What is the root cause of side effects from aliasing?
++ Several names point to the same mutable object, so a change made through one name is visible through all of them
+- Lists are immutable
+- Python copies lists automatically
+- The variable names are different
+Q a = [1, 2]; b = [1, 2]. What are a == b and a is b respectively?
++ True, False
+- True, True
+- False, False
+- False, True
+Q After running the code below, what is cool?
++ ['blue', 'green', 'grey']
+- ['blue', 'green', 'grey', 'black']
+- ['black']
+- TypeError
+Q Which of the following does NOT create a new list?
++ M = L
+- M = L[:]
+- M = list(L)
+- M = L.copy()
+Q (From the slides) After running the code below, what is brightcolors?
++ [['yellow', 'orange'], ['red', 'pink']]
+- [['yellow', 'orange'], ['red']]
+- ['yellow', 'orange', 'red', 'pink']
+- [['yellow', 'orange'], ['red'], 'pink']
+Q After running the code below, what is L?
++ [[1, 2, 9], [3]]
+- [[1, 2], [3]]
+- [[1, 2, 9], [3], 5]
+- [[1, 2], [3], 5]
+Q To copy a nested list so that every level is fully independent, you should use:
++ copy.deepcopy(L)
+- L[:]
+- list(L)
+- M = L
+Q After running the code below, what is g?
++ [[1, 0, 0], [1, 0, 0], [1, 0, 0]]
+- [[1, 0, 0], [0, 0, 0], [0, 0, 0]]
+- [[1, 1, 1], [0, 0, 0], [0, 0, 0]]
+- IndexError
+Q (From the slides) After running the code below, what is L1?
++ [2, 3, 4]
+- [3, 4]
+- [1, 2, 3, 4]
+- [4]
+Q Which of the following does NOT fix the remove_dups bug from the previous question?
++ Write L1_copy = L1, then for e in L1_copy
+- for e in L1[:]
+- Write L1_copy = L1[:], then for e in L1_copy
+- for e in list(L1)
+Q After running the code below, what are x and y?
++ x = [1], y = [0]
+- x = [1], y = [9]
+- x = [], y = [0]
+- x = [], y = [9]
+Q After running the code below, what is b in each case?
++ Case 1: [1]; Case 2: [1, 2]
+- [1, 2] in both cases
+- [1] in both cases
+- Case 1: [1, 2]; Case 2: [1]
+Q Which of the following is immutable?
++ str
+- list
+- dict
+- An object of a user-defined class
+Q s = "hello". After s.upper() is executed, what is s?
++ Still 'hello'; upper() returns a new string
+- 'HELLO'
+- None
+- TypeError
+Q Two loops sum a list L: "for i in range(len(L)): total += L[i]" and "for e in L: total += e". Which is correct?
++ Both give the same result; the second is more Pythonic
+- Only the first is correct
+- Only the second is correct
+- Both are wrong
+Q A correct recursive function must have:
++ At least one base case, and each recursive call must move toward a base case
+- A while loop
+- A global variable
+- A dictionary
+Q Which statement is correct?
++ Each recursive call must make the problem smaller and eventually reach a base case; otherwise it still fails
+- As long as there is a base case, the recursion will always stop
+- Recursion is always faster than a loop
+- All recursive calls share the same local variables
+Q What is the recursive step of the recursive mult(a, b)?
++ return a + mult(a, b - 1), with base case return a when b == 1
+- return a * mult(a, b)
+- return mult(a - 1, b - 1)
+- return b + mult(a, b)
+Q What happens each time fact(n - 1) is called?
++ A new frame/scope is created with its own n
+- It shares the same n with the caller
+- It overwrites the caller's n
+- n is stored as a global variable
+Q What is the base case of the recursive fact(n)?
++ return 1 when n == 1
+- return 0 when n == 0
+- return n when n > 1
+- There is no base case
+Q What happens when f(3) is called?
++ RecursionError (maximum recursion depth exceeded)
+- Returns 0
+- Returns 3
+- Loops forever without an error
+Q Roughly what is Python's default maximum recursion depth?
++ 1000
+- 10
+- 100000
+- There is no limit
+Q What is the minimum number of moves for Towers of Hanoi with n disks?
++ 2ⁿ − 1
+- n
+- n²
+- n log n
+Q What are the steps of the recursive Towers of Hanoi solution?
++ Move n−1 disks to spare, move the largest disk to the target, then move the n−1 disks from spare to the target
+- Move the largest disk first, then the others
+- Move only the top disk to the target each time
+- Sort the disks first
+Q How many base cases does fib(x) in the slides have?
++ 2 (x == 0 and x == 1)
+- 1
+- 0
+- 3
+Q With the recursive fib where fib(0) = fib(1) = 1 (no memo), how many calls to fib does fib(5) make in total, including the first call?
++ 15
+- 5
+- 8
+- 31
+Q How does memoization with a dictionary speed up fib?
++ It stores results already computed and looks them up when needed again, avoiding repeated work
+- Dictionaries sort automatically
+- It reduces the recursion depth to 1
+- It runs the recursion in parallel
+Q With memoization, roughly what is the time complexity of computing fib(n)?
++ O(n)
+- O(2ⁿ)
+- O(1)
+- O(n²)
+Q What preprocessing does isPalindrome in the slides do first?
++ Converts to lowercase and removes non-letter characters, then recursively compares the first and last characters
+- Sorts the string
+- Converts it to an integer
+- Reverses the string
+Q What is the recursive step of isPal(s)?
++ return s[0] == s[-1] and isPal(s[1:-1])
+- return isPal(s[1:])
+- return s == s[::-1] and isPal(s)
+- return s[0] == s[1] and isPal(s[2:])
+Q Which statement about mathematical induction and recursion is correct?
++ Proving the base case and proving "true for k ⇒ true for k+1" shows the recursive code is correct
+- They are unrelated
+- Induction can only prove loops correct
+- Induction only applies to fib
+Q Which statement about iteration and recursion is correct?
++ Each can be rewritten as the other; recursion is sometimes more intuitive, and iteration avoids function-call overhead
+- Iteration cannot solve problems that recursion can
+- Recursion is always more efficient
+- Iteration cannot be used for math problems
+Q Which statement about dictionaries is FALSE?
++ Keys can be duplicated
+- Keys must be immutable (hashable)
+- Values can be of any type
+- Values are looked up by key
+Q What happens when d = {[1, 2]: 'a'} is executed?
++ TypeError: unhashable type: 'list'
+- The dict is created successfully
+- KeyError
+- The list is automatically converted to a tuple
+Q grades = {'Ana': 'B'}. What happens when grades['John'] is executed?
++ KeyError
+- Returns None
+- Adds 'John' automatically
+- Returns an empty string
+Q d = {'a': 1}. What are 1 in d and 'a' in d respectively?
++ False, True
+- True, True
+- True, False
+- False, False
+Q What happens when you assign to an existing key again, d['Ana'] = 'A'?
++ The old value is overwritten
+- An error is raised
+- A second 'Ana' entry is added
+- Nothing happens
+Q How do you delete the entry with key 'Ana' from a dictionary?
++ del(grades['Ana'])
+- grades.remove('Ana')
+- grades.pop()
+- grades['Ana'] = None
+Q! Which of the following CANNOT be a dict value?
+- A list
+- Another dict
+- A function
++ All of the above can be values
+Q What does grades.keys() return?
++ An iterable of all the keys
+- All the values
+- (key, value) pairs
+- The first key
+Q Which of the following can be a dict key?
++ 3.14
+- [3.14]
+- {3: 14}
+- set([3])
+Q What is the average time complexity of looking up a key in a dict?
++ O(1)
+- O(n)
+- O(log n)
+- O(n²)
+Q What does lyrics_to_frequencies(lyrics) in the slides do?
++ Returns a dict mapping each word to how many times it appears
+- Returns the most frequent word
+- Sorts the lyrics
+- Removes duplicate words
+Q What does words_often(freqs, minTimes) in the slides do while it runs?
++ Mutates freqs: it repeatedly deletes the current most common words
+- Does not modify freqs
+- Returns a copy of freqs
+- Only reads the keys of freqs
+Q For a recursive sum_list(L) = L[0] + sum_list(L[1:]), what is the most sensible base case?
++ Return 0 when L is an empty list
+- Return L[0] when L has length 2
+- Return 0 when L[0] == 0
+- No base case is needed
+Q What is the result of d = {}; d[(1, 2)] = 'x'; d[[1, 2]] = 'y'?
++ The second assignment raises TypeError
+- Both succeed
+- The first assignment raises TypeError
+- Both fail
+Q d = {'a': [1, 2]}; d['a'].append(3). What is d afterwards?
++ {'a': [1, 2, 3]}
+- TypeError, values cannot be modified
+- {'a': [1, 2]}
+- {'a': [3]}
+Q In which situation is a dictionary a better choice than a list?
++ Quickly looking up a grade by student name
+- Storing a sequence of numbers that will be sorted
+- Storing coordinate points in a fixed order
+- Accessing items by integer index 0, 1, 2
+Q Recursive fib computes the same values many times. This problem is called:
++ Overlapping subproblems, which memoization solves
+- A syntax error
+- Infinite recursion
+- A dict key collision
+Q What does count(5) return?
++ 3
+- 5
+- 2
+- 0
+Q What does the code below print?
++ [1, 2, 3]
+- [3, 2, 1]
+- [3]
+- 6
+Q In recursion, how is the return value of each level used?
++ It is returned to the caller one level up and used to build that level's result
+- It is printed to the screen
+- It is stored in a global variable
+- It is discarded
+Q d = {'x': 1, 'y': 2}. What is len(d)?
++ 2
+- 4
+- 1
+- 3
+Q What does d.get('z') return when 'z' is not a key?
++ None
+- KeyError
+- 0
+- An empty string
