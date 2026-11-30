@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AOOP 期中練習</title>
+<style>
+:root {
+  --bg: #f6f5f1; --card: #ffffff; --ink: #1d1d1b; --muted: #6b6a65; --line: #e2e0d9;
+  --accent: #2f5d8a; --accent-ink: #ffffff; --ok: #1f7a4a; --ok-bg: #e3f3ea; --bad: #b3261e; --bad-bg: #fbe6e4;
+  --code-bg: #f0eee8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161615; --card: #201f1d; --ink: #ecebe6; --muted: #9d9b94; --line: #34332f;
+    --accent: #7fb0e0; --accent-ink: #10161c; --ok: #6fd19b; --ok-bg: #173325; --bad: #f08a80; --bad-bg: #3a1c1a;
+    --code-bg: #2a2926;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161615; --card: #201f1d; --ink: #ecebe6; --muted: #9d9b94; --line: #34332f;
+  --accent: #7fb0e0; --accent-ink: #10161c; --ok: #6fd19b; --ok-bg: #173325; --bad: #f08a80; --bad-bg: #3a1c1a;
+  --code-bg: #2a2926;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; }
+header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 12px; flex-wrap: wrap; }
+h1 { font-size: 20px; margin: 0; }
+.stat { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; scrollbar-width: none; }
+.tabs button, .tools button { flex: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.tools { display: flex; gap: 6px; flex-wrap: wrap; padding-bottom: 10px; }
+.tools button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+main { padding: 16px 0 60px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+.qid { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.q { font-weight: 600; margin: 0 0 10px; }
+pre { background: var(--code-bg); border-radius: 8px; padding: 10px 12px; margin: 0 0 12px; overflow-x: auto; font: 14px/1.5 Consolas, "SFMono-Regular", Menlo, monospace; }
+.opt { display: flex; gap: 10px; width: 100%; text-align: left; background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin-top: 6px; color: inherit; font: inherit; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:disabled { cursor: default; }
+.opt b { flex: none; width: 1.3em; }
+.opt.ok { background: var(--ok-bg); border-color: var(--ok); }
+.opt.bad { background: var(--bad-bg); border-color: var(--bad); }
+.exp { margin-top: 10px; font-size: 15px; color: var(--muted); }
+.exp strong.ok { color: var(--ok); }
+.exp strong.bad { color: var(--bad); }
+.empty { color: var(--muted); text-align: center; padding: 40px 0; }
+.result { font-size: 18px; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.chip { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+.chip.bad { border-color: var(--bad); color: var(--bad); background: var(--bad-bg); }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.actions button { border: 1px solid var(--accent); background: var(--card); color: var(--accent); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.actions button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.note { margin: 8px 0 0; font-size: 13px; font-weight: 400; color: var(--muted); }
+dialog { width: min(760px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); padding: 16px; }
+dialog::backdrop { background: rgba(0,0,0,.45); }
+dialog p { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+dialog textarea { width: 100%; height: 50vh; font: 13px/1.5 Consolas, Menlo, monospace; background: var(--code-bg); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
+dialog button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 5px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+dialog button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <h1>AOOP 期中練習 · Lec 5–12</h1>
+      <span class="stat" id="stat"></span>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="講次"></nav>
+    <div class="tools">
+      <button id="shuffle" aria-pressed="false">隨機順序</button>
+      <button id="wrongOnly" aria-pressed="false">只看錯題</button>
+      <button id="mock">模擬考 50 題（每講平均）</button>
+      <button id="export">匯出錯題</button>
+      <button id="reset">清除作答紀錄</button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="list"></main>
+<dialog id="exportDlg">
+  <p id="exportMsg">整段複製後貼給 Claude。</p>
+  <textarea id="exportText" readonly></textarea>
+  <div class="row">
+    <button id="exportCopy" class="primary">複製</button>
+    <button id="exportClose">關閉</button>
+  </div>
+</dialog>
+<script>
+const DATA = /*__DATA__*/null;
+const ALL = DATA.flatMap(L => L.qs.map(q => ({...q, lec: L.lec})));
+const BY_ID = Object.fromEntries(ALL.map(q => [q.id, q]));
+const KEY = "aoop-midterm-quiz-v1";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { store = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+
+let view = "all", shuffle = false, wrongOnly = false, mockIds = null, mockAnswers = {};
+if (store.__mock && Array.isArray(store.__mock.ids) && store.__mock.ids.every(id => BY_ID[id])) {
+  mockIds = store.__mock.ids; mockAnswers = store.__mock.answers || {};
+}
+const saveMock = () => { store.__mock = { ids: mockIds, answers: mockAnswers }; save(); };
+const mockWrong = () => mockIds ? mockIds.filter(id => mockAnswers[id] !== undefined && mockAnswers[id] !== BY_ID[id].a) : [];
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rand = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function tabs() {
+  const items = [["all", "全部"], ...DATA.map(L => [String(L.lec), "Lec " + L.lec])];
+  if (mockIds) items.push(["mock", "模擬考"]);
+  const el = document.getElementById("tabs");
+  el.innerHTML = items.map(([k, t]) => `<button data-k="${k}" aria-pressed="${view === k}">${t}</button>`).join("");
+  el.querySelectorAll("button").forEach(b => b.onclick = () => { view = b.dataset.k; render(); });
+}
+
+function currentQs() {
+  if (view === "mock") {
+    const ids = wrongOnly ? mockWrong() : mockIds;
+    return ids.map(id => BY_ID[id]);
+  }
+  let qs = view === "all" ? ALL : ALL.filter(q => String(q.lec) === view);
+  if (wrongOnly) qs = qs.filter(q => store[q.id] && store[q.id].wrong);
+  return shuffle ? rand(qs) : qs;
+}
+
+function answerOf(q) { return view === "mock" ? mockAnswers[q.id] : (store[q.id] && store[q.id].last); }
+
+function card(q) {
+  const picked = answerOf(q);
+  const done = picked !== undefined;
+  const opts = q.c.map((c, i) => {
+    let cls = "";
+    if (done && i === q.a) cls = "ok"; else if (done && i === picked) cls = "bad";
+    return `<button class="opt ${cls}" data-i="${i}" ${done ? "disabled" : ""}><b>${"ABCD"[i]}</b><span>${esc(c)}</span></button>`;
+  }).join("");
+  const exp = done ? `<div class="exp"><strong class="${picked === q.a ? "ok" : "bad"}">${picked === q.a ? "答對" : "答錯，正解 " + "ABCD"[q.a]}</strong>${q.e ? "　" + esc(q.e) : ""}</div>` : "";
+  return `<article class="card" data-id="${q.id}"><div class="qid">Lec ${q.lec} · 第 ${q.id} 題</div><p class="q">${esc(q.q)}</p>${q.code ? `<pre>${esc(q.code)}</pre>` : ""}${opts}${exp}</article>`;
+}
+
+function stat() {
+  const scope = view === "all" || view === "mock" ? ALL : ALL.filter(q => String(q.lec) === view);
+  if (view === "mock") {
+    const n = Object.keys(mockAnswers).length;
+    const ok = mockIds.filter(id => mockAnswers[id] === BY_ID[id].a).length;
+    return `模擬考 已答 ${n}/${mockIds.length} · 答對 ${ok} · 本次錯 ${mockWrong().length}`;
+  }
+  const answered = scope.filter(q => store[q.id] && store[q.id].last !== undefined);
+  const ok = answered.filter(q => store[q.id].last === q.a).length;
+  const wrong = scope.filter(q => store[q.id] && store[q.id].wrong).length;
+  return `已答 ${answered.length}/${scope.length} · 答對 ${ok} · 錯題本 ${wrong}`;
+}
+
+function render() {
+  tabs();
+  document.getElementById("shuffle").setAttribute("aria-pressed", shuffle);
+  document.getElementById("wrongOnly").setAttribute("aria-pressed", wrongOnly);
+  const qs = currentQs();
+  const list = document.getElementById("list");
+  let head = "";
+  if (view === "mock" && Object.keys(mockAnswers).length === mockIds.length) {
+    const ok = mockIds.filter(id => mockAnswers[id] === BY_ID[id].a).length;
+    const wrong = mockWrong();
+    const per = DATA.map(L => {
+      const ids = mockIds.filter(id => BY_ID[id].lec === L.lec);
+      const bad = ids.filter(id => mockAnswers[id] !== BY_ID[id].a).length;
+      return `<span class="chip${bad ? " bad" : ""}">Lec ${L.lec}　${ids.length - bad}/${ids.length}</span>`;
+    }).join("");
+    head = `<div class="card result">模擬考結果：${ok} / ${mockIds.length}（${Math.round(ok * 100 / mockIds.length)} 分）
+      <div class="chips">${per}</div>
+      ${wrong.length ? `<div class="actions">
+        <button id="mockWrongView" aria-pressed="${wrongOnly}">${wrongOnly ? "顯示全部 50 題" : `只看本次錯的 ${wrong.length} 題`}</button>
+        <button id="mockRetry">錯題重考（${wrong.length} 題）</button>
+        <button id="mockExport">匯出本次錯題</button>
+      </div><p class="note">本次錯題也已加入錯題本。</p>` : ""}</div>`;
+  }
+  list.innerHTML = head + (qs.length ? qs.map(card).join("") : `<p class="empty">${wrongOnly ? "這個範圍沒有錯題" : "沒有題目"}</p>`);
+  const mv = document.getElementById("mockWrongView");
+  if (mv) mv.onclick = () => { wrongOnly = !wrongOnly; render(); };
+  const mr = document.getElementById("mockRetry");
+  if (mr) mr.onclick = () => { mockIds = rand(mockWrong()); mockAnswers = {}; wrongOnly = false; saveMock(); render(); window.scrollTo(0, 0); };
+  const me = document.getElementById("mockExport");
+  if (me) me.onclick = () => openExport(exportText(mockWrong().map(id => BY_ID[id]), "模擬考錯題匯出"));
+  document.getElementById("stat").textContent = stat();
+}
+
+document.getElementById("list").addEventListener("click", e => {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  const id = btn.closest(".card").dataset.id, q = BY_ID[id], i = Number(btn.dataset.i);
+  if (view === "mock") mockAnswers[id] = i;
+  const rec = store[id] || {};
+  rec.last = i;
+  if (i !== q.a) rec.wrong = true; else if (rec.wrong && view !== "mock") rec.wrong = false;
+  store[id] = rec;
+  if (view === "mock") saveMock(); else save();
+  const art = btn.closest(".card");
+  art.outerHTML = card(q);
+  document.getElementById("stat").textContent = stat();
+  if (view === "mock" && Object.keys(mockAnswers).length === mockIds.length) render();
+});
+document.getElementById("shuffle").onclick = () => { shuffle = !shuffle; render(); };
+document.getElementById("wrongOnly").onclick = () => { wrongOnly = !wrongOnly; render(); };
+document.getElementById("mock").onclick = () => {
+  const per = DATA.map((L, k) => Math.floor(50 / DATA.length) + (k < 50 % DATA.length ? 1 : 0));
+  mockIds = rand(DATA.flatMap((L, k) => rand(L.qs).slice(0, per[k]).map(q => q.id)));
+  mockAnswers = {}; view = "mock"; wrongOnly = false; saveMock(); render(); window.scrollTo(0, 0);
+};
+function exportText(only, title) {
+  const L = [title || "AOOP 期中練習 錯題匯出", ""];
+  if (only) {
+    const ok = mockIds.filter(id => mockAnswers[id] === BY_ID[id].a).length;
+    L.push(`模擬考 ${ok}/${mockIds.length}`);
+    for (const D of DATA) {
+      const ids = mockIds.filter(id => BY_ID[id].lec === D.lec);
+      if (ids.length) L.push(`Lec ${D.lec}: ${ids.filter(id => mockAnswers[id] === BY_ID[id].a).length}/${ids.length}`);
+    }
+  } else {
+    L.push("各講作答：");
+    for (const D of DATA) {
+      const ans = D.qs.filter(q => store[q.id] && store[q.id].last !== undefined);
+      const ok = ans.filter(q => store[q.id].last === q.a).length;
+      const wr = D.qs.filter(q => store[q.id] && store[q.id].wrong).length;
+      L.push(`Lec ${D.lec}: 已答 ${ans.length}/${D.qs.length}，最後一次答對 ${ok}，錯題本 ${wr}`);
+    }
+  }
+  const wrong = only || ALL.filter(q => store[q.id] && store[q.id].wrong);
+  L.push("", `${only ? "本次錯題" : "錯題本"}共 ${wrong.length} 題：`);
+  for (const q of wrong) {
+    const p = store[q.id].last;
+    L.push("", `[${q.id}] ${q.q}`);
+    if (q.code) L.push(q.code.split("\n").map(s => "    " + s).join("\n"));
+    q.c.forEach((c, i) => L.push(`  ${"ABCD"[i]}. ${c}`));
+    L.push(`  最後選 ${p === undefined ? "-" : "ABCD"[p]}，正解 ${"ABCD"[q.a]}${p === q.a ? "（後來答對了）" : ""}`);
+  }
+  return L.join("\n");
+}
+const dlg = document.getElementById("exportDlg"), ta = document.getElementById("exportText");
+function openExport(text) {
+  ta.value = text;
+  document.getElementById("exportMsg").textContent = "整段複製後貼給 Claude。";
+  dlg.showModal(); ta.focus(); ta.select();
+}
+document.getElementById("export").onclick = () => openExport(exportText());
+document.getElementById("exportCopy").onclick = async () => {
+  const msg = document.getElementById("exportMsg");
+  try { await navigator.clipboard.writeText(ta.value); msg.textContent = "已複製，貼到對話框即可。"; }
+  catch (e) { ta.select(); try { document.execCommand("copy"); msg.textContent = "已複製，貼到對話框即可。"; } catch (e2) { msg.textContent = "請按 Ctrl+C 複製已選取的文字。"; } }
+};
+document.getElementById("exportClose").onclick = () => dlg.close();
+document.getElementById("reset").onclick = () => {
+  if (!confirm("清除所有作答紀錄與錯題本？")) return;
+  store = {}; save();
+  mockIds = null; mockAnswers = {}; if (view === "mock") view = "all";
+  render();
+};
+render();
+</script>
+</body>
+</html>
