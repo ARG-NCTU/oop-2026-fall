@@ -2,6 +2,10 @@
 
 void Game::move(Point direction) {
     if (cleared || enemy() || lost()) return;
+    const bool horizontal = direction.y == 0 && (direction.x == -1 || direction.x == 1);
+    const bool vertical = direction.x == 0 && (direction.y == -1 || direction.y == 1);
+    if (!horizontal && !vertical) return;
+
     Point p = hero.pos() + direction;
     if (!maze.open(p)) return;
     if (foes.count(index(p))) {

@@ -152,7 +152,19 @@ void testFirstEncounter() {
     assert(game.enemy() && game.enemy()->hp()==26 && !game.danger());
 }
 
+void testRejectsNonCardinalMovement() {
+    Game game;
+    const Point start = game.player().pos();
+    assert(game.map().open({3, 1}) && game.map().open({3, 3}));
+
+    game.move({2, 0});
+    assert(game.player().pos() == start && !game.enemy());
+    game.move({2, 2});
+    assert(game.player().pos() == start && !game.enemy());
+}
+
 int main() {
+    testRejectsNonCardinalMovement();
     testFirstEncounter();
     Game timed;
     timed.elapse(49999999);
