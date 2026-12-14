@@ -250,7 +250,23 @@ void testPathRejectsInvalidEndpoints() {
     }
 }
 
+void testRetryDoesNotResetActiveFloor() {
+    Game game;
+    game.move({0, 1});
+    game.elapse(7'000'000);
+    const Point before = game.player().pos();
+    const auto loot = game.items();
+    const auto monsterCount = game.monsters().size();
+    const int fish = game.fishId();
+
+    game.retryFloor();
+    assert(game.level() == 1 && game.secondsLeft() == 43);
+    assert(game.player().pos() == before && game.items() == loot);
+    assert(game.monsters().size() == monsterCount && game.fishId() == fish);
+}
+
 int main() {
+    testRetryDoesNotResetActiveFloor();
     testPathRejectsInvalidEndpoints();
     testCombatBlocksMovement();
     testInteriorWallCollision();
