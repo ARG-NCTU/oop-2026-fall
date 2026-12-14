@@ -163,7 +163,58 @@ void testRejectsNonCardinalMovement() {
     assert(game.player().pos() == start && !game.enemy());
 }
 
+void testShortestPathsAcrossMaze() {
+    constexpr Point start{1, 1};
+    constexpr int unreachable = Map::width * Map::height;
+    const Point directions[] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+
+    for (int level = 1; level <= 6; ++level) {
+        const Map maze(level);
+        int distance[Map::height][Map::width];
+        for (auto& row : distance) std::fill_n(row, Map::width, unreachable);
+        distance[start.y][start.x] = 0;
+
+        // Relax neighboring distances repeatedly to check BFS against an independent algorithm.
+        bool changed;
+        do {
+            changed = false;
+            for (int y = 0; y < Map::height; ++y) {
+                for (int x = 0; x < Map::width; ++x) {
+                    if (distance[y][x] == unreachable) continue;
+                    for (Point direction : directions) {
+                        const Point next = Point{x, y} + direction;
+                        const int candidate = distance[y][x] + 1;
+                        if (maze.open(next) && candidate < distance[next.y][next.x]) {
+                            distance[next.y][next.x] = candidate;
+                            changed = true;
+                        }
+                    }
+                }
+            }
+        } while (changed);
+
+        for (int y = 0; y < Map::height; ++y) {
+            for (int x = 0; x < Map::width; ++x) {
+                if (!maze.open({x, y})) continue;
+                const Point goal{x, y};
+                const auto path = maze.path(start, goal);
+                assert(distance[y][x] != unreachable);
+                assert(path.size() == static_cast<std::size_t>(distance[y][x]));
+
+                Point previous = start;
+                for (Point step : path) {
+                    assert(maze.open(step));
+                    assert(std::abs(step.x - previous.x) + std::abs(step.y - previous.y) == 1);
+                    previous = step;
+                }
+                assert(previous == goal);
+            }
+        }
+    }
+}
+
 int main() {
+    testShortestPathsAcrossMaze();
     testRejectsNonCardinalMovement();
     testFirstEncounter();
     Game timed;
