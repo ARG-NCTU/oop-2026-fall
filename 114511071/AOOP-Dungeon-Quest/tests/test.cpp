@@ -225,7 +225,20 @@ void testInteriorWallCollision() {
     assert((game.player().pos() == Point{1, 1}));
 }
 
+void testCombatBlocksMovement() {
+    Game game;
+    for (int i = 0; i < 4; ++i) game.move({0, 1});
+    const Point pos = game.player().pos();
+    const int target = game.targetId();
+    assert(game.enemy() && game.map().open(pos + Point{0, -1}));
+
+    game.move({0, -1});
+    assert(game.player().pos() == pos);
+    assert(game.targetId() == target && game.enemy());
+}
+
 int main() {
+    testCombatBlocksMovement();
     testInteriorWallCollision();
     testShortestPathsAcrossMaze();
     testRejectsNonCardinalMovement();
