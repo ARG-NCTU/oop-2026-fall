@@ -275,7 +275,20 @@ void testNonpositiveElapsedTime() {
     assert(game.secondsLeft() == 42 && !game.expired());
 }
 
+void testTimerRoundsUp() {
+    Game game;
+    game.elapse(999'999);
+    assert(game.secondsLeft() == 50);
+    game.elapse(1);
+    assert(game.secondsLeft() == 49);
+    game.elapse(999'999);
+    assert(game.secondsLeft() == 49);
+    game.elapse(1);
+    assert(game.secondsLeft() == 48);
+}
+
 int main() {
+    testTimerRoundsUp();
     testNonpositiveElapsedTime();
     testRetryDoesNotResetActiveFloor();
     testPathRejectsInvalidEndpoints();
