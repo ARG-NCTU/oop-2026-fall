@@ -30,6 +30,7 @@ class UI {
     void sprite(const char* const* rows,int x,int y,int scale=3);
     void title();
     void world();
+    void drawWorldActors(int bob);
     void panel();
 public:
     explicit UI(sf::RenderTarget& target,bool audio=true);
