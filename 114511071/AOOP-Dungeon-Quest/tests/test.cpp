@@ -287,7 +287,19 @@ void testTimerRoundsUp() {
     assert(game.secondsLeft() == 48);
 }
 
+void testTimerSaturatesAtZero() {
+    Game game;
+    game.elapse(5'000'000'000LL);
+    assert(game.expired() && game.secondsLeft() == 0);
+    assert(game.lost() && game.player().alive());
+    game.elapse(1);
+    assert(game.expired() && game.secondsLeft() == 0);
+    game.retryFloor();
+    assert(!game.lost() && game.secondsLeft() == 50);
+}
+
 int main() {
+    testTimerSaturatesAtZero();
     testTimerRoundsUp();
     testNonpositiveElapsedTime();
     testRetryDoesNotResetActiveFloor();
