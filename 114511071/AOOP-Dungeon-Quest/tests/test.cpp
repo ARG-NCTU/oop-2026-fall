@@ -213,7 +213,20 @@ void testShortestPathsAcrossMaze() {
     }
 }
 
+void testInteriorWallCollision() {
+    Game game;
+    assert(game.map().open({1, 2}) && !game.map().open({2, 2}));
+    game.move({0, 1});
+    const Point corridor{1, 2};
+    assert(game.player().pos() == corridor);
+    game.move({1, 0});
+    assert(game.player().pos() == corridor);
+    game.move({0, -1});
+    assert((game.player().pos() == Point{1, 1}));
+}
+
 int main() {
+    testInteriorWallCollision();
     testShortestPathsAcrossMaze();
     testRejectsNonCardinalMovement();
     testFirstEncounter();
