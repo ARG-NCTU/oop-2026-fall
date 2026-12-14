@@ -265,7 +265,18 @@ void testRetryDoesNotResetActiveFloor() {
     assert(game.monsters().size() == monsterCount && game.fishId() == fish);
 }
 
+void testNonpositiveElapsedTime() {
+    Game game;
+    game.elapse(8'000'000);
+    assert(game.secondsLeft() == 42);
+    game.elapse(0);
+    assert(game.secondsLeft() == 42 && !game.expired());
+    game.elapse(-2'000'000);
+    assert(game.secondsLeft() == 42 && !game.expired());
+}
+
 int main() {
+    testNonpositiveElapsedTime();
     testRetryDoesNotResetActiveFloor();
     testPathRejectsInvalidEndpoints();
     testCombatBlocksMovement();
