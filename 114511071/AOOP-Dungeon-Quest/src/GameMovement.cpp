@@ -16,6 +16,10 @@ void Game::move(Point direction) {
         return;
     }
     hero.moveTo(p);
+    collectAt(p);
+}
+
+void Game::collectAt(Point p) {
     if (index(p)==fish) {
         fish=-1;
         energy=3;
@@ -29,4 +33,10 @@ void Game::move(Point direction) {
         hero.pickup(it->second);
         loot.erase(it);
     }
+}
+
+void Game::drink() {
+    if (lost() || cleared) return;
+    if (hero.drink()) notice = "使用藥水，恢復生命";
+    else notice = hero.hp()==hero.maxHp() ? "生命已滿" : "藥水已用完";
 }
