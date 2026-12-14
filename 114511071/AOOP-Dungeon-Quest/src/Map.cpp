@@ -7,6 +7,13 @@ Map::Map(int level) {
     // Minimum walk from start via every guard to exit: 36, 88, 104, 128, 144, 164 tiles.
     constexpr int seeds[]={1701,4592,6513,3154,7665,1856};
     std::mt19937 rng(seeds[level-1]);
+    carveMaze(rng);
+    // Open a few shortcuts between adjacent rooms.
+    for (int i=0; i<(level==1?12:std::max(1,11-2*level)); ++i)
+        floor[1+2*(rng()%7)][2+2*(rng()%8)] = true;
+}
+
+void Map::carveMaze(std::mt19937& rng) {
     std::vector<Point> stack{{1,1}};
     floor[1][1] = true;
     while (!stack.empty()) {
@@ -25,9 +32,6 @@ Map::Map(int level) {
         }
         if (!advanced) stack.pop_back();
     }
-    // Open a few shortcuts between adjacent rooms.
-    for (int i=0; i<(level==1?12:std::max(1,11-2*level)); ++i)
-        floor[1+2*(rng()%7)][2+2*(rng()%8)] = true;
 }
 bool Map::open(Point p) const {
     return p.x>=0 && p.x<width && p.y>=0 && p.y<height && floor[p.y][p.x];
