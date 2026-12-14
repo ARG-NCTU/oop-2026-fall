@@ -88,6 +88,16 @@ Kiki/
 
 GitHub 專案沿用 AOOP-Dungeon-Quest，開發版執行檔沿用 DungeonQuest.exe。單純編譯可省略 -Test。若舊版正在執行，使用 .\build.ps1 -Preview -Test 將新版本建置至 build/preview。執行 ` .\package.ps1 ` 會重新編譯、測試並在專案根目錄產生可攜版壓縮檔。建置產物不納入 Git。
 
+### 在 Ubuntu 或 WSL 執行核心測試
+
+安裝 GCC 的 C++ 編譯器後，在遊戲專題目錄執行：
+
+```bash
+bash tests/run-core.sh
+```
+
+這會測試迷宮、戰鬥、道具、倒數、重試和六關通關。Windows 視窗、鍵盤滑鼠事件與音效仍由 Windows 建置和重播流程驗證。測試產物會寫到暫存目錄。
+
 ### OOP 導覽
 
 | 檔案 | 責任與 Demo 重點 |
