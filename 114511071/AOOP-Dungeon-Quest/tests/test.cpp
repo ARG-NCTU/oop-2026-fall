@@ -237,7 +237,21 @@ void testCombatBlocksMovement() {
     assert(game.targetId() == target && game.enemy());
 }
 
+void testPathRejectsInvalidEndpoints() {
+    const Point start{1, 1};
+    const Point invalid[] = {
+        {2, 2}, {-1, 1}, {Map::width, 1}, {1, -1}, {1, Map::height}
+    };
+    const Map maze;
+    for (Point point : invalid) {
+        assert(!maze.open(point));
+        assert(maze.path(point, start).empty());
+        assert(maze.path(start, point).empty());
+    }
+}
+
 int main() {
+    testPathRejectsInvalidEndpoints();
     testCombatBlocksMovement();
     testInteriorWallCollision();
     testShortestPathsAcrossMaze();
