@@ -298,7 +298,24 @@ void testTimerSaturatesAtZero() {
     assert(!game.lost() && game.secondsLeft() == 50);
 }
 
+void testGateStaysSealed() {
+    Game game;
+    const auto path = game.map().path(game.player().pos(), Game::gate);
+    assert(!path.empty());
+    for (Point next : path) {
+        const Point pos = game.player().pos();
+        const Point direction{next.x - pos.x, next.y - pos.y};
+        game.move(direction);
+        while (game.enemy() && !game.lost()) game.fight(game.danger());
+        if (!(game.player().pos() == next)) game.move(direction);
+        assert(game.player().pos() == next);
+    }
+    assert(!game.monsters().empty());
+    assert(game.level() == 1 && !game.won());
+}
+
 int main() {
+    testGateStaysSealed();
     testTimerSaturatesAtZero();
     testTimerRoundsUp();
     testNonpositiveElapsedTime();
