@@ -14,6 +14,7 @@ class Game {
     bool cleared = false;
     std::string notice;
     void loadFloor();
+    void populateFloor();
     std::map<int,std::unique_ptr<Monster>> foes;
     int target = -1;
     int fish = -1;

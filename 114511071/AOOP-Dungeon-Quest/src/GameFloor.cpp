@@ -15,6 +15,10 @@ void Game::loadFloor() {
     foes.clear();
     loot.clear();
     notice = "消滅守衛，開啟出口";
+    populateFloor();
+}
+
+void Game::populateFloor() {
     std::vector<Point> rooms;
     for (int y=1; y<14; y+=2)
         for (int x=1; x<18; x+=2)
