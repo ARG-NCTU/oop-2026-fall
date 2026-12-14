@@ -2,9 +2,15 @@
 #include "Art.h"
 
 void UI::world() {
+    int bob=int(clock.getElapsedTime().asSeconds()*3)%2*3;
+    drawTerrain(bob);
+    drawWorldItems(bob);
+    drawWorldActors(bob);
+}
+
+void UI::drawTerrain(int bob) {
     const unsigned stone[]={0x9066cf,0x488fc6,0x319e93,0xc36496,0x6265c3,0xc35379};
     unsigned base=stone[game.level()-1];
-    int bob=int(clock.getElapsedTime().asSeconds()*3)%2*3;
     for (int j=0;j<Map::height;++j) {
         for (int i=0;i<Map::width;++i) {
             int x=20+i*40, y=20+j*40, seed=(i*17+j*11+i*j)%9;
@@ -26,11 +32,13 @@ void UI::world() {
             }
         }
     }
+}
+
+void UI::drawWorldItems(int bob) {
     for (Point p : walk) box(37+p.x*40,37+p.y*40,6,6,0x028f94);
     sprite(Art::gate,702,542);
     int fish=game.fishId();
     if (fish>=0) sprite(Art::fish,22+fish%19*40,22+fish/19*40-bob);
     for (auto [id,item] : game.items())
         sprite(item==Item::Chest?Art::chest:Art::bottle,22+id%19*40,22+id/19*40);
-    drawWorldActors(bob);
 }

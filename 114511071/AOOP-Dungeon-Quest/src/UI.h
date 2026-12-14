@@ -30,6 +30,8 @@ class UI {
     void sprite(const char* const* rows,int x,int y,int scale=3);
     void title();
     void world();
+    void drawTerrain(int bob);
+    void drawWorldItems(int bob);
     void drawWorldActors(int bob);
     void panel();
 public:
