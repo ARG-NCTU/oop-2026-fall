@@ -1,0 +1,11 @@
+﻿import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Match,Player,Weapon,WEAPONS} from '../src/engine.js';
+import {SPAWN} from '../src/map.js';
+const arena=()=>{const m=new Match({mode:'practice',random:()=>.5});m.bots.forEach(b=>b.health=0);const b=m.bots[0];Object.assign(b,{x:SPAWN.x,z:SPAWN.z-1.8,health:100});m.player.equip('knife');return m;};
+test('three weapon slots preserve ammunition and knife switch cancels unfinished reload',()=>{const p=new Player();p.weapon.ammo=2;p.weapon.reload();assert.ok(p.equip('knife'));assert.equal(p.weapons.rifle.reloadLeft,0);assert.equal(p.weapons.rifle.ammo,2);assert.ok(p.equip('pistol'));assert.ok(p.equip('rifle'));assert.equal(p.weapon.ammo,2);});
+test('knife swings use cooldown without consuming ammo or reloading',()=>{const w=new Weapon(WEAPONS.knife);assert.ok(w.fire());assert.equal(w.fire(),false);w.tick(.5);assert.ok(w.fire());assert.equal(w.ammo,1);assert.equal(w.reload(),false);});
+test('knife damages a nearby enemy and can eliminate it without rifle recoil or shot statistics',()=>{const m=arena();assert.ok(m.fire());assert.equal(m.bots[0].health,50);assert.equal(m.player.recoilPitch,0);assert.equal(m.shots,0);m.player.weapon.tick(.5);m.fire();assert.equal(m.bots[0].health,0);assert.equal(m.totalKills,1);});
+test('knife misses targets outside its range, behind the player, or behind a wall',()=>{const m=arena();m.bots[0].z=SPAWN.z-4;m.fire();assert.equal(m.bots[0].health,100);m.player.weapon.tick(.5);m.bots[0].z=SPAWN.z+1.5;m.fire();assert.equal(m.bots[0].health,100);m.player.weapon.tick(.5);Object.assign(m.player,{x:32.7,z:46.5,yaw:-Math.PI/2});Object.assign(m.bots[0],{x:34.8,z:46.5});m.fire();assert.equal(m.bots[0].health,100);});
+test('knife never damages a friendly body in front of an enemy',()=>{const m=arena();const friend=new Player();friend.id=5;friend.x=SPAWN.x;friend.z=SPAWN.z-.8;m.allies=[friend];m.fire();assert.equal(friend.health,100);assert.equal(m.bots[0].health,100);});
+test('knife cannot aim down sights or attack while paused or dead',()=>{const m=arena();m.tick(.05,{aim:true});assert.equal(m.player.aiming,false);m.pause();assert.equal(m.fire(),false);m.resume();m.player.health=0;assert.equal(m.fire(),false);});
