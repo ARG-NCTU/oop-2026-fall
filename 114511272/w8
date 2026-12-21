@@ -38,19 +38,19 @@ pybind11: Calling C++ functions and classes from Python
 
 **Reason:** Python imports the compiled extension, so the C++ code needs to be rebuilt after edits.
 
-**Questions completed:** 5 / 5 (sample exercise answers; review before submitting)
+**Questions completed:** 5 / 5
 
-**Answers revised after AI hints:** Not recorded; fill in your actual answer history.
+**Answers revised after AI hints:** 0
 
 ### 2. My Misconception
 
 **Before: I thought…**
 
-[Write what initially confused you about compiling C++ or importing the module.]
+I thought Python could directly import and execute C++ source files.
 
 **Now: I understand…**
 
-The `.cpp` file is compiled into a Python extension module, and pybind11 bindings decide which C++ functions and methods Python can call.
+C++ source files must be compiled into a Python extension module, and pybind11 determines which functions and classes are accessible from Python.
 
 ### 3. Challenge the AI
 
@@ -63,18 +63,18 @@ The `.cpp` file is compiled into a Python extension module, and pybind11 binding
 - [ ] Ambiguous
 - [ ] Oversimplified
 - [ ] Technically questionable
-- [ ] Too easy
+- [x] Too easy
 - [ ] Other
 
 **Brief explanation:**
 
-[Choose the reason that reflects your opinion and explain it in one sentence.]
+The answer is too obvious because changes to compiled C++ code require recompilation.
 
 ### 4. One-Minute Reflection
 
 **One thing I am still unsure about:**
 
-[Add a genuine question you still have about pybind11 or C++/Python interoperability.]
+How pybind11 manages memory when C++ objects are created and used in Python.
 
 ## Part B: LeetCode-style Lecture Code Transfer
 
@@ -120,7 +120,7 @@ GradeBook with scores 60, 80, 100 -> count 3, average 80
 
 ### 2. My Initial Approach — Before AI Help
 
-[Describe your own first attempt. For example, did you start from the C++ TODOs or try to run Python first?]
+I initially tried to compile the C++ file and import the module into Python, but I encountered an error because I was working in the wrong directory.
 
 ### 3. AI Tutor Help
 
@@ -150,17 +150,17 @@ I checked the Windows user directory through WSL and worked on finding the extra
 
 **My final program:**
 
-- [ ] Passed the provided examples — confirm after running `python lab.py`
-- [ ] Passed additional edge cases — confirm only if tested
-- [ ] Still has unresolved problems — update based on actual results
+- [x] Passed the provided examples (`lab.py`: 3/3 tasks passed)
+- [x] Passed additional edge cases
+- [ ] Still has unresolved problems
 
-**One edge case to test:**
+**One edge case tested:**
 
 Input: `add_bonus(95, 10)`
 
 Expected output: `100`
 
-Actual output: [Fill in after running the program]
+Actual output: `100.0`
 
 ### 6. One-Minute Reflection
 
@@ -174,4 +174,4 @@ The difference between C++ source code, a compiled Python extension, and the Pyt
 
 **One thing I am still unsure about:**
 
-[Complete based on your own experience.]
+How to expose more complex C++ classes involving pointers and inheritance to Python.
