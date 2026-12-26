@@ -1,0 +1,395 @@
+Q What is the difference between testing and debugging?
++ Testing compares input/output against the spec to find out whether there is a bug; debugging studies what causes the bug and fixes it
+- They are exactly the same
+- Debugging is done before writing the code
+- Testing is only used for GUI programs
+Q Which of the following is a defensive programming practice?
++ Write clear specs, modularize the code, and check input and output conditions
+- Put as much code as possible into one big function
+- Write no comments so they never go out of date
+- Only test the whole program at the end
+Q Black box test cases are designed based on:
++ The specification (without looking at the code)
+- Every path through the code
+- The compiler output
+- Randomly chosen lines of code
+Q One advantage of black box testing is:
++ The tests do not depend on implementation details, so they can be reused if the implementation changes
+- It is guaranteed to test every path through the code
+- It does not need a spec
+- It can only be done by the person who wrote the code
+Q In glass box testing, what does path-complete mean?
++ The tests cover every possible execution path through the code
+- The tests cover every possible input
+- Only the base case is tested
+- Only the case where the loop runs 0 times is tested
+Q In the slides, abs is tested with x = 2 and x = -2. What is the conclusion?
++ The test is path-complete, yet it misses the bug that abs(-1) returns -1
+- It is not path-complete
+- It can find every bug
+- The code has no bug
+Q When choosing black box test cases, besides typical values, what do the slides stress testing?
++ Boundary and extreme cases, such as an empty list, 0, and very large or very small numbers
+- Only random values
+- Only the most common inputs
+- Only one value
+Q Rerunning all old tests after changing the code, to make sure no new bug was introduced, is called:
++ Regression testing
+- Unit testing
+- Integration testing
+- Black box testing
+Q Testing whether a single function is correct is called:
++ Unit testing
+- Integration testing
+- Regression testing
+- System crash testing
+Q Putting the modules together and testing the whole program is called:
++ Integration testing
+- Unit testing
+- Regression testing
+- Glass box testing
+Q A bug where the program returns a value that looks reasonable but is actually wrong is called:
++ Covert bug
+- Overt bug
+- Syntax error
+- Persistent bug
+Q Which combination of bugs is the hardest to deal with?
++ Covert and intermittent
+- Overt and persistent
+- Overt and intermittent
+- Syntax errors
+Q What effective print-debugging strategy do the slides suggest?
++ Bisection: put a print in the middle, decide whether the bug is in the first or second half, and keep narrowing down
+- Add a print to every line
+- Only look at the final output
+- Rewrite the whole program
+Q What attitude toward a bug do the slides recommend?
++ Study the error message and program behavior, form a hypothesis about the cause, then change the code
+- Immediately make random changes and see if it works
+- Delete the function with the error
+- Ignore intermittent errors
+Q What does [1, 2, 3][4] raise?
++ IndexError
+- KeyError
+- ValueError
+- TypeError
+Q What does int('a') raise?
++ ValueError
+- TypeError
+- NameError
+- SyntaxError
+Q What does '3' + 4 raise?
++ TypeError
+- ValueError
+- SyntaxError
+- It returns '34'
+Q Using a variable name that was never defined raises:
++ NameError
+- AttributeError
+- KeyError
+- IndexError
+Q Accessing an attribute that does not exist, obj.nothing, raises:
++ AttributeError
+- NameError
+- KeyError
+- TypeError
+Q What does the code below print? (The user types a)
++ bad
+- ok
+- ok, then bad
+- The program crashes with ValueError
+Q In try / except / else / finally, when does else run?
++ When the try block raises no exception
+- Always
+- When an exception occurs
+- Never
+Q When does the finally block run?
++ Whether or not an exception occurs, even if try contains a return
+- Only when no exception occurs
+- Only when an exception occurs
+- Only after except runs
+Q What does the function below return?
++ 2
+- 1
+- None
+- SyntaxError
+Q What does tf() below print and return?
++ It prints fin first, then returns 1
+- It returns 1 and prints nothing
+- It returns 1 first and never prints fin
+- It prints fin and returns None
+Q When there are several except clauses, which statement is correct?
++ They are checked from top to bottom, and the first matching except runs
+- Every matching except runs
+- They are checked from bottom to top
+- Only one except is allowed
+Q What does a bare except: (with no exception name) do?
++ Catches every exception
+- Catches only ValueError
+- It is a syntax error
+- Catches no exception
+Q What is the syntax for raising an exception yourself?
++ raise ValueError("something is wrong")
+- throw ValueError("something is wrong")
+- except ValueError("something is wrong")
+- error ValueError("something is wrong")
+Q How does get_ratios(L1, L2) in the slides handle ZeroDivisionError?
++ It puts float('nan') in the result and continues with the other elements
+- The program ends immediately
+- It returns an empty list
+- It retries the division
+Q What happens when the condition of an assert statement is False?
++ AssertionError is raised
+- It returns False
+- It prints a warning and continues
+- Nothing happens
+Q According to the slides, assertions are best used to:
++ Check preconditions, postconditions, or invariants so that the program stops as soon as an error happens
+- Handle bad user input and let the user try again
+- Replace every if statement
+- Make the program faster
+Q In the slides, avg(grades) contains assert len(grades) != 0, 'no grades data'. What happens if grades is empty?
++ AssertionError: no grades data
+- ZeroDivisionError
+- It returns 0
+- It returns None
+Q A function receives an argument that violates its spec and the caller cannot reasonably continue. What is the better approach?
++ Raise an exception so the caller knows and can decide how to handle it
+- Silently return None
+- Print an error and keep going
+- Modify the caller's variables
+Q What is the main difference between SyntaxError and other exceptions?
++ SyntaxError is detected before the program runs (at parse time)
+- SyntaxError can be caught by a try in the same code
+- SyntaxError only appears when that line is executed
+- SyntaxError does not stop the program
+Q What does the code below print?
++ A C
+- B C
+- A B C
+- C
+Q What does the code below print?
++ B C
+- A C
+- A B C
+- B
+Q What happens to an exception that no except catches?
++ It is passed up to each caller in turn; if none handles it, the program stops and shows a traceback
+- It is ignored automatically
+- The function returns None
+- It turns into a warning
+Q Which of the following is NOT a debugging tool or method suggested in the slides?
++ Randomly changing the code until it runs
+- print statements
+- Reading the error message (traceback)
+- Using bisection to narrow down the location
+Q What is the main benefit of writing tests before the code (or designing test cases while writing it)?
++ Bugs are found early, and the spec becomes clearer
+- The program runs faster
+- No more debugging is needed
+- The spec can be skipped
+Q Which set of black box test cases for sqrt(x) is best?
++ 0, 1, perfect squares, numbers less than 1, and very large numbers
+- Only 4
+- Only 4, 9, 16
+- Only negative numbers
+Q Which of the following is reported before any line of the code runs?
++ A missing closing parenthesis
+- Division by 0
+- A list index out of range
+- A key not found in a dictionary
+Q What does the code below print?
++ -1
+- IndexError
+- None
+- 2
+Q According to the slides, every object in Python has:
++ A type, an internal data representation, and a set of procedures (methods) for interacting with it
+- Only a value
+- Only a name
+- Only methods
+Q What is the relationship between a class and an instance?
++ A class defines a type (the blueprint); an instance is a concrete object created from the class
+- They are the same concept
+- An instance defines a class
+- A class can only create one instance
+Q What does __init__ do?
++ It is called automatically when an instance is created, to initialize its data attributes
+- Deletes the object
+- Prints the object
+- Compares two objects
+Q In a method definition, what does self refer to?
++ The instance the method is called on
+- The class itself
+- A global variable
+- A keyword that must be named self
+Q c = Coordinate(3, 4); origin = Coordinate(0, 0). Which is equivalent to c.distance(origin)?
++ Coordinate.distance(c, origin)
+- Coordinate.distance(origin)
+- distance(c, origin)
+- c.distance(c, origin)
+Q c = Coordinate(3, 4); origin = Coordinate(0, 0). What is c.distance(origin)?
++ 5.0
+- 7
+- 25
+- 5
+Q If __str__ is not defined, what does print(c) print?
++ A string like <__main__.Coordinate object at 0x...>
+- <3,4>
+- TypeError
+- None
+Q Which statement about __str__ is correct?
++ It must return a str; otherwise print raises TypeError
+- It can return any type
+- It should print inside instead of returning
+- It cannot be customized
+Q To support p1 + p2 for a user-defined class, you must define:
++ __add__
+- __plus__
+- __sum__
+- __init__
+Q To support len(obj) for a user-defined class, you must define:
++ __len__
+- __size__
+- __count__
+- __length__
+Q To support a < b for a user-defined class, you must define:
++ __lt__
+- __less__
+- __cmp__
+- __gt__
+Q Without __eq__, what is a == b for two different objects whose attributes are all the same?
++ False; by default it checks whether they are the same object
+- True
+- TypeError
+- None
+Q What is isinstance(c, Coordinate) used for?
++ Checking whether c is an instance of Coordinate (or a subclass of it)
+- Creating a new Coordinate
+- Copying c
+- Deleting c's attributes
+Q What is type(c), where c is a Coordinate object?
++ <class '__main__.Coordinate'>
+- <class 'object'>
+- Coordinate(3, 4)
+- <class 'type'>
+Q What is the difference between a data attribute and a method?
++ A data attribute stores data (e.g. self.x); a method is a function that belongs to the class (e.g. distance)
+- They are the same
+- A method cannot take parameters
+- A data attribute cannot be modified
+Q A method is defined without self: def distance(other):. What happens on c.distance(origin)?
++ TypeError: takes 1 positional argument but 2 were given
+- It runs normally
+- NameError
+- It returns None
+Q In the slides, what should Fraction's __add__ return?
++ A new Fraction object
+- None, after modifying self
+- A float
+- A tuple
+Q In the slides, after Fraction defines __float__, what does float(f) mean?
++ It returns num / denom as a float
+- It turns f into an object of type float
+- It returns the numerator
+- TypeError
+Q What does insert(e) of intSet in the slides do?
++ Adds e only if e is not already in self.vals
+- Adds e whether or not it is already there
+- Returns a new intSet
+- Sorts first, then adds
+Q What does remove(e) of intSet in the slides do when e is not present?
++ Raises ValueError(str(e) + ' not found')
+- Silently does nothing
+- Returns False
+- Removes every element
+Q What is the main benefit of data abstraction (encapsulation)?
++ The interface is separated from the implementation, so users need not know the internal representation, and the implementation can change without affecting them
+- The program is always faster
+- No methods are needed
+- No testing is needed
+Q Which statement about the advantages of OOP is correct?
++ It bundles data with the procedures that operate on it, which helps modularity, reuse, and maintenance
+- It can only be used for GUI programs
+- It removes the need for functions
+- It makes every attribute unmodifiable
+Q p = Coordinate(1, 2); q = p; q.x = 10. What is p.x afterwards?
++ 10
+- 1
+- AttributeError
+- None
+Q When defining a method in a class, the first parameter is usually named:
++ self
+- this
+- cls
+- obj
+Q Which statement is correct?
++ One class can create many instances, each with its own data attribute values
+- All instances share self.x
+- Instances cannot have data attributes
+- __init__ is not called when an instance is created
+Q In Python, what happens when outside code directly sets c.x = 100?
++ It succeeds; Python has no true private attributes, but good style is to go through methods
+- AttributeError
+- TypeError
+- It only works inside the class
+Q What does an attribute name starting with a single underscore (e.g. self._x) mean?
++ By convention it is for internal use and should not be accessed from outside (but Python does not enforce this)
+- The attribute cannot be accessed
+- The attribute is a class variable
+- SyntaxError
+Q What does the code below print?
++ P(3)
+- <__main__.P object at 0x...>
+- 3
+- TypeError
+Q What does the code below do?
++ TypeError: __str__ returned non-string
+- Prints 3
+- Prints P(3)
+- Prints None
+Q What does print(a == b) print for the code below?
++ True
+- False
+- TypeError
+- None
+Q For the code below, what is len(s)?
++ 3
+- TypeError
+- 1
+- 0
+Q What does object mean in class Coordinate(object):?
++ Coordinate inherits from object, the most basic class in Python
+- Coordinate is an object, not a class
+- It is a parameter of the constructor
+- It is required; otherwise SyntaxError
+Q When c = Coordinate(3, 4) is created, where are 3 and 4 passed?
++ To the x and y parameters of __init__ (self is supplied automatically)
+- To __str__
+- To distance
+- To variables of the class itself
+Q intSet's __str__ in the slides prints a format like {1,2,3}. What does it do first?
++ Sorts self.vals, then builds the string
+- Removes duplicate elements
+- Converts the elements to float
+- Nothing
+Q Which of the following is a special (dunder) method?
++ __init__
+- distance
+- get_age
+- insert
+Q In object-oriented programming, what is the "interface"?
++ The methods that outside code can use, and descriptions of how they behave
+- The object's address in memory
+- The class's internal data structure
+- The file name
+Q intSet is implemented with a list internally and later changed to use a dict. Does user code need to change?
++ No, as long as the interface (method names and behavior) stays the same
+- Yes, it must all be rewritten
+- Only the import needs to change
+- It will always break
+Q What does the code below print?
++ 2
+- 1
+- 0
+- AttributeError

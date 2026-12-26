@@ -9,19 +9,15 @@ One Markdown record per week at `112511017/AI_tutor/wx.md`, combining Part A and
 - [Week 5](w5.md): Lecture 9, Python classes and inheritance.
 - [Week 6](w6.md): Lecture 10, understanding program efficiency, Part 1.
 - [Week 7](w7.md): Lecture 11, understanding program efficiency, Part 2.
+- [Week 8](w8.md): Lecture 12, searching and sorting. Challenge: count out-of-order event pairs.
+- [Week 9](w9.md): 6.0002 Lecture 1, introduction and optimization. Challenge: greedy inspection planning.
+- [Week 10](w10.md): 6.0002 Lecture 2, optimization. Challenge: minimum upgrade cost.
+- [Week 11](w11.md): 6.0002 Lecture 3, graph models. Challenge: shortest route around closed stations.
 
 The lecture mapping follows the [official course syllabus](https://timetable.nycu.edu.tw/?r=main/crsoutline&Acy=115&Sem=1&CrsNo=515106&lang=zh-tw).
 
-## Supporting code and references
+Each report contains Part A, Part B, and its final Python implementation.
 
-- [Implementations and tests](solutions/), grouped by week.
-- [Study references](references/), including the Week 1 answer key and Week 5 class/inheritance notes.
+Weeks 10 and 11 were prepared ahead of their November 9 and November 16 course dates. Each report identifies the AI assistance used.
 
-Each weekly record identifies the AI assistance used. Reference answer keys and sample reflections are study material.
-
-Run a week's tests from its solution directory, for example:
-
-```bash
-cd solutions/w7
-python3 -m pytest -q -p no:cacheprovider
-```
+The implementations embedded in the reports passed all 109 local tests on November 2, 2026.

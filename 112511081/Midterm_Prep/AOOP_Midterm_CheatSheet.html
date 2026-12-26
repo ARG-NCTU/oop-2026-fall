@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AOOP 期中大抄</title>
+<style>
+  @page { size: A4; margin: 3mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: #000; }
+  body { font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif; font-size: 6.9pt; line-height: 1.12; }
+  .page { width: 204mm; height: 291mm; margin: 0 auto; columns: 4; column-gap: 1.6mm; column-rule: 0.3pt solid #999; column-fill: auto; overflow: hidden; }
+  h1 { column-span: all; font-size: 7.5pt; margin: 0 0 0.6mm; text-align: center; border-bottom: 0.5pt solid #000; }
+  h2 { font-size: 6.6pt; margin: 0.6mm 0 0.2mm; padding: 0 0.8mm; background: #222; color: #fff; break-after: avoid; }
+  h2.hot { background: #b00; }
+  p, ul { margin: 0 0 0.3mm; }
+  ul { padding-left: 2mm; }
+  li { margin: 0; }
+  code, pre { font-family: Consolas, "Courier New", monospace; font-size: 6.6pt; }
+  pre { margin: 0.2mm 0 0.3mm; padding: 0.2mm 0.6mm; background: #f1f1f1; border-left: 0.7pt solid #888; white-space: pre-wrap; line-height: 1.08; }
+  table { border-collapse: collapse; width: 100%; margin: 0.2mm 0 0.3mm; }
+  td, th { border: 0.3pt solid #999; padding: 0 0.4mm; vertical-align: top; }
+  th { background: #e4e4e4; }
+  .r { color: #b00; font-weight: bold; }
+  @media screen { body { background: #ddd; padding: 8px; } .page { background: #fff; padding: 3mm; height: auto; min-height: 291mm; box-shadow: 0 0 6px #888; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h2 class="hot">Lec5 Tuple（immutable、有序）</h2>
+<ul>
+<li><code>(1)</code> 是 int，<code>(1,)</code> 才是 tuple；決定 tuple 的是<b>逗號</b></li>
+<li class="r">切片型別不變：<code>t[1:2]</code>→<code>('mit',)</code>；<code>t[1]</code>→<code>'mit'</code>；list 切片→list；str 切片→str</li>
+<li><code>t[i:j]</code> 含 i 不含 j；<code>t[1:]</code> 到尾；<code>t[:]</code> 全部；<code>t[::-1]</code> 反轉</li>
+<li class="r"><code>(2,'a')+(5,6)</code>→<code>(2,'a',5,6)</code> 串接成<b>新</b> tuple（不是相加/巢狀）</li>
+<li><code>t[1]=4</code>→TypeError；交換 <code>x,y=y,x</code>；<code>return (q,r)</code> 回傳多值</li>
+<li class="r"><code>t=(1,[2,3]); t[1].append(4)</code> ✔→<code>(1,[2,3,4])</code>；<code>t[1]=[5]</code> ✘</li>
+<li>dict key：<code>(1,2)</code> ✔；<code>(1,[2])</code> ✘（內含 list）；<code>[1,2]</code> <code>{1:2}</code> <code>set</code> ✘；<code>3.14</code> ✔</li>
+</ul>
+
+<h2 class="hot">Lec5 List：改原物件就回 None</h2>
+<table>
+<tr><th>操作</th><th>改L</th><th>回傳</th></tr>
+<tr><td><code>L.append(x)</code> <code>L.extend(L2)</code></td><td>✔</td><td class="r">None</td></tr>
+<tr><td><code>L.sort()</code> <code>L.reverse()</code> <code>L.insert(i,x)</code></td><td>✔</td><td class="r">None</td></tr>
+<tr><td><code>L.remove(e)</code></td><td>✔</td><td>None；刪<b>第一個</b>等於 e；無→ValueError</td></tr>
+<tr><td><code>L.pop()</code> <code>L.pop(i)</code></td><td>✔</td><td>被刪元素</td></tr>
+<tr><td><code>del(L[i])</code> / <code>L+=L2</code></td><td>✔</td><td>—</td></tr>
+<tr><td><code>L+L2</code> <code>sorted(L)</code> <code>L[::-1]</code></td><td>✘</td><td>新 list</td></tr>
+<tr><td><code>L[:]</code> <code>list(L)</code> <code>L.copy()</code></td><td>✘</td><td>淺拷貝</td></tr>
+</table>
+<ul>
+<li class="r"><code>L=L.append(5)</code> / <code>L=L.sort()</code> → L 變 <b>None</b>，再 <code>L.append</code>→AttributeError</li>
+<li class="r"><code>sorted(cool)</code> 回<b>新</b> list、cool 不變；<code>sorted("cba")</code>→<code>['a','b','c']</code>（list）</li>
+<li>str 也 immutable：<code>s.upper()</code> 回新字串，<b>s 不變</b>；str 無 <code>.sort()</code></li>
+<li>字串比大小逐字元：數字&lt;大寫&lt;小寫；<code>sorted(['10','9','2'])</code>→<code>['10','2','9']</code></li>
+<li><code>'_'.join(['a','b','c'])</code>→<code>'a_b_c'</code>（<b>字串</b>）；<code>' '.join([1,2])</code>→<span class="r">TypeError</span>（元素須 str）</li>
+<li><code>list("ab c")</code>→<code>['a','b',' ','c']</code>；<code>"a&lt;b".split('&lt;')</code>→<code>['a','b']</code>；<code>split()</code> 依空白</li>
+<li><code>len([1,[2,3],(4,5)])</code>=3（只算外層）</li>
+</ul>
+<pre>L=[2,1,3,6,3,7,0]
+L.remove(2) → [1,3,6,3,7,0]
+L.remove(3) → [1,6,3,7,0]  (只刪第一個 3)
+del(L[1])   → [1,3,7,0]
+L.pop()     → 回 0, L=[1,3,7]</pre>
+
+<h2 class="hot">Lec5 Aliasing / Cloning（= 不複製！）</h2>
+<pre>b = a      # alias：兩名字同一物件，改 b＝改 a
+b = a[:]   # clone：新物件（外層）
+a=1; b=a; a=2   # b 仍 1：int 不可變，a 只是改指
+cool=['blue']; chill=cool[:]; chill.append('k')
+            # cool 不變 ['blue']
+warm=['y','o']; hot=['red']
+bright=[warm]; bright.append(hot)
+hot.append('pink')
+# bright=[['y','o'],['red','pink']] 存的是參照
+L=[[1,2],[3]]; M=L[:]
+M[0].append(9)  # 內層共用 → L=[[1,2,9],[3]]
+M.append(5)     # 外層各自 → L 不受影響
+g=[[0]*3]*3; g[0][0]=1
+# [[1,0,0],[1,0,0],[1,0,0]] 三列同一個 list
+a=[1];b=a; a=a+[2]  # 新物件 → b=[1]
+a=[1];b=a; a+=[2]   # 原地   → b=[1,2]
+def f(L): L.append(1)  # 改到呼叫者
+def g(L): L=[9]        # 只改區域名，外面不變
+x=[];f(x) → [1]   y=[0];g(y) → [0]</pre>
+<ul>
+<li>全部層都獨立：<code>import copy; copy.deepcopy(L)</code></li>
+<li><code>==</code> 比內容；<code>is</code> 比是否同一物件；<code>id()</code></li>
+</ul>
+
+<h2 class="hot">Lec5 迭代中修改（必考）</h2>
+<pre>def remove_dups(L1, L2):
+    for e in L1:
+        if e in L2: L1.remove(e)
+L1=[1,2,3,4]; L2=[1,2,5,6] → L1=[2,3,4]</pre>
+<p>刪掉 1 後元素前移，計數器照走 → 跳過 2。修正：<code>for e in L1[:]</code> / <code>list(L1)</code>；<span class="r"><code>L1_copy = L1</code> 無效（只是 alias）</span></p>
+
+<h2 class="hot">Lec6 Dict（key → value）</h2>
+<ul>
+<li>key＝拿來查的名字；value＝查到的內容；<code>len(d)</code>＝幾<b>對</b>（{'x':1,'y':2}→2）</li>
+<li class="r">key <b>唯一</b>（重複賦值→<b>覆蓋</b>）、必須 immutable；value 任意、可重複、可改</li>
+<li class="r"><code>d['John']</code> 不存在→<b>KeyError</b>（不是 None）；<code>d.get(k)</code> 才回 None</li>
+<li><code>d[k]=v</code> 新增或覆蓋；刪除 <code>del(d[k])</code>（不是 remove、不是設 None）</li>
+<li><code>k in d</code> 查 <b>key</b>；<code>d.keys()</code> 所有 key（可迭代）；<code>d.values()</code>；<code>d.items()</code> 配對</li>
+<li><code>d[(1,2)]='x'</code> ✔；<code>d[[1,2]]='y'</code>→TypeError unhashable</li>
+<li><code>d={'a':[1,2]}; d['a'].append(3)</code>→<code>{'a':[1,2,3]}</code> ✔</li>
+<li class="r">dict 查 key 平均 <b>O(1)</b>；list 的 <code>in</code> 是 O(n)</li>
+<li>lyrics_to_frequencies：回 dict 字→次數；words_often <b>會修改</b> freqs（反覆刪最常見字）</li>
+</ul>
+
+<h2 class="hot">Lec6 遞迴</h2>
+<ul>
+<li>base case（直接回答）＋ recursive step（縮小問題呼叫自己）；不收斂→RecursionError</li>
+<li class="r">預設深度上限約 <b>1000</b>（<code>sys.getrecursionlimit()</code>）；每次呼叫有自己的 scope</li>
+<li><code>mult(a,b)</code>：b==1 回 a；否則 <code>a+mult(a,b-1)</code>；Hanoi 2ⁿ−1 步</li>
+<li class="r">fib 有 <b>2 個</b> base case（x==0、x==1 回 1）；無 memo <code>fib(5)</code> 呼叫 <b>15</b> 次，O(2ⁿ)</li>
+<li>sum_list：base＝<b>空 list 回 0</b>；<code>f(n)=f(n-1)+[n]</code>, f(1)=[1] → f(3)=<code>[1,2,3]</code></li>
+<li>memo：dict 存算過的結果，再用直接查表 → O(n)</li>
+</ul>
+<pre>def fib(x):
+    if x==0 or x==1: return 1
+    return fib(x-1)+fib(x-2)
+def fib_eff(n, d):        # d={1:1,2:2}
+    if n in d: return d[n]
+    d[n]=fib_eff(n-1,d)+fib_eff(n-2,d)
+    return d[n]
+def isPal(s):   # 先轉小寫、去非字母
+    if len(s)<=1: return True
+    return s[0]==s[-1] and isPal(s[1:-1])</pre>
+
+<h2>Lec7 測試名詞</h2>
+<ul>
+<li>Testing＝有沒有錯；Debugging＝為什麼錯</li>
+<li class="r"><b>Black box</b>：依 <b>spec</b> 設計、不看程式碼 → 換實作仍可用、可由別人寫</li>
+<li><b>Glass box</b>：依程式碼路徑；<span class="r">path-complete 仍可能漏 bug</span>（abs 測 2、−2 都對，但 abs(−1)=−1 錯）</li>
+<li>Unit（單一函式）／<b>Regression</b>（改完<b>重跑舊測試</b>）／Integration（整體）</li>
+<li class="r">Overt＝明顯當掉；<b>Covert＝回傳看似合理的錯值</b>；Persistent 每次發生；Intermittent 偶爾；最難＝covert+intermittent</li>
+<li>print 除錯用 bisection（印中間）</li>
+</ul>
+
+<h2 class="hot">xxxError 原因速查</h2>
+<table>
+<tr><th>Error</th><th>原因</th><th>例子</th></tr>
+<tr><td class="r">TypeError</td><td><b>型別</b>不對/不支援</td><td><code>'3'+4</code> <code>len(5)</code> <code>t[0]=9</code> <code>{[1]:2}</code> <code>int(None)</code> 參數個數錯(漏 self) __str__ 回非 str</td></tr>
+<tr><td class="r">ValueError</td><td>型別<b>對</b>、<b>值</b>不合法</td><td><code>int('a')</code> <code>L.remove(9)</code> <code>L.index(9)</code> <code>a,b=(1,2,3)</code></td></tr>
+<tr><td>IndexError</td><td>位置超出範圍</td><td><code>[1,2][4]</code></td></tr>
+<tr><td>KeyError</td><td>dict 無此 key</td><td><code>d['x']</code></td></tr>
+<tr><td>AttributeError</td><td>物件無此屬性/方法</td><td><code>None.append</code> 父類呼叫子類才有的方法；子類 __init__ 沒呼叫父類→缺屬性</td></tr>
+<tr><td>NameError</td><td>名字<b>沒定義</b></td><td><code>print(y)</code></td></tr>
+<tr><td>ZeroDivisionError</td><td>除以 0</td><td><code>1/0</code> <code>5%0</code></td></tr>
+<tr><td>RecursionError</td><td>超過約 1000 層</td><td>沒 base case</td></tr>
+<tr><td>AssertionError</td><td>assert 條件 False</td><td><code>assert x&gt;0,'msg'</code></td></tr>
+<tr><td>SyntaxError</td><td>文法錯，<b>執行前</b>就報</td><td>少冒號</td></tr>
+</table>
+
+<h2 class="hot">Lec7 例外流程</h2>
+<pre>try:        # 先跑
+except E:   # try 出錯才跑；由上往下第一個符合
+except:     # 不寫名稱＝抓全部（放最後）
+else:       # try 沒出錯才跑
+finally:    # 一定跑，try 裡 return 了也跑
+raise ValueError("msg")   # 主動丟（不是 throw/except）
+assert len(g)!=0, 'no grades data'
+            # False → AssertionError: no grades data
+            # 在除法前擋下，不會到 ZeroDivisionError</pre>
+<pre>def tf():               def tf():
+  try: return 1           try: return 1
+  finally: return 2       finally: print("fin")
+# 回傳 2（蓋掉 1）       # 先印 fin，再回傳 1
+def f(L):
+  try: return L[3]
+  except IndexError: return -1
+f([1,2]) → -1
+try: a=int(input())  # 輸入 a
+     print("ok")     # 不會執行
+except ValueError: print("bad")  → 只印 bad</pre>
+<ul>
+<li class="r">沒人 except 的例外：往呼叫者一層層丟，都沒處理→程式終止印 traceback</li>
+<li>違反 spec 無法繼續→raise；回 None 易被忽略變 covert bug；assert 檢查前置條件，不做恢復</li>
+<li>get_ratios：除 0 放 <code>float('nan')</code>，其他錯 raise ValueError</li>
+</ul>
+
+<h2 class="hot">Lec8 OOP 基本</h2>
+<pre>class Coordinate(object):   # (object)=繼承最基本的 object
+    def __init__(self, x, y):   # Coordinate(3,4) 的 3,4 傳這
+        self.x = x; self.y = y
+    def distance(self, other):
+        return ((self.x-other.x)**2+(self.y-other.y)**2)**0.5
+    def __str__(self):          # print(c) 呼叫它
+        return "<"+str(self.x)+","+str(self.y)+">"
+c=Coordinate(3,4); o=Coordinate(0,0)
+c.distance(o) ≡ Coordinate.distance(c, o) → 5.0 (float)</pre>
+<ul>
+<li class="r">self＝點號前那個物件，自動傳入；漏寫 self→TypeError（takes 1 but 2 given）</li>
+<li>每個 instance 有<b>自己</b>的 data attribute（self.x 不共用）</li>
+<li class="r">無 <code>__str__</code>→<code>&lt;__main__.Coordinate object at 0x..&gt;</code>；有→印回傳字串 <code>P(3)</code>；回非 str→TypeError</li>
+<li><code>type(c)</code>→<code>&lt;class '__main__.Coordinate'&gt;</code>；<code>isinstance(c, Coordinate)</code>→True</li>
+<li class="r">外部 <code>c.x=100</code> <b>可以</b>（沒真 private）；<code>_x</code>＝慣例內部用、不強制；<code>__x</code> name mangling</li>
+<li>無 <code>__eq__</code>：屬性相同的兩物件 == False（比身分）</li>
+<li>intSet：insert <b>只有不在才加</b>；remove 不存在→raise ValueError(str(e)+' not found')</li>
+<li><code>q=p; q.x=10</code> → p.x 也 10（alias）</li>
+</ul>
+<table>
+<tr><th>寫法</th><th>dunder</th><th>寫法</th><th>dunder</th></tr>
+<tr><td><code>a+b</code></td><td>__add__ 回<b>新</b>物件</td><td><code>a&lt;b</code></td><td class="r">__lt__</td></tr>
+<tr><td><code>a-b</code></td><td>__sub__</td><td><code>a==b</code></td><td>__eq__</td></tr>
+<tr><td><code>print(a)</code></td><td>__str__</td><td><code>len(a)</code></td><td>__len__</td></tr>
+<tr><td><code>float(f)</code></td><td>__float__ 回 num/denom</td><td>建立</td><td>__init__</td></tr>
+</table>
+
+<h2 class="hot">Lec9 Class variable（大家共用）</h2>
+<pre>class Rabbit(Animal):
+    tag = 1                  # class variable
+    def __init__(self, age, p1=None, p2=None):
+        Animal.__init__(self, age)
+        self.rid = Rabbit.tag   # 複製「當下」的值
+        Rabbit.tag += 1
+r1=Rabbit(3); r2=Rabbit(4)
+# r1.rid=1（不變）r2.rid=2  Rabbit.tag=3
+class Counter:
+    count = 0
+    def __init__(self): Counter.count += 1
+a=Counter();b=Counter();c=Counter()
+print(Counter.count, a.count) → 3 3
+# a 自己沒有 count → 往 class 找</pre>
+<ul>
+<li class="r">要改共用值寫 <code>Rabbit.tag=…</code>；<code>self.tag=…</code>/<code>r1.tag=…</code> 只是在該 instance 建新屬性遮住</li>
+<li class="r"><code>friends=[]</code> 寫在 class 層→所有 Person <b>共用同一 list</b>；要各自的寫在 __init__</li>
+<li><code>str(1).zfill(3)</code>→<code>'001'</code>；<code>r1+r2</code>(__add__)→新 Rabbit，age 0，父母 r1、r2</li>
+<li>Rabbit <code>__eq__</code>：父母兩種順序都要比；parent 為 None 時 .rid→AttributeError</li>
+</ul>
+
+<h2 class="hot">Lec9 繼承：找屬性的順序</h2>
+<p class="r">instance 自己 → 自己的 class → 父類 → … → object → AttributeError。從<b>實際 class</b> 開始找，父類<b>不會</b>往下找子類。</p>
+<pre>class A:
+    def f(self): return "A"
+    def g(self): return self.f()
+class B(A):
+    def f(self): return "B"
+B().g() → "B"   # self 是 B，用 B.f
+class A:
+    def __init__(self): self.x=1
+class B(A):
+    def __init__(self): self.y=2  # 沒呼叫 A.__init__
+B().x → AttributeError
+class Cat(Animal): pass
+print(Cat(3)) → animal:3   # 用父類 __str__</pre>
+<ul>
+<li>子類沒寫 __init__→用父類的；有寫→要自己 <code>Animal.__init__(self,age)</code>（傳 self）或 <code>super().__init__(age)</code>（不傳 self）</li>
+<li>Animal 沒 speak、Cat 有 → <code>Animal(3).speak()</code>→AttributeError</li>
+<li>子類可<b>新增</b>屬性/方法（Person 的 friends、add_friend）也可 override；Rabbit 可同時用繼承的 get_age 與自己的 get_rid</li>
+<li>「Student <b>is a</b> Person」→ 繼承</li>
+<li><code>self.name=None</code>＝剛建立還沒名字，之後 set_name 設；<code>def set_name(self, newname="")</code> 的 <code>=""</code>＝<b>預設參數</b>可省略</li>
+<li>getter <code>def get_age(self): return self.age</code>；setter 改值；<code>a.size='tiny'</code> 外部動態新增屬性（合法、風格差）</li>
+</ul>
+
+<h2 class="hot">Lec10–11 Big O 規則</h2>
+<ul>
+<li>n＝<b>輸入大小</b>（list 長度、數字大小）；Big O＝最差情況上界</li>
+<li class="r">只留成長最快的項、去係數：<code>log n+n+4</code>→O(n)；<code>0.0001·n log n+300n</code>→O(n log n)；<code>2n³⁰+3ⁿ</code>→O(3ⁿ)</li>
+<li>O(1)&lt;O(log n)&lt;O(n)&lt;O(n log n)&lt;O(n²)&lt;O(n³)&lt;O(2ⁿ)；指數永遠贏多項式</li>
+<li>依序相加取大；<b>巢狀相乘</b>；n 加倍：O(n)×2、<span class="r">O(n²)×4</span>、O(n³)×8、O(log n)+1</li>
+<li>同 O(n) ≠ 同速度；n=10⁶：n log n≈2×10⁷ vs n²=10¹²（差約 5 萬倍）</li>
+</ul>
+<table>
+<tr><th>程式樣子</th><th>O</th></tr>
+<tr><td><code>L[0]+L[-1]</code>、<code>for i in range(1000000)</code>（與 n 無關）</td><td class="r">O(1)</td></tr>
+<tr><td><code>while i&lt;n: i*=2</code>、<code>j//=2</code>、數字位數（12345 跑 5 次）</td><td>O(log n)</td></tr>
+<tr><td>一層 for n、fact_iter、fact_recur、已排序線性搜尋最差</td><td>O(n)</td></tr>
+<tr><td><code>for i in range(n)</code> 內 <code>while j&gt;1: j//=2</code></td><td class="r">O(n log n)</td></tr>
+<tr><td>兩層 for；<code>for e in L: if e not in res</code>；isSubset/intersect</td><td class="r">O(n²)</td></tr>
+<tr><td>三層 for n</td><td>O(n³)</td></tr>
+<tr><td><code>f(n-1)+f(n-1)</code>、fib 無 memo、genSubsets</td><td class="r">O(2ⁿ)</td></tr>
+<tr><td>迴圈內查 dict（is_unique 用 seen={}）</td><td>O(n)</td></tr>
+<tr><td>k 次線性搜尋</td><td>O(k·n)</td></tr>
+</table>
+<ul>
+<li class="r">遞迴＝<b>呼叫次數 × 每次工作</b>：<code>1+f(L[1:])</code> 每層切片 O(n)×n 層→<b>O(n²)</b></li>
+<li class="r">bisect_search1（切片）：log n 次呼叫但複製總和約 2n→<b>O(n)</b>；bisect_search2（傳索引）O(log n)；「每次減半就一定 O(log n)」是<b>錯</b>的</li>
+<li>fib + memo→O(n)；Hanoi O(2ⁿ)</li>
+<li>genSubsets：先求不含最後元素的所有子集，再把最後元素加到每個子集上合併；<code>[1,2,3]</code>→<b>8</b> 個（含空集合）</li>
+</ul>
+
+<h2 class="hot">Lec12 搜尋 / 排序</h2>
+<table>
+<tr><th>演算法</th><th>O</th><th>重點</th></tr>
+<tr><td>Linear</td><td>O(n)</td><td>不需排序；已排序可提早停，最差仍 O(n)</td></tr>
+<tr><td>Bisection</td><td>O(log n)</td><td><b>需已排序</b></td></tr>
+<tr><td>Bogo</td><td>無上界</td><td>最佳 O(n)</td></tr>
+<tr><td>Bubble</td><td>O(n²)</td><td>每輪最大沉到尾；<b>一輪無交換可提早停</b>（已排序 O(n)）</td></tr>
+<tr><td class="r">Selection</td><td class="r">恆 O(n²)</td><td class="r">每輪都要看完剩下全部找最小，<b>不會提早停</b>；已排序仍比約 n²/2 次</td></tr>
+<tr><td>Merge</td><td>O(n log n)</td><td><b>遞迴</b>；log n 層×每層 merge O(n)；base len&lt;2</td></tr>
+</table>
+<ul>
+<li class="r">bubble/selection <b>原地</b>改 L（不 return）；merge_sort <b>回傳新 list</b>、需額外空間</li>
+<li>merge 兩個已排序 list：兩手指取小者 → <b>O(n)</b>，比較次數 ≤ len(l)+len(r)</li>
+<li class="r">先排序再搜尋：只有<b>搜很多次</b>才划算（攤提）；sort+k·log n vs k·n</li>
+<li>[4,3,2,1] bubble：→[3,2,1,4]→[2,1,3,4]→[1,2,3,4]，<b>3 輪有交換</b>＋1 輪確認</li>
+<li>Selection 不變量：前綴已排好且 ≤ 後綴</li>
+</ul>
+<pre>def merge_sort(L):
+    if len(L) < 2: return L[:]
+    mid = len(L)//2
+    return merge(merge_sort(L[:mid]), merge_sort(L[mid:]))</pre>
+
+<h2>Mutable vs Immutable</h2>
+<p><b>Immutable：</b>int float bool str tuple（可當 key，改＝產生新物件）　<b>Mutable：</b>list dict set 自訂物件（可原地改，小心 alias）</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,385 @@
+Q What is the main reason to use getters/setters instead of accessing a.age directly?
++ Information hiding: outside code does not need to change when the internal representation changes
+- Python forbids direct attribute access
+- It runs faster
+- It is required for inheritance
+Q In def set_name(self, newname=""), what is newname="" called?
++ A default argument; it can be omitted in the call
+- A required argument
+- A class variable
+- A keyword argument error
+Q Outside the class, a.size = "tiny" is executed (the class has no size). What happens?
++ A new instance attribute is added dynamically (legal, but bad style)
+- AttributeError
+- The class definition is modified
+- SyntaxError
+Q In class Cat(Animal):, what is Animal to Cat?
++ The parent class (superclass)
+- A subclass
+- An instance
+- A method
+Q What can a subclass do relative to its parent class?
++ Add new attributes, add new methods, and override the parent's methods
+- Only use the parent's methods, without adding any
+- Only add attributes
+- Only delete the parent's methods
+Q Cat inherits from Animal but does not define __init__. What does Cat(5) do?
++ Uses the inherited Animal.__init__
+- Raises an error; Cat must define its own __init__
+- Creates an object with no attributes
+- Calls object.__init__ and ignores 5
+Q If a subclass defines its own __init__, what happens to the parent's __init__?
++ It does not run automatically; you must call Animal.__init__(self, ...) or super().__init__(...) yourself
+- It always runs automatically first
+- It runs automatically after the subclass __init__ finishes
+- It is deleted
+Q What is the purpose of writing Animal.__init__(self, age) inside Person.__init__?
++ To use the parent's initialization to set common attributes such as age and name
+- To create a new Animal object
+- To make Person stop inheriting from Animal
+- To call Animal's __str__
+Q What is the difference between Animal.__init__(self, age) and super().__init__(age)?
++ super() does not need self or a hard-coded parent class name; with single inheritance they have the same effect
+- super() creates a new parent object
+- Animal.__init__ does not need self
+- They can never be swapped
+Q When obj.method() is called, in what order does Python look for the method?
++ First the instance and its own class, then up through the parent classes one level at a time
+- First the parent class, then the subclass
+- Only the parent class
+- Random
+Q Student inherits from Person and defines its own speak(). What does s.speak() run?
++ Student.speak (it overrides)
+- Person.speak
+- Both
+- An error
+Q Cat defines speak(), but Animal does not. a = Animal(3); a.speak() does what?
++ AttributeError
+- Prints meow
+- Returns None
+- Calls object.speak
+Q s is a Student (Student → Person → Animal). What is isinstance(s, Animal)?
++ True
+- False
+- TypeError
+- It depends on s's attributes
+Q In Rabbit, tag = 1 is defined at class level. What is it?
++ A class variable, shared by all instances
+- An instance variable
+- A local variable
+- A constant that cannot be changed
+Q For the code below, what is r1.rid after r2 is created?
++ 1
+- 2
+- 3
+- AttributeError
+Q Continuing the previous question, what is Rabbit.tag after r1 and r2 are created?
++ 3
+- 1
+- 2
+- 0
+Q After running the code below, what are A.tag, a1.tag, and A().tag respectively?
++ 1, 99, 1
+- 99, 99, 99
+- 99, 99, 1
+- 1, 1, 1
+Q To really change a class variable shared by all instances, you should write:
++ Rabbit.tag = new_value
+- self.tag = new_value
+- r1.tag = new_value
+- tag = new_value (inside a method)
+Q What is str(1).zfill(3)?
++ '001'
+- '1'
+- '100'
+- 1
+Q With Rabbit's __add__ from the slides, what is r4 = r1 + r2?
++ A new Rabbit of age 0 whose parents are r1 and r2
+- r1's age plus r2's age
+- TypeError
+- r1's parent is modified
+Q Why does Rabbit's __eq__ in the slides check both orders of the parents?
++ If parent1/parent2 are in a different order but are really the same pair, the rabbits should still be equal
+- The syntax requires it
+- To make the comparison faster
+- To avoid infinite recursion
+Q What does Rabbit's __eq__ in the slides compare for the parents?
++ The parents' rid
+- The parents' age
+- The parents' memory addresses
+- The parents' name
+Q r1 and r2 are first-generation rabbits (no parents; parent is None). What does r1 == r2 do?
++ AttributeError, because None has no rid
+- True
+- False
+- TypeError
+Q Animal's __init__ in the slides sets self.name = None. What does this mean?
++ It has no name when first created; set_name can set one later
+- The name attribute does not exist
+- The name is always 'None'
+- It cannot be modified
+Q Student's speak() uses random.random() to decide what to say. What does this show?
++ A subclass can override a parent's method with a completely different implementation
+- random can only be used in subclasses
+- The parent class must have random
+- A subclass cannot have new imports
+Q Person adds self.friends = [] and an add_friend method. What does this show?
++ A subclass can add attributes and methods that the parent does not have
+- A subclass can only override
+- friends is a class variable
+- The parent class also gets friends
+Q What happens if friends = [] is written at class level (a class variable) instead of inside __init__?
++ All Persons share one friends list, so when one adds a friend, everyone sees it
+- Each Person has its own list
+- SyntaxError
+- friends is always empty
+Q What does the code below print?
++ ['...', 'woof']
+- ['...', '...']
+- ['woof', 'woof']
+- AttributeError
+Q What does the code below print?
++ B
+- A
+- AB
+- AttributeError
+Q What does the code below print?
++ AttributeError
+- 1
+- 2
+- None
+Q What does the code below print?
++ 3
+- AttributeError
+- 2
+- 1
+Q What does the code below print?
++ animal:3
+- cat:3
+- <__main__.Cat object at 0x...>
+- TypeError
+Q What is the main benefit of inheritance?
++ Reusing the parent's code and writing only what is different in the subclass
+- The program runs faster
+- Avoiding classes
+- Making every attribute private
+Q The relationship "a Student is a Person" is best modeled with:
++ Inheritance
+- Storing Person as a string attribute of Student
+- A dictionary
+- A global variable
+Q In Person's age_diff(self, other) in the slides, what is other?
++ Another Person object
+- An integer
+- The Person class itself
+- A string
+Q In the slides, Animal has get_age and Rabbit has its own get_rid. Which statement is correct?
++ Rabbit can use both the inherited get_age and its own get_rid
+- Rabbit can only use get_rid
+- Rabbit cannot use get_age
+- get_rid overrides get_age
+Q Each new Rabbit gets a unique rid. How is this done?
++ The shared class variable tag is incremented by 1 each time
+- It is generated with random
+- It is the memory address
+- The user types it in
+Q Which of the following is an example of a getter?
++ def get_age(self): return self.age
+- def set_age(self, newage): self.age = newage
+- def __init__(self, age): self.age = age
+- def __str__(self): return str(self.age)
+Q What does the code below print?
++ 3 3
+- 1 1
+- 3 1
+- 0 0
+Q The slides compare timing, counting operations, and order of growth. Which is best for comparing algorithms abstractly?
++ Order of growth
+- Timing
+- Counting operations
+- All three are equally good
+Q What is the drawback of evaluating efficiency by timing (measuring run time)?
++ Results vary with the machine, the implementation, and the input, so they do not compare algorithms alone
+- It cannot be measured
+- It only works for recursion
+- There is no drawback
+Q What are the pros and cons of counting operations?
++ It does not depend on the machine, but it still depends on the implementation, and there is no clear definition of what counts as one operation
+- It depends on the machine but not on the implementation
+- It has no drawbacks at all
+- It only works for sorting
+Q When analyzing order of growth, the main focus is:
++ How the running time grows in the worst case as the input size n gets large
+- The exact number of seconds in the best case
+- The number of lines of code
+- Memory addresses
+Q Big O notation describes:
++ An upper bound on the growth rate (usually for the worst case)
+- The exact running time in seconds
+- A lower bound for the best case
+- The memory size
+Q What is the Big O of n² + 2n + 2?
++ O(n²)
+- O(n² + n)
+- O(2n)
+- O(1)
+Q What is the Big O of n² + 100000n + 3¹⁰⁰⁰?
++ O(n²)
+- O(3¹⁰⁰⁰)
+- O(n)
+- O(100000n)
+Q What is the Big O of log(n) + n + 4?
++ O(n)
+- O(log n)
+- O(n log n)
+- O(4)
+Q What is the Big O of 0.0001·n·log(n) + 300n?
++ O(n log n)
+- O(n)
+- O(300n)
+- O(log n)
+Q What is the Big O of 2n³⁰ + 3ⁿ?
++ O(3ⁿ)
+- O(n³⁰)
+- O(2n³⁰)
+- O(n)
+Q Which order of growth is correct, from slowest-growing to fastest-growing?
++ O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ)
+- O(log n) < O(1) < O(n) < O(n²) < O(n log n) < O(2ⁿ)
+- O(1) < O(n) < O(log n) < O(n log n) < O(2ⁿ) < O(n²)
+- O(1) < O(log n) < O(n log n) < O(n) < O(n²) < O(2ⁿ)
+Q Two pieces of code run one after the other, with complexities O(n) and O(n²). What is the overall complexity? (Law of Addition)
++ O(n²)
+- O(n³)
+- O(n)
+- O(2n)
+Q An outer loop runs n times and the inner loop runs n times each time. What is the overall complexity? (Law of Multiplication)
++ O(n²)
+- O(n)
+- O(2n)
+- O(log n)
+Q What is the complexity of the code below?
++ O(n log n)
+- O(n²)
+- O(n)
+- O(log n)
+Q What is the complexity of the code below?
++ O(n)
+- O(n²)
+- O(10)
+- O(log n)
+Q What is the complexity of the code below?
++ O(log n)
+- O(n)
+- O(n²)
+- O(1)
+Q What is the complexity of the code below?
++ O(n)
+- O(n²)
+- O(2ⁿ)
+- O(log n)
+Q What is the complexity of linear_search in the slides (unsorted list, walks the whole list)?
++ O(n)
+- O(1)
+- O(log n)
+- O(n²)
+Q Linear search on a sorted list returns False early once it sees an element larger than the target. What is the worst case?
++ O(n)
+- O(1)
+- O(log n)
+- O(n²)
+Q What is the complexity of addDigits(s) in the slides (convert each character of s to int and add them)?
++ O(len(s))
+- O(1)
+- O(len(s)²)
+- O(log len(s))
+Q What is the complexity of fact_iter(n) in the slides?
++ O(n)
+- O(1)
+- O(n²)
+- O(log n)
+Q What is the complexity of isSubset(L1, L2) in the slides?
++ O(len(L1) × len(L2))
+- O(len(L1) + len(L2))
+- O(log n)
+- O(1)
+Q What is the complexity of intersect(L1, L2) in the slides?
++ O(n²)
+- O(n)
+- O(n³)
+- O(n log n)
+Q What is the complexity of the code below (L has length n)?
++ O(n²)
+- O(n)
+- O(log n)
+- O(1)
+Q Two algorithms are both O(n). Which statement is correct?
++ They grow the same way, but the constant factors differ, so their actual speed can differ a lot
+- Their running times must be the same
+- One of them must be O(n²)
+- They cannot be compared
+Q A function is O(1) in the best case and O(n) in the worst case. We usually say it is:
++ O(n)
+- O(1)
+- O(n/2)
+- O(log n)
+Q What is the complexity of the code below?
++ O(n²)
+- O(n)
+- O(n log n)
+- O(log n)
+Q What is the complexity of the code below?
++ O(1)
+- O(n)
+- O(log n)
+- O(n²)
+Q What is the complexity of the code below?
++ O(n³)
+- O(n²)
+- O(3n)
+- O(n)
+Q If the input size doubles, roughly how does the running time of an O(n²) algorithm change?
++ 4 times
+- 2 times
+- Unchanged
+- 8 times
+Q If the input size doubles, roughly how does the running time of an O(n) algorithm change?
++ 2 times
+- 4 times
+- Unchanged
+- 1.5 times
+Q If the input size doubles, roughly how does the running time of an O(log n) algorithm change?
++ Only a constant amount of extra work (e.g. one more iteration)
+- It doubles
+- It becomes 4 times
+- It halves
+Q Which statement is FALSE?
++ Nested loops are always O(n²)
+- Big O ignores constant factors
+- For code run in sequence, take the larger complexity
+- O(log n) grows more slowly than O(n)
+Q What is the complexity of the code below?
++ O(1)
+- O(n)
+- O(1000000n)
+- O(log n)
+Q linear_search in the slides keeps looping even after finding the target. If it is changed to return as soon as it finds the target, what is the worst-case complexity?
++ Still O(n)
+- It becomes O(1)
+- It becomes O(log n)
+- It becomes O(n²)
+Q When computing complexity, what does "n" usually stand for?
++ The size of the input (e.g. the list length, or the number of digits or value of a number)
+- The number of lines of code
+- The number of nested loops
+- The CPU clock speed
+Q Which change is most likely to bring an algorithm down from O(n²) to O(n)?
++ Replacing a repeated list search inside a loop (e in L) with a dict or set lookup
+- Changing for to while
+- Using shorter variable names
+- Adding more prints
+Q What is the complexity of the code below (s is a string of length n)?
++ O(n)
+- O(n²)
+- O(5n²)
+- O(log n)

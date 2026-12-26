@@ -1,0 +1,80 @@
+<h2 class="hot">程式題語法 ↔ 觀念</h2>
+<ul>
+<li><code>__init__</code> 裡 <code>self.x=…</code>＝instance attribute，每個物件各一份；寫在 class 層＝class variable 共用</li>
+<li class="r"><code>self.a, self.b = [], []</code> 兩個不同 list；<code>a = b = []</code> 是<b>同一個</b> list（alias）</li>
+<li>Stack（LIFO）：list <code>append</code>/<code>pop()</code> 尾端 O(1)；<code>L[-1]</code> 看頂端</li>
+<li>Queue（FIFO）：<code>deque</code> <code>append</code>/<code>popleft()</code> O(1)；<span class="r">list.pop(0) 是 O(n)</span></li>
+<li><code>heapq</code> 是 <b>min-heap</b>：<code>h[0]</code> 最小；heappush/heappop O(log n)；保留 k 個最大→<code>h[0]</code>＝第 k 大（703）</li>
+<li><code>divmod(a,b)</code>→<code>(a//b, a%b)</code> tuple；<code>enumerate(L)</code>→<code>(i, e)</code></li>
+<li><code>x: int</code>、<code>-&gt; bool</code> 是型別提示，<b>不會檢查</b>；<code>List[int]</code> 要 <code>from typing import List</code></li>
+<li>tuple 當 key：<code>d[(s, e)]</code> ✔（1396）；<code>d.get(k, (0,0))</code> 沒有就回預設；<code>d.pop(k)</code> 回傳 value，沒有→KeyError</li>
+<li><code>[False]*n</code> ✔（元素不可變）；<span class="r"><code>[[0]*3]*3</code> 內層共用</span></li>
+<li><code>L[left:right+1]</code>：切片不含尾，要 +1</li>
+<li>Falsy：<code>[] {} () '' 0 None</code>；<code>not self.q</code>＝空的</li>
+<li>成本：<code>sum(L[a:b])</code>、<code>L.index(x)</code>、<code>x in list</code>、<code>L.count(x)</code> 都 O(n)；<code>in dict/set</code> O(1)</li>
+<li>函式裡可再 <code>def dfs()</code>，可讀外層變數（690）；遞迴走樹</li>
+</ul>
+
+<!--SPLIT-->
+<h2 class="hot">tuple / list / dict 分辨</h2>
+<table>
+<tr><th></th><th>tuple <code>(1,2)</code></th><th>list <code>[1,2]</code></th><th>dict <code>{'a':1}</code></th></tr>
+<tr><td>取值</td><td><code>t[0]</code> 位置</td><td><code>L[0]</code> 位置</td><td><code>d['a']</code> key</td></tr>
+<tr><td>可改</td><td>✘</td><td>✔</td><td>✔</td></tr>
+<tr><td>當 key</td><td>✔</td><td class="r">✘ TypeError</td><td>✘</td></tr>
+<tr><td>取不到</td><td>IndexError</td><td>IndexError</td><td>KeyError</td></tr>
+<tr><td><code>in</code></td><td>查值</td><td>查值</td><td>查 <b>key</b></td></tr>
+<tr><td><code>len</code></td><td>幾個值</td><td>幾個值</td><td>幾<b>對</b></td></tr>
+</table>
+<ul>
+<li><code>()</code> 空 tuple；<code>{}</code> 空 <b>dict</b>；<code>(1)</code> 是 int，<code>(1,)</code> 才是 tuple</li>
+<li class="r">冒號左邊＝key（必須 immutable）；右邊＝value（隨便放、可改）：<code>{[1,2]:'a'}</code> ✘；<code>{'a':[1,2]}</code> ✔ 且 <code>d['a'].append(3)</code>→<code>{'a':[1,2,3]}</code></li>
+</ul>
+
+<h2 class="hot">模擬考錯過的</h2>
+<ul>
+<li><code>'_'.join(['a','b','c'])</code>→<code>'a_b_c'</code>：<b>字串</b>，不是 list</li>
+<li><code>B().g()</code>，g 在 A、裡面 <code>self.f()</code>：self 是 B → 用 <b>B.f</b>，不會 AttributeError</li>
+<li><code>c.x = 100</code> 從外面改：<b>可以</b>（無真 private），只是風格差</li>
+<li><code>p1 + p2</code> 要 <code>__add__</code>；<code>__init__</code> 只在建立時呼叫</li>
+<li>else：try <b>沒</b>出錯才跑（跟 except 相反）</li>
+<li>fib：無 memo O(2ⁿ)，<b>有 memo O(n)</b></li>
+<li>merge sort 對已排序 list 仍 <b>O(n log n)</b>（bubble 才會變 O(n)）</li>
+<li>bisection（傳索引）O(log n)；O(n log n) 是 merge sort</li>
+<li>先寫測試：及早發現 bug、讓 spec 更清楚（不是可省 spec）</li>
+<li><code>for i in range(len(L))</code> 和 <code>for e in L</code> 結果一樣，後者較 Pythonic</li>
+</ul>
+
+<h2 class="hot">常用操作複雜度（n＝長度）</h2>
+<table>
+<tr><th>操作</th><th>O</th><th>操作</th><th>O</th></tr>
+<tr><td><code>L[i]</code> <code>L[i]=x</code> <code>len(L)</code></td><td>1</td><td><code>x in L</code> <code>L.index</code> <code>L.count</code></td><td>n</td></tr>
+<tr><td><code>L.append</code> <code>L.pop()</code></td><td>1</td><td class="r"><code>L.pop(0)</code> <code>L.insert(0,x)</code></td><td class="r">n</td></tr>
+<tr><td><code>d[k]</code> <code>d[k]=v</code> <code>k in d</code></td><td>1</td><td><code>L[a:b]</code> 切片／<code>L[:]</code> 複製</td><td>b−a／n</td></tr>
+<tr><td><code>deque.popleft</code> <code>appendleft</code></td><td>1</td><td><code>sum(L)</code> <code>min</code> <code>max</code> <code>L+L2</code></td><td>n</td></tr>
+<tr><td><code>heappush</code> <code>heappop</code></td><td>log n</td><td><code>L.sort()</code> <code>sorted(L)</code></td><td>n log n</td></tr>
+</table>
+
+<h2 class="hot">字串 / 比較 / 其他</h2>
+<ul>
+<li>str 不可變：<code>s.upper()</code> <code>s.strip()</code> <code>s.replace()</code> 都回<b>新字串</b>，s 不變；<code>s[0]='a'</code>→TypeError</li>
+<li class="r"><code>s.find('z')</code> 找不到回 <b>-1</b>；<code>s.index('z')</code> 找不到→<b>ValueError</b></li>
+<li><code>==</code> 比內容、<code>is</code> 比同一物件；檢查 None 用 <code>x is None</code></li>
+<li><code>type(x) == C</code> 只認本身；<code>isinstance(x, C)</code> 子類別也算 True</li>
+<li><code>range(a, b)</code> 含 a 不含 b；<code>range(5)</code>＝0..4；<code>range(1, n)</code> 跑 n−1 次</li>
+<li><code>a, b = b, a</code> 交換（右邊先打包成 tuple）；<code>q, r = divmod(7, 2)</code>→3, 1</li>
+<li><code>and</code>/<code>or</code> 短路：<code>not self.b and …</code> 左邊 False 就不算右邊</li>
+</ul>
+
+<h2 class="hot">英文題目關鍵字</h2>
+<table>
+<tr><td><b>mutate / in place</b></td><td>原地修改原物件</td><td><b>alias</b></td><td>兩名字同物件</td></tr>
+<tr><td><b>clone / copy</b></td><td>複製出新物件</td><td><b>shallow / deep</b></td><td>只外層 / 每層</td></tr>
+<tr><td><b>immutable</b></td><td>不可變</td><td><b>hashable</b></td><td>可當 key</td></tr>
+<tr><td><b>side effect</b></td><td>改到外面的東西</td><td><b>NOT / FALSE</b></td><td>選「錯的」那個</td></tr>
+<tr><td><b>base case</b></td><td>遞迴終止條件</td><td><b>overlapping subproblems</b></td><td>重複子問題→memo</td></tr>
+<tr><td><b>precondition</b></td><td>前置條件(assert)</td><td><b>invariant</b></td><td>不變量</td></tr>
+<tr><td><b>instance / class variable</b></td><td>各自 / 共用</td><td><b>override / encapsulation</b></td><td>改寫方法 / 封裝</td></tr>
+<tr><td><b>worst case / upper bound</b></td><td>最差 / 上界(Big O)</td><td><b>amortize</b></td><td>攤提</td></tr>
+<tr><td><b>divide and conquer</b></td><td>切半遞迴(merge)</td><td><b>unbounded</b></td><td>無上限(bogo)</td></tr>
+</table>

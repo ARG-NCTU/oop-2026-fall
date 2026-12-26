@@ -1,0 +1,591 @@
+@11 Lec 11｜Understanding Program Efficiency, Part 2
+
+Q 下列哪一種操作是 O(1)？
++ 用索引存取 list 元素 L[i]
+- 在 list 中線性搜尋 e in L
+- 排序一個 list
+- 產生一個 list 的所有子集
+E
+
+Q fact_iter(n) 與遞迴版 fact_recur(n) 的複雜度？
++ 兩者都是 O(n)
+- 迭代 O(n)，遞迴 O(2ⁿ)
+- 迭代 O(1)，遞迴 O(n)
+- 兩者都是 O(log n)
+E 遞迴版有函式呼叫開銷，但同階。
+
+Q bisection search（傳索引、不切片）的複雜度？
++ O(log n)
+- O(n)
+- O(n log n)
+- O(1)
+E 每次把搜尋範圍減半，每層常數工作。
+
+Q bisect_search1 每次遞迴用 L[:half] 切片傳下去，依投影片分析其複雜度為？
++ O(n)：呼叫 log n 次，但切片複製長度每次減半，總和約 2n
+- O(log n)，因為只遞迴 log n 次
+- O(1)
+- O(2ⁿ)
+E 常見誤解：只看遞迴深度。若粗略估計「log n 次 × 每次 O(n)」會得到 O(n log n)。
+
+Q bisect_search2 改用 low、high 索引而不切片，改善了什麼？
++ 不再複製 list，每層只做常數工作，總共 O(log n)
+- 遞迴深度變成 1
+- 不需要 list 已排序
+- 變成 O(1)
+E
+
+Q 分析遞迴函式的複雜度時，正確做法是？
++ 同時考慮遞迴呼叫次數與每次呼叫內部的工作量
+- 只看遞迴深度
+- 只看 base case
+- 遞迴一律是 O(n)
+E
+
+Q 下列敘述何者錯誤？
++ 只要每次把輸入減半，整體一定是 O(log n)
+- bisection search（傳索引）是 O(log n)
+- merge sort 每次減半但整體是 O(n log n)
+- 切片複製的成本也要算進複雜度
+E 還要看每一層做了多少工作、分出幾支。
+
+Q bisection search 的前提是？
++ list 已排序
+- list 長度為偶數
+- list 元素不重複
+- list 長度是 2 的次方
+E
+
+Q 投影片 intToStr(i)（每次 i = i // 10）的複雜度，相對於 i 的值？
++ O(log i)
+- O(i)
+- O(1)
+- O(i²)
+E 迴圈次數等於 i 的十進位位數。
+
+Q 下列程式的複雜度（以 n 的數值為輸入大小）？
+C def h(n):
+C     answer = 0
+C     s = str(n)
+C     for c in s:
+C         answer += int(c)
+C     return answer
++ O(log n)
+- O(n)
+- O(1)
+- O(n²)
+E 迴圈次數等於 n 的位數。
+
+Q 沒有 memo 的遞迴 fib(n) 的複雜度約為？
++ O(2ⁿ)（指數）
+- O(n)
+- O(log n)
+- O(n²)
+E 每次呼叫分成兩支。
+
+Q 投影片 genSubsets(L) 產生 power set，複雜度？
++ O(2ⁿ)，因為要產生 2ⁿ 個子集
+- O(n)
+- O(n²)
+- O(log n)
+E
+
+Q genSubsets([1, 2, 3]) 回傳幾個子集？
++ 8
+- 6
+- 3
+- 7
+E 2³ = 8，包含空集合。
+
+Q genSubsets 的遞迴想法是？
++ 先求不含最後一個元素的所有子集，再把最後一個元素加到每個子集上，兩者合併
+- 每次刪掉第一個元素
+- 先排序再切半
+- 用兩層迴圈列出所有配對
+E smaller + new。
+
+Q Towers of Hanoi 的複雜度？
++ O(2ⁿ)
+- O(n)
+- O(n²)
+- O(log n)
+E
+
+Q 下列何者屬於指數複雜度？
++ Towers of Hanoi、power set、沒 memo 的 fib
+- linear search、fact_iter
+- bisection search、intToStr
+- merge sort
+E
+
+Q 下列何者屬於 O(log n)？
++ bisection search（傳索引）
+- linear search
+- merge sort
+- selection sort
+E
+
+Q 下列何者屬於 O(n log n)？
++ merge sort
+- bisection search
+- bubble sort
+- linear search
+E
+
+Q 下列程式的複雜度？
+C def fact_recur(n):
+C     if n <= 1:
+C         return 1
+C     return n * fact_recur(n - 1)
++ O(n)
+- O(2ⁿ)
+- O(log n)
+- O(n²)
+E n 次呼叫，每次常數工作。
+
+Q 下列程式的複雜度？
+C def f(n):
+C     if n <= 1:
+C         return 1
+C     return f(n - 1) + f(n - 1)
++ O(2ⁿ)
+- O(n)
+- O(n²)
+- O(log n)
+E 每次分成兩支、深度 n。
+
+Q 下列程式的複雜度？
+C def f(n):
+C     if n <= 1:
+C         return 1
+C     return f(n // 2) + 1
++ O(log n)
+- O(n)
+- O(2ⁿ)
+- O(1)
+E 只有一支、每次減半、常數工作。
+
+Q 下列程式的複雜度？
+C def f(L):
+C     if len(L) <= 1:
+C         return 0
+C     return 1 + f(L[1:])
++ O(n²)
+- O(n)
+- O(log n)
+- O(1)
+E 呼叫 n 次，每次 L[1:] 複製 O(n)：n + (n−1) + … = O(n²)。
+
+Q fib 加上 memoization 後的複雜度約為？
++ O(n)
+- O(2ⁿ)
+- O(n²)
+- O(1)
+E 每個值只算一次。
+
+Q 下列敘述何者正確？
++ 遞迴與迭代實作同一演算法時，複雜度可能相同
+- 遞迴一定比迭代慢一個階
+- 迭代一定是 O(n)
+- 遞迴一定是指數
+E 例如 fact。
+
+Q 對「長度為 n 的 list」做 k 次 linear search 的總成本？
++ O(k·n)
+- O(k + n)
+- O(log n)
+- O(n log n)
+E
+
+Q 下列程式的複雜度？
+C def is_unique(L):
+C     for i in range(len(L)):
+C         for j in range(i + 1, len(L)):
+C             if L[i] == L[j]:
+C                 return False
+C     return True
++ O(n²)
+- O(n)
+- O(n log n)
+- O(log n)
+E 最差情況比較 n(n−1)/2 次。
+
+Q 下列程式的複雜度？
+C def is_unique(L):
+C     seen = {}
+C     for e in L:
+C         if e in seen:
+C             return False
+C         seen[e] = True
+C     return True
++ O(n)
+- O(n²)
+- O(log n)
+- O(1)
+E dict 查詢平均 O(1)。
+
+Q 為什麼 bisection 的遞迴深度是 log n？
++ 每次遞迴範圍減半，減半 log₂ n 次就剩 1 個元素
+- 因為有 log n 個 base case
+- 因為 list 有 log n 個元素
+- 因為每次呼叫 log n 次
+E
+
+Q 某演算法在 n = 1000 時花 1 秒，n = 2000 時花約 2 秒，最可能是？
++ O(n)
+- O(n²)
+- O(2ⁿ)
+- O(1)
+E 輸入加倍、時間加倍。
+
+Q 某演算法在 n = 1000 時花 1 秒，n = 2000 時花約 4 秒，最可能是？
++ O(n²)
+- O(n)
+- O(log n)
+- O(n log n)
+E
+
+Q 下列哪一項會讓 bisect_search1 的成本高於 O(log n)？
++ 每次遞迴的切片 L[:half] 會複製元素
+- 比較 L[half] 與 e
+- 計算 half = len(L) // 2
+- 回傳 True
+E 後三者都是常數時間。
+
+Q intToStr 的迴圈對 i = 12345 執行幾次？
++ 5
+- 12345
+- 1
+- 14
+E 位數。
+
+Q 下列程式的複雜度？
+C def f(n):
+C     i = 1
+C     while i < n:
+C         i = i * 2
++ O(log n)
+- O(n)
+- O(n²)
+- O(1)
+E i 每次倍增。
+
+Q 指數複雜度問題通常的意義是？
++ 輸入稍微變大時，執行時間急遽增加，只能處理小的 n 或需要近似解
+- 總是可以快速解完
+- 跟 O(n) 差不多
+- 只出現在排序
+E
+
+Q 下列程式的複雜度？
+C def f(n):
+C     for i in range(n):
+C         j = 1
+C         while j < n:
+C             j = j * 2
++ O(n log n)
+- O(n²)
+- O(n)
+- O(log n)
+E 外層 n 次，內層 j 倍增 log n 次。
+
+Q genSubsets 中「smaller + new」的長度是 smaller 的幾倍？
++ 2 倍
+- 相同
+- 多 1 個
+- n 倍
+E 每多一個元素，子集數量加倍，因此是 2ⁿ。
+
+Q 下列哪一種情況下，O(n²) 演算法可能比 O(n log n) 演算法跑得快？
++ n 很小、而 O(n log n) 演算法的常數因子很大時
+- n 非常大時
+- 永遠不可能
+- 只有在 list 已排序時
+E Big O 描述 n 很大時的趨勢。
+
+Q 下列程式的複雜度（L 長度 n）？
+C def f(L):
+C     L2 = L[:]
+C     L2.sort()
+C     return L2[0]
++ 取決於 sort 的複雜度，Python 的 sort 是 O(n log n)
+- O(1)，因為只回傳 L2[0]
+- O(log n)
+- O(2ⁿ)
+E 複製 O(n) + 排序 O(n log n)；若只要最小值，用 min(L) 只需 O(n)。
+
+@12 Lec 12｜Searching and Sorting
+
+Q Bisection search 的前提條件是？
++ list 必須已排序
+- list 元素必須是整數
+- list 長度必須是 2 的次方
+- 沒有前提
+E
+
+Q 在未排序的 list 上執行 bisection search 會？
++ 可能回傳錯誤答案
+- 只是變慢，答案仍正確
+- 自動先排序
+- 一定 IndexError
+E 它依賴「左邊都比較小」的性質排除一半。
+
+Q 只搜尋一次時，「先排序再 bisection」為何不會比直接 linear search 快？
++ 排序至少要 O(n)（每個元素至少看一次），已不比 O(n) 線性搜尋好
+- 二分搜尋是 O(n²)
+- 排序是 O(1)
+- 會比較快
+E
+
+Q 何時「先排序再搜尋」划算？
++ 對同一個 list 要搜尋很多次，排序成本可被攤提（amortize）
+- 只搜尋一次
+- list 很小時
+- 永遠划算
+E sort + k·log n < k·n，當 k 夠大。
+
+Q Monkey sort / bogo sort 的做法與最差情況？
++ 隨機打亂直到排好；最差情況無上界（unbounded）
+- 相鄰比較交換；O(n²)
+- 切半遞迴；O(n log n)
+- 每次選最小；O(n²)
+E 最佳情況 O(n)（已排序，檢查一次）。
+
+Q Bubble sort 的做法是？
++ 反覆比較相鄰兩個元素，順序錯就交換，直到某一輪沒有交換
+- 每次選出最小值放到前面
+- 把 list 切半遞迴再合併
+- 隨機打亂
+E
+
+Q Bubble sort 的最差複雜度？
++ O(n²)
+- O(n log n)
+- O(n)
+- O(log n)
+E
+
+Q Bubble sort 對「已排序」的 list，最佳情況是？
++ O(n)，第一輪沒有交換就結束
+- O(n²)
+- O(1)
+- O(log n)
+E
+
+Q 對 [5, 3, 1, 4] 做 bubble sort 的「第一輪」後，結果為？
++ [3, 1, 4, 5]
+- [1, 3, 4, 5]
+- [3, 5, 1, 4]
+- [1, 5, 3, 4]
+E 5↔3 → [3,5,1,4]；5↔1 → [3,1,5,4]；5↔4 → [3,1,4,5]。
+
+Q Bubble sort 每完成一輪，必定成立的是？
++ 尚未排序部分中的最大值被移到該部分的最後
+- 最小值移到最前面
+- 全部排好
+- 中位數就定位
+E
+
+Q Selection sort 的做法是？
++ 每一輪找出剩下元素中最小的，放到未排序部分的最前面
+- 相鄰元素比較交換
+- 切半遞迴後合併
+- 隨機打亂
+E
+
+Q Selection sort 的複雜度？
++ 不論輸入，都是 O(n²)
+- 已排序時 O(n)
+- O(n log n)
+- O(log n)
+E 常見誤解：selection sort 不會提早結束。
+
+Q Selection sort 的 loop invariant 是？
++ 前綴（prefix）已排序，且其中每個元素都不大於後綴中的任何元素
+- 後綴已排序
+- 中間已排序
+- 沒有不變量
+E
+
+Q 投影片 selection_sort 對 [5, 3, 1, 4] 執行第一輪（suffixSt = 0）後，L[0] 為何？
++ 1
+- 5
+- 3
+- 4
+E 第一輪結束時最小值必定在 index 0（投影片版本過程中可能多次交換）。
+
+Q Merge sort 的基本策略是？
++ Divide and conquer：切成兩半分別遞迴排序，再把兩個已排序的 list 合併
+- 相鄰比較交換
+- 每次選最小
+- 隨機打亂
+E
+
+Q Merge sort 的複雜度？
++ O(n log n)
+- O(n²)
+- O(log n)
+- O(n)
+E
+
+Q Merge sort 為什麼是 O(n log n)？
++ 共有 log n 層切分，每一層 merge 的總工作量是 O(n)
+- 有 n 層，每層 O(log n)
+- 每次只處理一個元素
+- 因為用了 bisection search
+E
+
+Q 合併兩個長度各為 n/2 的已排序 list，複雜度？
++ O(n)
+- O(log n)
+- O(n²)
+- O(1)
+E 每個元素只被複製一次，比較次數 ≤ len(left) + len(right)。
+
+Q 投影片 merge_sort 的 base case 是？
++ len(L) < 2 時直接回傳 L 的複本
+- len(L) == 3
+- L 已排序時
+- 沒有 base case
+E return L[:]。
+
+Q merge([1, 4, 6], [2, 3, 8]) 的結果？
++ [1, 2, 3, 4, 6, 8]
+- [1, 4, 6, 2, 3, 8]
+- [2, 3, 8, 1, 4, 6]
+- [1, 2, 4, 3, 6, 8]
+E 每次取兩邊開頭較小者。
+
+Q merge 時一邊先用完了，剩下的元素怎麼處理？
++ 直接依序全部接到結果後面，不需再比較
+- 重新排序後接上
+- 丟掉
+- 再遞迴呼叫 merge_sort
+E 剩下的本來就已排序且都比較大。
+
+Q 下列哪一種排序在任何輸入下都是 O(n log n)？
++ Merge sort
+- Bubble sort
+- Selection sort
+- Monkey sort
+E
+
+Q 投影片的 bubble_sort 與 selection_sort 會？
++ 原地修改傳入的 list（mutate）
+- 回傳新的 list，不修改原 list
+- 回傳 None 且不修改
+- 把 list 轉成 tuple
+E
+
+Q 投影片的 merge_sort 會？
++ 回傳新的已排序 list，需要額外空間
+- 原地修改傳入的 list
+- 回傳 None
+- 只能排數字
+E
+
+Q 對長度 n 的 list 做 merge sort，遞迴切分的深度約為？
++ log₂ n
+- n
+- n²
+- 1
+E
+
+Q 下列複雜度比較何者正確（n 很大時）？
++ merge sort 比 bubble sort 和 selection sort 快
+- bubble sort 一定最快
+- 三者都一樣
+- selection sort 最快
+E O(n log n) < O(n²)。
+
+Q 搜尋演算法比較：linear search 與 bisection search 的複雜度分別是？
++ O(n)、O(log n)
+- O(log n)、O(n)
+- O(n²)、O(n)
+- O(1)、O(log n)
+E
+
+Q 下列程式（投影片 bubble_sort）中，swap 變數的作用是？
+C def bubble_sort(L):
+C     swap = False
+C     while not swap:
+C         swap = True
+C         for j in range(1, len(L)):
+C             if L[j-1] > L[j]:
+C                 swap = False
+C                 L[j], L[j-1] = L[j-1], L[j]
++ 記錄這一輪是否「沒有」發生交換；沒交換時 swap 保持 True，迴圈結束
+- 記錄交換的次數
+- 記錄最大值的位置
+- 沒有作用
+E 名稱有點反直覺：swap = True 代表已經排好。
+
+Q 對 [4, 3, 2, 1] 做 bubble sort（每輪從頭比到尾），最少需要幾輪「有交換」的掃描？
++ 3
+- 1
+- 4
+- 2
+E 逆序時每輪把一個最大值送到最後：3 輪交換後排好，第 4 輪確認沒交換。
+
+Q 對已排序的 list，selection sort 的比較次數？
++ 仍然約 n²/2，與未排序相同
+- 0
+- n
+- log n
+E 不會提早停止。
+
+Q 對已排序的 list，merge sort 的複雜度？
++ 仍是 O(n log n)
+- O(n)
+- O(1)
+- O(n²)
+E
+
+Q 下列敘述何者錯誤？
++ selection sort 遇到已排序的 list 會提早結束
+- bubble sort 一輪無交換就可結束
+- merge sort 需要額外空間
+- bisection search 需要已排序的 list
+E
+
+Q 若要在一個很大的 list 中搜尋 1000 次，比較好的策略是？
++ 先用 merge sort 排序一次，之後每次用 bisection search
+- 每次都用 linear search
+- 每次搜尋前都重新排序
+- 用 monkey sort 排序後搜尋
+E n log n + 1000·log n 遠小於 1000·n。
+
+Q merge sort 的「merge」步驟中，比較 left[i] 與 right[j] 後？
++ 把較小者加入結果，並把該邊的索引往後移一格
+- 兩者都加入結果
+- 交換兩者
+- 刪除較大者
+E
+
+Q 投影片的排序演算法中，哪一個是遞迴的？
++ merge sort
+- bubble sort
+- selection sort
+- 以上都不是
+E
+
+Q 若 n = 1,000,000，n log₂ n 約為 n² 的多少？
++ 約 2/100,000（n log n 約 2×10⁷，n² 為 10¹²）
+- 一樣大
+- 一半
+- 十倍
+E log₂(10⁶) ≈ 20。
+
+Q 下列哪一項描述 linear search 在已排序 list 上的改良？
++ 遇到比目標大的元素就提早停止，平均變快但最差仍 O(n)
+- 變成 O(log n)
+- 變成 O(1)
+- 不能用在已排序 list
+E
+
+Q 下列哪一個排序演算法屬於 divide and conquer？
++ Merge sort
+- Bubble sort
+- Selection sort
+- Monkey sort
+E 切成小問題、分別解決、再合併答案。
